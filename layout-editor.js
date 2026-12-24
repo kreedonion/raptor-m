@@ -64,6 +64,7 @@
     const safe=/кухн|столов|церк|храм|гардероб|сумок|огород|сад\b|библиотек|душ|сушилк|швей|гараж|школ|з[аa]л|жил[аое]|спальн|комнат[аы]/i;
     const restricted=/изоля|контрол|охра|штраф|пропуск|шлагбаум|КПП|ШИЗО|ЕКПТ|СУС|локалк|забор|огражд|стена|периметр|патрул|ворот|пост|вход|выход|приёмк|свидан/i;
     return (locations||[]).flatMap((loc,index)=>{
+      if(loc.hidden)return [];
       const name=String(loc.name||'').trim();
       return name&&safe.test(name)&&!restricted.test(name)?[{title:'#'+(index+1)+' · '+name.slice(0,75)}]:[];
     });
