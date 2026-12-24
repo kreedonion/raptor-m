@@ -4,6 +4,7 @@
   const COLORS=['#446458','#58677e','#8b734e','#805960','#606060','#5c736e'];
   const KEY='raptor-m-art-layout-v1';
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const minSize=o=>o.type==='shape'?[12,12]:[60,40];
   const digits=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
   const copy=v=>JSON.parse(JSON.stringify(v));
   let dbPromise, current=null, pending=null, instance=0;
@@ -38,8 +39,10 @@
     const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},key,saved.ciphertext);
     const parsed=JSON.parse(new TextDecoder().decode(raw));
     if(!Array.isArray(parsed)||parsed.length>LIMIT)throw Error('invalid draft');
-    return parsed.map(o=>{
-      const w=clamp(Number(o.w)||140,60,W),h=clamp(Number(o.h)||90,40,H);
+    const ordered=parsed.every(o=>Number.isInteger(o.layer))?[...parsed].sort((a,b)=>a.layer-b.layer):[...parsed].sort((a,b)=>(a.type==='zone'?0:1)-(b.type==='zone'?0:1));
+    return ordered.map(o=>{
+      const [minW,minH]=minSize(o);
+      const w=clamp(Number(o.w)||140,minW,W),h=clamp(Number(o.h)||90,minH,H);
       return {id:String(o.id||digits()),type:['card','zone','shape'].includes(o.type)?o.type:'card',
         title:String(o.title||'Декорация').slice(0,90),x:clamp(Number(o.x)||0,0,W-w),y:clamp(Number(o.y)||0,0,H-h),
         w,h,color:COLORS.includes(o.color)?o.color:COLORS[0]};
@@ -47,7 +50,7 @@
   }
   async function save(data){
     const key=await localKey(),iv=crypto.getRandomValues(new Uint8Array(12));
-    const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(data)));
+    const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(data.map((o,layer)=>({...o,layer})))));
     await put('draft',{iv,ciphertext});
   }
   function el(tag,cls,txt){
@@ -104,7 +107,8 @@
     const defaults=[['card','Добавить карточку','Декорация'],['zone','Цветовая зона','Цветовая зона'],['shape','Декоративная фигура','Декор']];
     for(const [type,label,title] of defaults)aside.append(btn('+ '+label,()=>add(type,title)));
     if(items.length){aside.append(el('h3','','Из каталога'));for(const item of items)paletteBox.append(btn(item.title,()=>add('card',item.title)));aside.append(paletteBox);}
-    const inspector=el('div','rm-layout-inspector');aside.append(inspector);
+    const layers=el('div','rm-layout-layers');
+    const inspector=el('div','rm-layout-inspector');aside.append(layers,inspector);
     panel.append(el('p','small rm-layout-foot','Перетаскивайте карточки пальцем или мышью. Размер меняется за нижний правый угол. Сетка условная. Сохранение локальное, не синхронизируется с сайтом или другими устройствами.'));
     function checkpoint(){state.undo.push(copy(state.data));if(state.undo.length>60)state.undo.shift();state.redo=[];}
     function changed(){state.dirty=true;render();}
@@ -114,26 +118,51 @@
       const w=type==='zone'?300:type==='shape'?100:160,h=type==='zone'?200:type==='shape'?60:100;
       const offset=state.data.length%12*GRID;
       const o={id:digits(),type,title,x:clamp(20+offset,0,W-w),y:clamp(20+offset,0,H-h),w,h,color:COLORS[type==='zone'?1:type==='shape'?2:0]};
-      state.data.push(o);state.selected=o.id;changed();
+      if(type==='zone')state.data.unshift(o);else state.data.push(o);state.selected=o.id;changed();
     }
     function place(node,o){
       Object.assign(node.style,{left:o.x/W*100+'%',top:o.y/H*100+'%',width:o.w/W*100+'%',height:o.h/H*100+'%',backgroundColor:o.color});
     }
     function buttonState(){undo.disabled=!state.undo.length;redo.disabled=!state.redo.length;clear.disabled=!state.data.length;status.textContent=!state.loaded?'Черновик не удалось прочитать':state.dirty?'Есть несохранённые изменения':'Черновик на этом устройстве';}
-    function select(id){state.selected=id;drawInspector();for(const n of board.querySelectorAll('.rm-layout-object'))n.classList.toggle('rm-selected',n.dataset.id===id);}
+    function select(id){state.selected=id;drawLayers();drawInspector();for(const n of board.querySelectorAll('.rm-layout-object'))n.classList.toggle('rm-selected',n.dataset.id===id);}
+    function drawLayers(){
+      layers.replaceChildren(el('h3','','Слои · верхний первым'));
+      if(!state.data.length)return;
+      const list=el('div','rm-layout-layer-list');
+      for(const o of [...state.data].reverse()){
+        const b=btn(o.title,()=>select(o.id));
+        b.classList.toggle('active',state.selected===o.id);
+        b.setAttribute('aria-pressed',String(state.selected===o.id));
+        list.append(b);
+      }
+      layers.append(list);
+    }
+    function reorder(o,dest){
+      const from=state.data.indexOf(o),to=clamp(dest,0,state.data.length-1);
+      if(from<0||from===to)return;
+      checkpoint();state.data.splice(from,1);state.data.splice(to,0,o);changed();
+    }
+    function remove(o){
+      checkpoint();state.data=state.data.filter(x=>x.id!==o.id);state.selected=null;changed();
+    }
     function drawInspector(){
       inspector.replaceChildren(el('h3','','Выбранный элемент'));
       const o=state.data.find(x=>x.id===state.selected);
       if(!o){inspector.append(el('p','small','Нажмите на объект на поле.'));return;}
       const name=el('input');name.type='text';name.maxLength=90;name.value=o.title;name.setAttribute('aria-label','Название элемента');
-      const commitName=()=>{let value=name.value.trim()||'Декорация';if(o.title!==value){checkpoint();o.title=value;state.dirty=true;const node=board.querySelector('[data-id="'+o.id+'"] .rm-layout-label');if(node)node.textContent=value;buttonState();}};
+      const commitName=()=>{let value=name.value.trim()||'Декорация';if(o.title!==value){checkpoint();o.title=value;state.dirty=true;const node=board.querySelector('[data-id="'+o.id+'"] .rm-layout-label');if(node)node.textContent=value;drawLayers();buttonState();}};
       name.addEventListener('change',commitName);name.addEventListener('keydown',e=>{if(e.key==='Enter'){commitName();name.blur();}});
       inspector.append(name);
       const swatches=el('div','rm-layout-swatches');
       for(const [i,c] of COLORS.entries()){
         const b=btn('',()=>{if(o.color===c)return;checkpoint();o.color=c;changed();});b.style.backgroundColor=c;b.setAttribute('aria-label','Цвет '+(i+1));b.classList.toggle('active-color',o.color===c);swatches.append(b);
       }
-      inspector.append(swatches,btn('Удалить объект',()=>{checkpoint();state.data=state.data.filter(x=>x.id!==o.id);state.selected=null;changed();}));
+      const controls=el('div','rm-layout-layer-controls');
+      const index=state.data.indexOf(o),last=state.data.length-1;
+      for(const [label,dest] of [['На передний план',last],['Поднять на слой',index+1],['Опустить на слой',index-1],['На задний план',0]]){
+        const b=btn(label,()=>reorder(o,dest));b.disabled=clamp(dest,0,last)===index;controls.append(b);
+      }
+      inspector.append(swatches,controls,btn('Удалить объект',()=>remove(o),'rm-layout-delete'));
     }
     function snap(value,o){return o.type==='card'?Math.round(value/GRID)*GRID:value;}
     function pointer(e,o,node,resize){
@@ -145,7 +174,7 @@
         if(ev.pointerId!==e.pointerId)return;const dx=(ev.clientX-initial.x)*W/rect.width,dy=(ev.clientY-initial.y)*H/rect.height;
         if(!moving&&Math.abs(dx)+Math.abs(dy)<5)return;
         moving=true;
-        if(resize){o.w=clamp(snap(start.w+dx,o),60,W-o.x);o.h=clamp(snap(start.h+dy,o),40,H-o.y);}
+        if(resize){const [minW,minH]=minSize(o);o.w=clamp(snap(start.w+dx,o),minW,W-o.x);o.h=clamp(snap(start.h+dy,o),minH,H-o.y);}
         else{o.x=clamp(snap(start.x+dx,o),0,W-o.w);o.y=clamp(snap(start.y+dy,o),0,H-o.h);}
         place(node,o);
       };
@@ -159,8 +188,7 @@
     function render(){
       board.replaceChildren();
       if(!state.data.length)board.append(empty);
-      const ordered=[...state.data].sort((a,b)=>(a.type==='zone'?0:1)-(b.type==='zone'?0:1));
-      for(const o of ordered){
+      for(const o of state.data){
         const node=el('div','rm-layout-object rm-layout-'+o.type);
         node.dataset.id=o.id;node.tabIndex=0;
         const label=el('span','rm-layout-label',o.title),handle=el('span','rm-layout-handle','↘');
@@ -170,12 +198,13 @@
         node.addEventListener('focus',()=>select(o.id));
         node.addEventListener('keydown',e=>{
           const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+          if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();remove(o);return;}
           if(!arrows[e.key])return;
           e.preventDefault();checkpoint();const [dx,dy]=arrows[e.key];const step=20;o.x=clamp(o.x+dx*step,0,W-o.w);o.y=clamp(o.y+dy*step,0,H-o.h);place(node,o);state.dirty=true;buttonState();
         });
         board.append(node);
       }
-      drawInspector();buttonState();
+      drawLayers();drawInspector();buttonState();
     }
     render();
   }
