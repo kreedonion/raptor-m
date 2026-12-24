@@ -32,12 +32,46 @@
     if(!key){key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']); await put('device-key',key);}
     return key;
   }
-  async function load(){
-    const saved=await get('draft');
-    if(!saved)return [];
+
+  const INDEX='scene-index-v2', LEGACY='legacy';
+  const record=id=>id===LEGACY?'draft':'scene:'+id;
+  const defaultIndex=()=>({active:LEGACY,scenes:[{id:LEGACY,name:'Первый черновик'}]});
+  async function encrypt(value){
+    const key=await localKey(),iv=crypto.getRandomValues(new Uint8Array(12));
+    const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(value)));
+    return {iv,ciphertext};
+  }
+  async function decrypt(saved){
     const key=await localKey();
     const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},key,saved.ciphertext);
-    const parsed=JSON.parse(new TextDecoder().decode(raw));
+    return JSON.parse(new TextDecoder().decode(raw));
+  }
+  async function writeRecords(entries){
+    const d=await db();await new Promise((ok,no)=>{
+      const t=d.transaction('vault','readwrite'), store=t.objectStore('vault');
+      for(const [name,value] of entries)store.put(value,name);
+      t.oncomplete=ok;t.onerror=()=>no(t.error);t.onabort=()=>no(t.error);
+    });
+  }
+  async function loadIndex(){
+    const saved=await get(INDEX);
+    if(!saved)return defaultIndex();
+    const index=await decrypt(saved);
+    if(!index||!Array.isArray(index.scenes)||!index.scenes.some(x=>x.id===LEGACY)||
+      !index.scenes.some(x=>x.id===index.active)||index.scenes.some(x=>typeof x.id!=='string'||typeof x.name!=='string'))throw Error('invalid scene index');
+    return index;
+  }
+  async function saveIndex(index){await put(INDEX,await encrypt(index));}
+  async function saveScene(id,data,index){
+    // Each scene has its own record. Index and new snapshot commit together.
+    const snapshot=await encrypt(data.map((o,layer)=>({...o,layer})));
+    const meta=await encrypt(index);
+    await writeRecords([[record(id),snapshot],[INDEX,meta]]);
+  }
+  async function load(id){
+    const saved=await get(record(id));
+    if(!saved){if(id===LEGACY)return [];throw Error('missing scene');}
+    const parsed=await decrypt(saved);
     if(!Array.isArray(parsed)||parsed.length>LIMIT)throw Error('invalid draft');
     const ordered=parsed.every(o=>Number.isInteger(o.layer))?[...parsed].sort((a,b)=>a.layer-b.layer):[...parsed].sort((a,b)=>(a.type==='zone'?0:1)-(b.type==='zone'?0:1));
     return ordered.map(o=>{
@@ -47,11 +81,6 @@
         title:String(o.title||'Декорация').slice(0,90),x:clamp(Number(o.x)||0,0,W-w),y:clamp(Number(o.y)||0,0,H-h),
         w,h,color:COLORS.includes(o.color)?o.color:COLORS[0]};
     });
-  }
-  async function save(data){
-    const key=await localKey(),iv=crypto.getRandomValues(new Uint8Array(12));
-    const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(data.map((o,layer)=>({...o,layer})))));
-    await put('draft',{iv,ciphertext});
   }
   function el(tag,cls,txt){
     const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;
@@ -71,7 +100,7 @@
   }
   async function mount(host,locations){
     const ticket=++instance;
-    if(!pending)pending=load().then(data=>({data,undo:[],redo:[],dirty:false,selected:null,loaded:true})).catch(()=>({data:[],undo:[],redo:[],dirty:false,selected:null,loaded:false}));
+    if(!pending)pending=(async()=>{const index=await loadIndex(),data=await load(index.active);return {index,data,undo:[],redo:[],dirty:false,selected:null,loaded:true};})().catch(()=>({index:defaultIndex(),data:[],undo:[],redo:[],dirty:false,selected:null,loaded:false}));
     host.append(el('div','panel','Загрузка рабочего поля…'));
     const state=await pending;
     if(ticket!==instance||!host.isConnected)return;
@@ -81,6 +110,14 @@
     panel.append(el('div','eyebrow','Рабочая доска'),el('h2','','Расстановка декораций'),
       el('p','small','Условные карточки для композиции кадра. Масштаб не задан. Нажмите на элемент, чтобы добавить его на пустое поле.'));
     const toolbar=el('div','rm-layout-bar'), status=el('span','small rm-layout-status');
+    const sceneBar=el('div','rm-layout-scenes'),sceneSelect=el('select','rm-layout-scene-select');
+    sceneSelect.setAttribute('aria-label','Выбор локальной сцены');
+    const sceneLabel=el('label','small','Сохранённые сцены на устройстве');sceneLabel.append(sceneSelect);
+    const newSceneBtn=btn('Новая сцена',()=>runSceneAction(async()=>{if(!await saveIfDirty())return;const name=askName('Название новой сцены','Сцена '+(state.index.scenes.length+1));if(!name)return;await createScene(name,[]);return true;},'Создана новая пустая сцена'));
+    const copySceneBtn=btn('Сохранить копию',()=>runSceneAction(async()=>{const name=askName('Название копии',activeName()+' — копия');if(!name)return;await createScene(name,copy(state.data));return true;},'Копия сохранена отдельной сценой'));
+    const renameSceneBtn=btn('Переименовать',()=>runSceneAction(async()=>{const name=askName('Название сцены',activeName());if(!name||name===activeName())return;const index=copy(state.index);index.scenes.find(x=>x.id===index.active).name=name;await saveIndex(index);state.index=index;return true;},'Название сохранено'));
+    sceneSelect.addEventListener('change',()=>{const target=sceneSelect.value;runSceneAction(async()=>{if(target===state.index.active)return;if(!await saveIfDirty())return;const data=await load(target);const index={...state.index,active:target};await saveIndex(index);activate(index,data);return true;},'Сцена открыта');});
+    sceneBar.append(sceneLabel,newSceneBtn,copySceneBtn,renameSceneBtn);panel.append(sceneBar);
     const undo=btn('↶ Отменить',()=>{
       if(!state.undo.length)return;state.redo.push(copy(state.data));state.data=state.undo.pop();state.selected=null;state.dirty=true;render();
     });
@@ -90,13 +127,7 @@
     const clear=btn('Очистить',()=>{
       if(state.data.length&&confirm('Очистить всё поле? Действие можно отменить.')){checkpoint();state.data=[];state.selected=null;changed();}
     });
-    const saveBtn=btn('Сохранить на устройстве',async()=>{
-      if(!state.loaded){status.textContent='Ошибка чтения прежнего черновика. Новый черновик не перезаписан.';return;}
-      saveBtn.disabled=true;const snapshot=copy(state.data);
-      try{await save(snapshot);state.dirty=JSON.stringify(snapshot)!==JSON.stringify(state.data);status.textContent=state.dirty?'Есть новые несохранённые изменения':'Сохранено в этом браузере';}
-      catch{status.textContent='Не удалось сохранить. Черновик остался на экране.';}
-      finally{saveBtn.disabled=false;}
-    },'primary');
+    const saveBtn=btn('Сохранить на устройстве',()=>runSceneAction(()=>saveActive(),'Сохранено в этом браузере'),'primary');
     toolbar.append(undo,redo,clear,saveBtn,status);panel.append(toolbar);
     const columns=el('div','rm-layout-columns'), aside=el('aside','rm-layout-side');
     const boardWrap=el('div','rm-layout-scroll'),board=el('div','rm-layout-board');
@@ -111,6 +142,14 @@
     const layers=el('div','rm-layout-layers');
     const inspector=el('div','rm-layout-inspector');aside.append(layers,inspector);
     panel.append(el('p','small rm-layout-foot','Перетаскивайте карточки пальцем или мышью. Размер меняется за нижний правый угол. Сетка условная. Сохранение локальное, не синхронизируется с сайтом или другими устройствами.'));
+    function activeName(){return state.index.scenes.find(x=>x.id===state.index.active)?.name||'Сцена';}
+    function askName(question,suggestion){const raw=prompt(question,suggestion);if(raw===null)return null;return raw.trim().slice(0,90)||suggestion.slice(0,90);}
+    function refreshScenes(){sceneSelect.replaceChildren(...state.index.scenes.map(x=>{const opt=el('option','',x.name);opt.value=x.id;return opt;}));sceneSelect.value=state.index.active;}
+    async function saveActive(){await saveScene(state.index.active,copy(state.data),state.index);state.dirty=false;return true;}
+    async function saveIfDirty(){if(!state.dirty)return true;if(!confirm('Сохранить изменения текущей сцены перед переключением? Если отменить, текущая сцена останется открытой.'))return false;await saveActive();return true;}
+    function activate(index,data){state.index=index;state.data=data;state.undo=[];state.redo=[];state.selected=null;state.dirty=false;}
+    async function createScene(name,data){const id=digits();const index={active:id,scenes:[...state.index.scenes,{id,name}]};await saveScene(id,data,index);activate(index,data);}
+    async function runSceneAction(action,message){if(!state.loaded){status.textContent='Не удалось прочитать прежние сцены. Изменения не сохранены.';refreshScenes();return;}if(state.busy)return;state.busy=true;panel.inert=true;try{const done=await action();render();if(done)status.textContent=message;}catch{render();status.textContent='Не удалось выполнить действие. Предыдущие сцены не удалены.';}finally{state.busy=false;panel.inert=false;refreshScenes();}}
     function checkpoint(){state.undo.push(copy(state.data));if(state.undo.length>60)state.undo.shift();state.redo=[];}
     function changed(){state.dirty=true;render();}
     function add(type,title){
@@ -124,7 +163,7 @@
     function place(node,o){
       Object.assign(node.style,{left:o.x/W*100+'%',top:o.y/H*100+'%',width:o.w/W*100+'%',height:o.h/H*100+'%',backgroundColor:o.color});
     }
-    function buttonState(){undo.disabled=!state.undo.length;redo.disabled=!state.redo.length;clear.disabled=!state.data.length;status.textContent=!state.loaded?'Черновик не удалось прочитать':state.dirty?'Есть несохранённые изменения':'Черновик на этом устройстве';}
+    function buttonState(){sceneSelect.disabled=!state.loaded;newSceneBtn.disabled=!state.loaded;copySceneBtn.disabled=!state.loaded;renameSceneBtn.disabled=!state.loaded;saveBtn.disabled=!state.loaded;undo.disabled=!state.undo.length;redo.disabled=!state.redo.length;clear.disabled=!state.data.length;status.textContent=!state.loaded?'Черновик не удалось прочитать':state.dirty?'Есть несохранённые изменения':'Черновик на этом устройстве';}
     function select(id){state.selected=id;drawLayers();drawInspector();for(const n of board.querySelectorAll('.rm-layout-object'))n.classList.toggle('rm-selected',n.dataset.id===id);}
     function drawLayers(){
       layers.replaceChildren(el('h3','','Слои · верхний первым'));
@@ -205,7 +244,7 @@
         });
         board.append(node);
       }
-      drawLayers();drawInspector();buttonState();
+      drawLayers();drawInspector();buttonState();refreshScenes();
     }
     render();
   }
