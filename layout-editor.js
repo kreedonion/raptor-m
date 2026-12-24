@@ -113,11 +113,14 @@
     const sceneBar=el('div','rm-layout-scenes'),sceneSelect=el('select','rm-layout-scene-select');
     sceneSelect.setAttribute('aria-label','Выбор локальной сцены');
     const sceneLabel=el('label','small','Сохранённые сцены на устройстве');sceneLabel.append(sceneSelect);
-    const newSceneBtn=btn('Новая сцена',()=>runSceneAction(async()=>{if(!await saveIfDirty())return;const name=askName('Название новой сцены','Сцена '+(state.index.scenes.length+1));if(!name)return;await createScene(name,[]);return true;},'Создана новая пустая сцена'));
-    const copySceneBtn=btn('Сохранить копию',()=>runSceneAction(async()=>{const name=askName('Название копии',activeName()+' — копия');if(!name)return;await createScene(name,copy(state.data));return true;},'Копия сохранена отдельной сценой'));
-    const renameSceneBtn=btn('Переименовать',()=>runSceneAction(async()=>{const name=askName('Название сцены',activeName());if(!name||name===activeName())return;const index=copy(state.index);index.scenes.find(x=>x.id===index.active).name=name;await saveIndex(index);state.index=index;return true;},'Название сохранено'));
-    sceneSelect.addEventListener('change',()=>{const target=sceneSelect.value;runSceneAction(async()=>{if(target===state.index.active)return;if(!await saveIfDirty())return;const data=await load(target);const index={...state.index,active:target};await saveIndex(index);activate(index,data);return true;},'Сцена открыта');});
-    sceneBar.append(sceneLabel,newSceneBtn,copySceneBtn,renameSceneBtn);panel.append(sceneBar);
+    const sceneName=el('input','rm-layout-scene-name');sceneName.type='text';sceneName.maxLength=90;sceneName.setAttribute('aria-label','Название текущей сцены');
+    const nameLabel=el('label','small','Название текущей сцены');nameLabel.append(sceneName);
+    const newSceneBtn=btn('Новая сцена',()=>runSceneAction(async()=>{await saveIfDirty();await createScene(uniqueName('Сцена'),[]);return true;},'Создана новая пустая сцена'));
+    const copySceneBtn=btn('Сохранить копию',()=>runSceneAction(async()=>{await createScene(uniqueName(activeName()+' — копия'),copy(state.data));return true;},'Копия сохранена отдельной сценой'));
+    const renameSceneBtn=btn('Переименовать',()=>runSceneAction(async()=>{const name=sceneName.value.trim().slice(0,90);if(!name||name===activeName())return;const index=copy(state.index);index.scenes.find(x=>x.id===index.active).name=name;await saveIndex(index);state.index=index;return true;},'Название сохранено'));
+    sceneName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renameSceneBtn.click();}});
+    sceneSelect.addEventListener('change',()=>{const target=sceneSelect.value;runSceneAction(async()=>{if(target===state.index.active)return;await saveIfDirty();const data=await load(target);const index={...state.index,active:target};await saveIndex(index);activate(index,data);return true;},'Сцена открыта');});
+    sceneBar.append(sceneLabel,newSceneBtn,copySceneBtn,nameLabel,renameSceneBtn);panel.append(sceneBar);
     const undo=btn('↶ Отменить',()=>{
       if(!state.undo.length)return;state.redo.push(copy(state.data));state.data=state.undo.pop();state.selected=null;state.dirty=true;render();
     });
@@ -143,10 +146,10 @@
     const inspector=el('div','rm-layout-inspector');aside.append(layers,inspector);
     panel.append(el('p','small rm-layout-foot','Перетаскивайте карточки пальцем или мышью. Размер меняется за нижний правый угол. Сетка условная. Сохранение локальное, не синхронизируется с сайтом или другими устройствами.'));
     function activeName(){return state.index.scenes.find(x=>x.id===state.index.active)?.name||'Сцена';}
-    function askName(question,suggestion){const raw=prompt(question,suggestion);if(raw===null)return null;return raw.trim().slice(0,90)||suggestion.slice(0,90);}
-    function refreshScenes(){sceneSelect.replaceChildren(...state.index.scenes.map(x=>{const opt=el('option','',x.name);opt.value=x.id;return opt;}));sceneSelect.value=state.index.active;}
+    function uniqueName(base){const names=new Set(state.index.scenes.map(x=>x.name.toLocaleLowerCase()));base=base.slice(0,90);if(!names.has(base.toLocaleLowerCase()))return base;for(let i=2;;i++){const suffix=' '+i,name=base.slice(0,90-suffix.length)+suffix;if(!names.has(name.toLocaleLowerCase()))return name;}}
+    function refreshScenes(){sceneSelect.replaceChildren(...state.index.scenes.map(x=>{const opt=el('option','',x.name);opt.value=x.id;return opt;}));sceneSelect.value=state.index.active;sceneName.value=activeName();}
     async function saveActive(){await saveScene(state.index.active,copy(state.data),state.index);state.dirty=false;return true;}
-    async function saveIfDirty(){if(!state.dirty)return true;if(!confirm('Сохранить изменения текущей сцены перед переключением? Если отменить, текущая сцена останется открытой.'))return false;await saveActive();return true;}
+    async function saveIfDirty(){if(state.dirty)await saveActive();}
     function activate(index,data){state.index=index;state.data=data;state.undo=[];state.redo=[];state.selected=null;state.dirty=false;}
     async function createScene(name,data){const id=digits();const index={active:id,scenes:[...state.index.scenes,{id,name}]};await saveScene(id,data,index);activate(index,data);}
     async function runSceneAction(action,message){if(!state.loaded){status.textContent='Не удалось прочитать прежние сцены. Изменения не сохранены.';refreshScenes();return;}if(state.busy)return;state.busy=true;panel.inert=true;try{const done=await action();render();if(done)status.textContent=message;}catch{render();status.textContent='Не удалось выполнить действие. Предыдущие сцены не удалены.';}finally{state.busy=false;panel.inert=false;refreshScenes();}}
@@ -163,7 +166,7 @@
     function place(node,o){
       Object.assign(node.style,{left:o.x/W*100+'%',top:o.y/H*100+'%',width:o.w/W*100+'%',height:o.h/H*100+'%',backgroundColor:o.color});
     }
-    function buttonState(){sceneSelect.disabled=!state.loaded;newSceneBtn.disabled=!state.loaded;copySceneBtn.disabled=!state.loaded;renameSceneBtn.disabled=!state.loaded;saveBtn.disabled=!state.loaded;undo.disabled=!state.undo.length;redo.disabled=!state.redo.length;clear.disabled=!state.data.length;status.textContent=!state.loaded?'Черновик не удалось прочитать':state.dirty?'Есть несохранённые изменения':'Черновик на этом устройстве';}
+    function buttonState(){sceneSelect.disabled=!state.loaded;sceneName.disabled=!state.loaded;newSceneBtn.disabled=!state.loaded;copySceneBtn.disabled=!state.loaded;renameSceneBtn.disabled=!state.loaded;saveBtn.disabled=!state.loaded;undo.disabled=!state.undo.length;redo.disabled=!state.redo.length;clear.disabled=!state.data.length;status.textContent=!state.loaded?'Черновик не удалось прочитать':state.dirty?'Есть несохранённые изменения':'Черновик на этом устройстве';}
     function select(id){state.selected=id;drawLayers();drawInspector();for(const n of board.querySelectorAll('.rm-layout-object'))n.classList.toggle('rm-selected',n.dataset.id===id);}
     function drawLayers(){
       layers.replaceChildren(el('h3','','Слои · верхний первым'));
