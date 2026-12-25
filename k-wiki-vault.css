@@ -1,0 +1,10 @@
+
+#k-vault-controls { margin: 14px 0 0; }
+#k-vault-controls input { max-width: 32rem; }
+#k-vault-controls .k-vault-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+#k-vault-controls p { overflow-wrap:anywhere; }
+#k-vault-private .k-vault-card { overflow-wrap:anywhere; }
+#k-vault-private .k-vault-card p { white-space:pre-wrap; }
+#k-vault-private .k-vault-ref { display:block; max-width:100%; margin-top:12px; border-radius:8px; }
+#project-k-workspace [data-k-vault-suppressed="true"] { display:none !important; }
+
