@@ -78,6 +78,13 @@
     const isSeparator=line=>isTable(line)&&cells(line).every(c=>/^:?-{3,}:?$/.test(c));
     for(let i=0;i<lines.length;){
       const line=lines[i].trim();if(!line){i++;continue;}
+      if(line.startsWith(' ```'.trim())){
+        const block=[];i++;
+        while(i<lines.length&&!lines[i].trim().startsWith('```')){block.push(lines[i]);i++;}
+        if(i<lines.length)i++;
+        const pre=make('pre',undefined,'k-production-code-block');pre.append(make('code',block.join('\n')));root.append(pre);continue;
+      }
+
       if(isTable(line)&&isSeparator(lines[i+1])){
         const wrap=make('div',undefined,'k-production-table-wrap');
         const table=make('table',undefined,'k-production-table'),head=make('thead'),row=make('tr');

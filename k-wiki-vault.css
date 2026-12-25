@@ -37,3 +37,6 @@
 #k-journal-content .k-production-table td:nth-child(2) { white-space:nowrap; }
 #k-journal-content .k-production-table td:nth-child(5) { min-width:220px; }
 #k-journal-content .k-production-document code { white-space:nowrap; }
+
+#k-journal-content .k-production-code-block { max-width:100%; overflow-x:auto; padding:10px; white-space:pre; }
+#k-journal-content .k-production-code-block code { white-space:pre; font-family:monospace; }
