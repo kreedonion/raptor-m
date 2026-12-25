@@ -125,12 +125,14 @@
       gate.classList.add('hidden');app.classList.remove('hidden');syncEnvironment();
     });
     switcher.addEventListener('click',e=>{
-      if(publicEntry&&e.target.closest('button')===wChoice){e.preventDefault();e.stopImmediatePropagation();leavePublicK();}
+      if(publicEntry&&e.target.closest('button')===wChoice){e.preventDefault();e.stopImmediatePropagation();leavePublicK();entry.disabled=true;void resumeRememberedW().finally(()=>{entry.disabled=false;});}
     },true);
     // In public-only K, closing K must not invoke W's existing logout or touch its saved access key.
     app.addEventListener('click',e=>{
       if(publicEntry&&e.target.closest('button')===logout){e.preventDefault();e.stopImmediatePropagation();leavePublicK();}
     },true);
+    // Public K is the normal landing page. W still uses its existing key flow, only on explicit selection or an explicit key link.
+    if(document.documentElement.dataset.wExplicitEntry!=='true')entry.click();
   }
   refresh.addEventListener('click',()=>{void loadJournal();});
   bar.addEventListener('click',e=>{if(e.target.closest('button'))render();});
