@@ -44,7 +44,7 @@
         const id=typeof e.id==='string'&&e.id.trim()?e.id.trim():null;
         const refs=Array.isArray(e.refs)?e.refs.filter(v=>v&&validRef(v.ref)&&typeof v.label==='string').map(v=>({label:v.label,ref:v.ref})):[];
         // Explicit status is authoritative. Legacy fallback is limited to the exact historical alternative.
-        const status=e.status==='alternative'||e.status==='active'?e.status:(title.includes('Obsidian Fault')&&(name==="Персонажи"||name==="Техника")?'alternative':'active');
+        const status=e.status==='alternative'||e.status==='active'||e.status==='planned'?e.status:(title.includes('Obsidian Fault')&&(name==="Персонажи"||name==="Техника")?'alternative':'active');
         const category=typeof e.category==='string'&&e.category.trim()?e.category.trim():null;
         const displayText=typeof e.displayText==='string'?e.displayText:null;
         const displayRefs=Array.isArray(e.displayRefs)?e.displayRefs.filter(validRef):null;
@@ -63,17 +63,20 @@
   function appendCard(host,entry,number=null){
     const card=make('article',undefined,'block k-vault-card');
     const alternative=entry.status==='alternative';
-    if(number!==null||alternative){
-      const label=alternative?"Альтернатива · не канон":String(number).padStart(2,'0')+' · '+"Актуальная карточка";
-      const badge=make('p',label,'small k-card-status');badge.dataset.status=alternative?'alternative':'active';card.append(badge);
+    const planned=entry.status==='planned';
+    if(number!==null||alternative||planned){
+      const label=planned?plannedLabel:alternative?"Альтернатива · не канон":String(number).padStart(2,'0')+' · '+"Актуальная карточка";
+      const badge=make('p',label,'small k-card-status');badge.dataset.status=planned?'planned':alternative?'alternative':'active';card.append(badge);
     }
     card.append(make('h3',entry.title),make('p',entry.text));
     for(const ref of entry.refs)attachRef(card,ref);host.append(card);
   }
   function appendGroupedCards(host,entries,numbered=true){
-    const active=entries.filter(e=>e.status!=='alternative');
+    const active=entries.filter(e=>e.status==='active');
+    const planned=entries.filter(e=>e.status==='planned');
     const alternatives=entries.filter(e=>e.status==='alternative');
     active.forEach((entry,index)=>appendCard(host,entry,numbered?index+1:null));
+    planned.forEach(entry=>appendCard(host,entry));
     if(!alternatives.length)return;
     const details=make('details',undefined,'k-vault-alternatives');
     const summary=make('summary',"Альтернативы"+ ' ('+alternatives.length+')');
@@ -86,11 +89,13 @@
     host.append(details);
   }
   const characterUI={"categories": ["Общий образ", "Татуировки", "Техника / протез", "Очки", "Транспорт", "Одежда", "Обувь", "Характер", "Голос", "Реквизит", "Протектор / стопа"], "back": "← Все персонажи", "menu": "Разделы персонажа", "empty": "Пока нет данных", "choose": "Выберите персонажа", "brief": "Бриф для генерации", "copy": "Скопировать бриф", "copied": "Бриф скопирован", "manual": "Выделите текст и скопируйте вручную.", "briefStart": "ПРОЕКТ K · АКТУАЛЬНЫЙ БРИФ ДЛЯ ГЕНЕРАЦИИ", "briefRule": "Использовать только актуальные записи и рисунки ниже. Альтернативы, архив и прежние версии не входят в канон. Применять единый визуальный канон V3 Carbon Flow, эталон — карточки Ганнибала Чао: кинематографическое 2D-аниме, детализация 6,5/10, чёткие контуры, выразительные объёмные тени, выборочная фактура материалов. При общем плане упрощать мелкие детали. Без фотореализма и 3D.", "briefHandoff": "Для Higgsfield и других генераторов передайте этот бриф и сами изображения, скачанные по ссылкам. Сайт K не подключён к внешним генераторам автоматически.", "briefRefs": "АКТУАЛЬНЫЕ РЕФЕРЕНСЫ (ссылки на изображения)", "briefCanon": "ВИЗУАЛЬНЫЙ КАНОН K", "briefTesman": "Тесман: только протез № 02 Paper Crane является актуальным. № 07 и архив исключены из генерации. Фронтальный эскиз татуировок по размещению — лишь ориентир положения и размера; окончательная поверхность пигмента берётся с актуального общего листа.", "guide": "ПОДБОР РЕФЕРЕНСОВ ПОД КАДР", "portrait": "Портрет: общий образ + очки", "full": "Полный рост: общий образ, протез, татуировки и одежда", "backView": "Вид спины: общий образ + композиция татуировок и примерка", "car": "Сцена с автомобилем: транспорт (наружные ракурсы и салон)", "chaoDetail": "Деталь костюма или реквизита: соответствующая карточка, плюс общий образ."};
+  const characterBibleOrder=["Роль в проекте", "Биография / хронология", "Цели / мотивация / арка", "Отношения", "Характер", "Голос", "Общий образ", "Мимика и пластика", "Способности и ограничения", "Одежда", "Обувь", "Татуировки", "Техника / протез", "Протектор / стопа", "Очки", "Реквизит", "Транспорт", "Правила непрерывности"];
+  const plannedLabel="Не заполнено";
   function characterCategory(entry){
     return entry.category||characterUI.categories[0];
   }
   function briefForCharacter(group){
-    const current=group.entries.filter(e=>e.status!=='alternative');
+    const current=group.entries.filter(e=>e.status==='active');
     const parts=[characterUI.briefStart,group.name,characterUI.briefRule];
     if(group.key==='id:tesman')parts.push(characterUI.briefTesman);
     const themes=[...new Set(current.map(characterCategory))];
@@ -140,7 +145,7 @@
       const selected=make('button',group.name,'active k-character-selected');selected.type='button';selected.setAttribute('aria-pressed','true');selected.onclick=showIndex;
       list.append(selected);
       const present=new Set(group.entries.map(characterCategory));
-      const categories=[...characterUI.categories.filter(c=>present.has(c)),...Array.from(present).filter(c=>!characterUI.categories.includes(c))];
+      const categories=[...characterBibleOrder.filter(c=>present.has(c)),...Array.from(present).filter(c=>!characterBibleOrder.includes(c))];
       const role="Роль в проекте";const roleIndex=categories.indexOf(role);if(roleIndex>=0){categories.splice(roleIndex,1);categories.unshift(role);}
       // Keep explicitly relevant empty clothing/voice visible; never imply data exists.
       
@@ -162,7 +167,9 @@
         appendGroupedCards(detail,cards.map(e=>({...e,text:e.displayText||e.text,refs:e.displayRefs?e.refs.filter(r=>e.displayRefs.includes(r.ref)):e.refs})));
       }
       for(const category of [...categories,'__brief']){
-        const b=make('button',category==='__brief'?characterUI.brief:category,'k-character-subsection');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectCategory(category);buttons.set(category,b);list.append(b);
+        const isPlanned=category!=='__brief'&&group.entries.filter(e=>characterCategory(e)===category).every(e=>e.status==='planned');
+        const b=make('button',category==='__brief'?characterUI.brief:category,'k-character-subsection');
+        if(isPlanned){b.dataset.planned='true';const flag=make('span',plannedLabel,'k-character-planned-flag');b.append(flag);}b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectCategory(category);buttons.set(category,b);list.append(b);
       }
       list.append(back);
       selectCategory(buttons.has(selectedCategory)?selectedCategory:(categories[0]||'__brief'));

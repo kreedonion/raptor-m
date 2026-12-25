@@ -25,3 +25,6 @@
 #k-journal-content .k-character-subsection { margin-left:8px; width:calc(100% - 8px); font-size:.92em; }
 #k-journal-content .k-character-brief { display:block; box-sizing:border-box; width:100%; min-height:20em; padding:12px; margin-top:10px; resize:vertical; color:inherit; background:transparent; border:1px solid currentColor; border-radius:8px; line-height:1.55; }
 @media (max-width:720px) { #k-journal-content .k-character-subsection { width:auto; margin-left:0; } }
+
+#k-journal-content .k-character-planned-flag { display:block; font-size:10px; opacity:.72; margin-top:3px; font-weight:normal; }
+#k-journal-content .k-card-status[data-status="planned"] { opacity:.72; }
