@@ -40,3 +40,11 @@
 
 #k-journal-content .k-production-code-block { max-width:100%; overflow-x:auto; padding:10px; white-space:pre; }
 #k-journal-content .k-production-code-block code { white-space:pre; font-family:monospace; }
+
+#k-journal-content .k-episode-layout { display:grid; grid-template-columns:minmax(170px,235px) minmax(0,1fr); gap:18px; align-items:start; }
+#k-journal-content .k-episode-tabs { display:flex; flex-direction:column; gap:7px; min-width:0; }
+#k-journal-content .k-episode-tabs h3 { margin:0 0 6px; }
+#k-journal-content .k-episode-tabs button { text-align:left; width:100%; white-space:normal; overflow-wrap:anywhere; }
+#k-journal-content .k-episode-tabs button.active { outline:2px solid currentColor; outline-offset:1px; }
+#k-journal-content .k-episode-detail { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:720px) { #k-journal-content .k-episode-layout { grid-template-columns:minmax(0,1fr); gap:12px; } #k-journal-content .k-episode-tabs { flex-direction:row; flex-wrap:wrap; } #k-journal-content .k-episode-tabs h3 { width:100%; } #k-journal-content .k-episode-tabs button { width:auto; max-width:100%; } }

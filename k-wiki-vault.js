@@ -18,7 +18,7 @@
   const msg=make('p','Выберите проект K.','small');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
   actions.append(refresh,msg);controls.append(actions);bar.before(controls);
 
-  let journal=null, selectedCharacter=null, selectedCategory=null, controller=null, revision=0, wasActive=false, publicEntry=false;
+  let journal=null, selectedCharacter=null, selectedCategory=null, selectedEpisodeTab=null, controller=null, revision=0, wasActive=false, publicEntry=false;
   function activeK(){return !panel.hidden&&app.dataset.activeProject==='K'&&!app.classList.contains('hidden');}
   function clearImages(host){for(const img of host.querySelectorAll('img'))img.removeAttribute('src');}
   function wipeRender(){
@@ -27,7 +27,7 @@
   }
   function suppressEmpty(){for(const n of content.children)if(n.tagName==='P'&&n.textContent==='Раздел пока пуст.')n.setAttribute('data-k-journal-suppressed','true');}
   function clearLive(){
-    ++revision;controller?.abort();controller=null;journal=null;selectedCharacter=null;selectedCategory=null;wipeRender();
+    ++revision;controller?.abort();controller=null;journal=null;selectedCharacter=null;selectedCategory=null;selectedEpisodeTab=null;wipeRender();
     refresh.disabled=false;msg.className='small';msg.textContent='Выберите проект K.';
   }
   function validRef(s){return typeof s==='string'&&/^refs\/k-[A-Za-z0-9._-]+\.(?:jpg|png)$/.test(s)&&!s.includes('..');}
@@ -255,6 +255,30 @@
     layout.append(list,detail);root.append(layout);
     if(groups.has(selectedCharacter))selectCharacter(selectedCharacter);else showIndex();
   }
+  const episodeNavigation={"series": "Серии", "script": "Сценарий", "tabs": [["k-episode-01-astra-scene1", "Сцена 1 — Ночной Шанхай (рабочее название)"], ["k-episode-01-astra-scene2", "Сцена 2 — Ночная улица"], ["k-episode-01-scenes-01-02", "Авторский черновик"], ["k-episode-01-generation-queue", "Очередь референсов"]], "navLabel": "Сцены серии 1", "heading": "Серия 1"};
+  function renderEpisodeScripts(root,entries){
+    const cards=new Map([...entries,...(journal.get(episodeNavigation.series)||[])].map(e=>[e.cardId,e]));
+    const tabs=episodeNavigation.tabs.filter(([id])=>cards.has(id));
+    if(!tabs.length){appendGroupedCards(root,entries,false);return;}
+    const layout=make('div',undefined,'k-episode-layout');
+    const nav=make('nav',undefined,'k-episode-tabs');nav.setAttribute('aria-label',episodeNavigation.navLabel);
+    nav.append(make('h3',episodeNavigation.heading));
+    const detail=make('section',undefined,'k-episode-detail');detail.setAttribute('aria-live','polite');
+    const buttons=new Map();
+    function select(id){
+      if(!activeK()||!journal||!layout.isConnected||!cards.has(id))return;
+      selectedEpisodeTab=id;
+      for(const [key,b] of buttons){b.className=key===id?'active':'';b.setAttribute('aria-pressed',String(key===id));}
+      clearImages(detail);detail.replaceChildren();appendCard(detail,cards.get(id));
+    }
+    for(const [id,label] of tabs){
+      const b=make('button',label);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>select(id);buttons.set(id,b);nav.append(b);
+    }
+    layout.append(nav,detail);root.append(layout);
+    select(buttons.has(selectedEpisodeTab)?selectedEpisodeTab:tabs[0][0]);
+    const shown=new Set(tabs.map(t=>t[0]));
+    for(const entry of entries)if(!shown.has(entry.cardId))appendCard(root,entry);
+  }
   function render(){
     wipeRender();if(!activeK())return;
     if(!journal){if(refresh.disabled)suppressEmpty();return;}
@@ -262,6 +286,7 @@
     const entries=journal.get(name)||[];if(!entries.length)return;
     suppressEmpty();const root=make('div');root.id='k-journal-content';root.append(make('p',entries.length+' записей','small'));content.append(root);
     if(name==='Персонажи'){renderCharacters(root,entries);return;}
+    if(name===episodeNavigation.script){renderEpisodeScripts(root,entries);return;}
     appendGroupedCards(root,entries,name==="Техника");
   }
   async function loadJournal(){
