@@ -28,3 +28,12 @@
 
 #k-journal-content .k-character-planned-flag { display:block; font-size:10px; opacity:.72; margin-top:3px; font-weight:normal; }
 #k-journal-content .k-card-status[data-status="planned"] { opacity:.72; }
+
+#k-journal-content .k-production-document { line-height:1.55; }
+#k-journal-content .k-production-document h3, #k-journal-content .k-production-document h4 { margin:20px 0 8px; }
+#k-journal-content .k-production-table-wrap { max-width:100%; overflow-x:auto; margin:12px 0; }
+#k-journal-content .k-production-table { border-collapse:collapse; width:100%; min-width:850px; font-size:.9em; }
+#k-journal-content .k-production-table th, #k-journal-content .k-production-table td { border:1px solid currentColor; padding:8px; vertical-align:top; text-align:left; overflow-wrap:normal; }
+#k-journal-content .k-production-table td:nth-child(2) { white-space:nowrap; }
+#k-journal-content .k-production-table td:nth-child(5) { min-width:220px; }
+#k-journal-content .k-production-document code { white-space:nowrap; }

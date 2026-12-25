@@ -49,7 +49,8 @@
         const displayText=typeof e.displayText==='string'?e.displayText:null;
         const displayRefs=Array.isArray(e.displayRefs)?e.displayRefs.filter(validRef):null;
         const cardId=typeof e.card_id==='string'&&/^[a-z0-9._-]+$/i.test(e.card_id)?e.card_id:null;
-        return {id,name:characterName,title,text:e.text,refs,status,category,displayText,displayRefs,cardId};
+        const format=e.format==='markdown'?'markdown':'plain';
+        return {id,name:characterName,title,text:e.text,refs,status,category,displayText,displayRefs,cardId,format};
       }));
     }
     return clean;
@@ -61,6 +62,39 @@
     // Strict same-origin relative filename allow-list: no URL, traversal, query string or other project.
     im.src='./'+ref.ref;wrap.append(im);card.append(wrap);
   }
+  // Safe, narrowly scoped Markdown rendering for authored production documents.
+  function appendMarkdownInline(host,value){
+    for(const part of value.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)){
+      if(part.startsWith('**')&&part.endsWith('**')){const strong=make('strong');appendMarkdownInline(strong,part.slice(2,-2));host.append(strong);}
+      else if(part.startsWith('`')&&part.endsWith('`'))host.append(make('code',part.slice(1,-1)));
+      else if(part)host.append(document.createTextNode(part));
+    }
+  }
+  function renderProductionMarkdown(text){
+    const root=make('div',undefined,'k-production-document');
+    const lines=text.replace(/\r\n/g,'\n').split('\n');
+    const cells=line=>line.trim().slice(1,-1).split('|').map(v=>v.trim());
+    const isTable=line=>line&&line.trim().startsWith('|')&&line.trim().endsWith('|');
+    const isSeparator=line=>isTable(line)&&cells(line).every(c=>/^:?-{3,}:?$/.test(c));
+    for(let i=0;i<lines.length;){
+      const line=lines[i].trim();if(!line){i++;continue;}
+      if(isTable(line)&&isSeparator(lines[i+1])){
+        const wrap=make('div',undefined,'k-production-table-wrap');
+        const table=make('table',undefined,'k-production-table'),head=make('thead'),row=make('tr');
+        for(const c of cells(line)){const th=make('th');th.setAttribute('scope','col');appendMarkdownInline(th,c);row.append(th);}
+        head.append(row);table.append(head);const body=make('tbody');i+=2;
+        while(i<lines.length&&isTable(lines[i])){
+          const tr=make('tr');for(const c of cells(lines[i])){const td=make('td');appendMarkdownInline(td,c);tr.append(td);}body.append(tr);i++;
+        }
+        table.append(body);wrap.append(table);root.append(wrap);continue;
+      }
+      const heading=/^(#{1,6})\s+(.+)$/.exec(line);
+      if(heading){const h=make(heading[1].length<3?'h3':'h4');appendMarkdownInline(h,heading[2]);root.append(h);i++;continue;}
+      if(/^---+$/.test(line)){root.append(make('hr'));i++;continue;}
+      const para=make('p');appendMarkdownInline(para,line);root.append(para);i++;
+    }
+    return root;
+  }
   function appendCard(host,entry,number=null){
     const card=make('article',undefined,'block k-vault-card');
     const alternative=entry.status==='alternative';
@@ -70,7 +104,7 @@
       const label=archived?"Исторический архив · не канон":planned?plannedLabel:alternative?"Альтернатива · не канон":String(number).padStart(2,'0')+' · '+"Актуальная карточка";
       const badge=make('p',label,'small k-card-status');badge.dataset.status=archived?'archive':planned?'planned':alternative?'alternative':'active';card.append(badge);
     }
-    card.append(make('h3',entry.title),make('p',entry.text));
+    card.append(make('h3',entry.title),entry.format==='markdown'?renderProductionMarkdown(entry.text):make('p',entry.text));
     for(const ref of entry.refs)attachRef(card,ref);host.append(card);
   }
   function appendGroupedCards(host,entries,numbered=true){
