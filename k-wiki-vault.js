@@ -18,7 +18,7 @@
   const msg=make('p','Выберите проект K.','small');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
   actions.append(refresh,msg);controls.append(actions);bar.before(controls);
 
-  let journal=null, selectedCharacter=null, controller=null, revision=0, wasActive=false, publicEntry=false;
+  let journal=null, selectedCharacter=null, selectedCategory=null, controller=null, revision=0, wasActive=false, publicEntry=false;
   function activeK(){return !panel.hidden&&app.dataset.activeProject==='K'&&!app.classList.contains('hidden');}
   function clearImages(host){for(const img of host.querySelectorAll('img'))img.removeAttribute('src');}
   function wipeRender(){
@@ -27,7 +27,7 @@
   }
   function suppressEmpty(){for(const n of content.children)if(n.tagName==='P'&&n.textContent==='Раздел пока пуст.')n.setAttribute('data-k-journal-suppressed','true');}
   function clearLive(){
-    ++revision;controller?.abort();controller=null;journal=null;selectedCharacter=null;wipeRender();
+    ++revision;controller?.abort();controller=null;journal=null;selectedCharacter=null;selectedCategory=null;wipeRender();
     refresh.disabled=false;msg.className='small';msg.textContent='Выберите проект K.';
   }
   function validRef(s){return typeof s==='string'&&/^refs\/k-[A-Za-z0-9._-]+\.(?:jpg|png)$/.test(s)&&!s.includes('..');}
@@ -45,7 +45,10 @@
         const refs=Array.isArray(e.refs)?e.refs.filter(v=>v&&validRef(v.ref)&&typeof v.label==='string').map(v=>({label:v.label,ref:v.ref})):[];
         // Explicit status is authoritative. Legacy fallback is limited to the exact historical alternative.
         const status=e.status==='alternative'||e.status==='active'?e.status:(title.includes('Obsidian Fault')&&(name==="Персонажи"||name==="Техника")?'alternative':'active');
-        return {id,name:characterName,title,text:e.text,refs,status};
+        const category=typeof e.category==='string'&&e.category.trim()?e.category.trim():null;
+        const displayText=typeof e.displayText==='string'?e.displayText:null;
+        const displayRefs=Array.isArray(e.displayRefs)?e.displayRefs.filter(validRef):null;
+        return {id,name:characterName,title,text:e.text,refs,status,category,displayText,displayRefs};
       }));
     }
     return clean;
@@ -82,6 +85,36 @@
     });
     host.append(details);
   }
+  const characterUI={"categories": ["Общий образ", "Татуировки", "Техника / протез", "Очки", "Транспорт", "Одежда", "Обувь", "Характер", "Голос", "Реквизит", "Протектор / стопа"], "back": "← Все персонажи", "menu": "Разделы персонажа", "empty": "Пока нет данных", "choose": "Выберите персонажа", "brief": "Бриф для генерации", "copy": "Скопировать бриф", "copied": "Бриф скопирован", "manual": "Выделите текст и скопируйте вручную.", "briefStart": "ПРОЕКТ K · АКТУАЛЬНЫЙ БРИФ ДЛЯ ГЕНЕРАЦИИ", "briefRule": "Использовать только актуальные записи и рисунки ниже. Альтернативы, архив и прежние версии не входят в канон. Применять единый визуальный канон V3 Carbon Flow, эталон — карточки Ганнибала Чао: кинематографическое 2D-аниме, детализация 6,5/10, чёткие контуры, выразительные объёмные тени, выборочная фактура материалов. При общем плане упрощать мелкие детали. Без фотореализма и 3D.", "briefHandoff": "Для Higgsfield и других генераторов передайте этот бриф и сами изображения, скачанные по ссылкам. Сайт K не подключён к внешним генераторам автоматически.", "briefRefs": "АКТУАЛЬНЫЕ РЕФЕРЕНСЫ (ссылки на изображения)", "briefCanon": "ВИЗУАЛЬНЫЙ КАНОН K", "briefTesman": "Тесман: только протез № 02 Paper Crane является актуальным. № 07 и архив исключены из генерации. Фронтальный эскиз татуировок по размещению — лишь ориентир положения и размера; окончательная поверхность пигмента берётся с актуального общего листа.", "guide": "ПОДБОР РЕФЕРЕНСОВ ПОД КАДР", "portrait": "Портрет: общий образ + очки", "full": "Полный рост: общий образ, протез, татуировки и одежда", "backView": "Вид спины: общий образ + композиция татуировок и примерка", "car": "Сцена с автомобилем: транспорт (наружные ракурсы и салон)", "chaoDetail": "Деталь костюма или реквизита: соответствующая карточка, плюс общий образ."};
+  function characterCategory(entry){
+    return entry.category||characterUI.categories[0];
+  }
+  function briefForCharacter(group){
+    const current=group.entries.filter(e=>e.status!=='alternative');
+    const parts=[characterUI.briefStart,group.name,characterUI.briefRule];
+    if(group.key==='id:tesman')parts.push(characterUI.briefTesman);
+    const themes=[...new Set(current.map(characterCategory))];
+    for(const category of themes){
+      parts.push(category.toLocaleUpperCase('ru'));
+      for(const entry of current.filter(e=>characterCategory(e)===category))parts.push(entry.title+'\n'+entry.text);
+    }
+    const refs=new Map();
+    for(const entry of current)for(const ref of entry.refs)if(!refs.has(ref.ref))refs.set(ref.ref,ref.label);
+    if(refs.size)parts.push(characterUI.briefRefs,Array.from(refs,([ref,label])=>label+': '+new URL('./'+ref,document.baseURI).href).join('\n'));
+    const sceneGuides=group.key==='id:tesman'?[
+      [characterUI.portrait,[0,3]], [characterUI.full,[0,1,2,5,10]],
+      [characterUI.backView,[0,1]], [characterUI.car,[4]]
+    ]:[[characterUI.portrait,[0,3]],[characterUI.chaoDetail,[0,5,6,9]]];
+    parts.push(characterUI.guide,...sceneGuides.map(([label,ids])=>{
+      const chosen=new Map();
+      for(const entry of current.filter(e=>ids.some(i=>characterUI.categories[i]===characterCategory(e))))for(const ref of entry.refs){
+        if(characterCategory(entry)===characterUI.categories[0]&&entry.displayRefs&&!entry.displayRefs.includes(ref.ref))continue;
+        if(!chosen.has(ref.ref))chosen.set(ref.ref,ref.label);
+      }
+      return label+': '+Array.from(chosen,([ref,label])=>label+' — '+new URL('./'+ref,document.baseURI).href).join('; ');
+    }));
+    parts.push(characterUI.briefHandoff);return parts.join('\n\n');
+  }
   function renderCharacters(root,entries){
     const groups=new Map();
     for(const entry of entries){
@@ -89,19 +122,51 @@
       if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:entry.name,entries:[]});groups.get(groupKey).entries.push(entry);
     }
     const layout=make('div',undefined,'k-vault-character-layout');
-    const list=make('nav',undefined,'k-vault-character-list');list.setAttribute('aria-label','Персонажи K');
+    const list=make('nav',undefined,'k-vault-character-list');list.setAttribute('aria-label',characterUI.menu);
     const detail=make('section',undefined,'k-vault-character-detail');detail.setAttribute('aria-live','polite');
-    const buttons=new Map();
+    function showIndex(){
+      selectedCharacter=null;selectedCategory=null;clearImages(detail);list.replaceChildren();detail.replaceChildren(make('h2',characterUI.choose));
+      for(const [id,group] of groups){
+        const b=make('button',group.name);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectCharacter(id);list.append(b);
+      }
+    }
     function selectCharacter(groupKey){
       if(!activeK()||!journal||!layout.isConnected||!groups.has(groupKey))return;
-      const group=groups.get(groupKey);selectedCharacter=groupKey;
-      for(const [id,b] of buttons){b.className=id===groupKey?'active':'';b.setAttribute('aria-pressed',String(id===groupKey));}
-      clearImages(detail);detail.replaceChildren(make('h2',group.name));
-      // Only the selected character's reference images enter the DOM.
-      appendGroupedCards(detail,group.entries);
+      const group=groups.get(groupKey);
+      if(selectedCharacter!==groupKey)selectedCategory=null;
+      selectedCharacter=groupKey;list.replaceChildren();
+      const back=make('button',characterUI.back,'k-character-back');back.type='button';back.onclick=showIndex;
+      const selected=make('button',group.name,'active k-character-selected');selected.type='button';selected.setAttribute('aria-pressed','true');selected.onclick=showIndex;
+      list.append(selected);
+      const present=new Set(group.entries.map(characterCategory));
+      const categories=[...characterUI.categories.filter(c=>present.has(c)),...Array.from(present).filter(c=>!characterUI.categories.includes(c))];
+      // Keep explicitly relevant empty clothing/voice visible; never imply data exists.
+      
+      const buttons=new Map();
+      function selectCategory(category){
+        selectedCategory=category;
+        for(const [key,b] of buttons){b.className=key===category?'active k-character-subsection':'k-character-subsection';b.setAttribute('aria-pressed',String(key===category));}
+        clearImages(detail);detail.replaceChildren(make('h2',group.name+' / '+(category==='__brief'?characterUI.brief:category)));
+        if(category==='__brief'){
+          const txt=briefForCharacter(group);
+          const copy=make('button',characterUI.copy,'primary');copy.type='button';
+          const message=make('p',undefined,'small');message.setAttribute('role','status');
+          const field=make('textarea',undefined,'k-character-brief');field.value=txt;field.readOnly=true;field.rows=18;field.setAttribute('aria-label',characterUI.brief);
+          copy.onclick=async()=>{try{await navigator.clipboard.writeText(txt);message.textContent=characterUI.copied;}catch{field.focus();field.select();message.textContent=characterUI.manual;}};
+          detail.append(copy,message,field);return;
+        }
+        const cards=group.entries.filter(e=>characterCategory(e)===category);
+        if(!cards.length){detail.append(make('p',characterUI.empty,'small'));return;}
+        appendGroupedCards(detail,cards.map(e=>({...e,text:e.displayText||e.text,refs:e.displayRefs?e.refs.filter(r=>e.displayRefs.includes(r.ref)):e.refs})));
+      }
+      for(const category of [...categories,'__brief']){
+        const b=make('button',category==='__brief'?characterUI.brief:category,'k-character-subsection');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectCategory(category);buttons.set(category,b);list.append(b);
+      }
+      list.append(back);
+      selectCategory(buttons.has(selectedCategory)?selectedCategory:(categories[0]||'__brief'));
     }
-    for(const [id,group] of groups){const b=make('button',group.name);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectCharacter(id);buttons.set(id,b);list.append(b);}
-    layout.append(list,detail);root.append(layout);selectCharacter(groups.has(selectedCharacter)?selectedCharacter:groups.keys().next().value);
+    layout.append(list,detail);root.append(layout);
+    if(groups.has(selectedCharacter))selectCharacter(selectedCharacter);else showIndex();
   }
   function render(){
     wipeRender();if(!activeK())return;
