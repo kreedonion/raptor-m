@@ -13,3 +13,9 @@
 @media (max-width:720px) { #k-journal-content .k-vault-character-layout { grid-template-columns:minmax(0,1fr); gap:12px; } #k-journal-content .k-vault-character-list { flex-direction:row; flex-wrap:wrap; } #k-journal-content .k-vault-character-list button { width:auto; max-width:100%; } }
 #project-k-workspace [data-k-journal-suppressed="true"] { display:none !important; }
 #k-public-entry { display:block; margin-top:12px; }
+
+#k-journal-content .k-card-status { margin:0 0 6px; font-size:12px; font-weight:700; letter-spacing:.04em; }
+#k-journal-content .k-card-status[data-status="alternative"] { opacity:.72; }
+#k-journal-content .k-vault-alternatives { margin:18px 0 0; padding:12px; border:1px solid currentColor; border-radius:8px; }
+#k-journal-content .k-vault-alternatives summary { cursor:pointer; font-weight:700; padding:4px; }
+#k-journal-content .k-vault-alternative-cards { margin-top:12px; }

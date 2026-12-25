@@ -43,7 +43,9 @@
         const characterName=typeof e.name==='string'&&e.name.trim()?e.name.trim():title.trim();
         const id=typeof e.id==='string'&&e.id.trim()?e.id.trim():null;
         const refs=Array.isArray(e.refs)?e.refs.filter(v=>v&&validRef(v.ref)&&typeof v.label==='string').map(v=>({label:v.label,ref:v.ref})):[];
-        return {id,name:characterName,title,text:e.text,refs};
+        // Explicit status is authoritative. Legacy fallback is limited to the exact historical alternative.
+        const status=e.status==='alternative'||e.status==='active'?e.status:(title.includes('Obsidian Fault')&&(name==="Персонажи"||name==="Техника")?'alternative':'active');
+        return {id,name:characterName,title,text:e.text,refs,status};
       }));
     }
     return clean;
@@ -55,9 +57,30 @@
     // Strict same-origin relative filename allow-list: no URL, traversal, query string or other project.
     im.src='./'+ref.ref;wrap.append(im);card.append(wrap);
   }
-  function appendCard(host,entry){
-    const card=make('article',undefined,'block k-vault-card');card.append(make('h3',entry.title),make('p',entry.text));
+  function appendCard(host,entry,number=null){
+    const card=make('article',undefined,'block k-vault-card');
+    const alternative=entry.status==='alternative';
+    if(number!==null||alternative){
+      const label=alternative?"Альтернатива · не канон":String(number).padStart(2,'0')+' · '+"Актуальная карточка";
+      const badge=make('p',label,'small k-card-status');badge.dataset.status=alternative?'alternative':'active';card.append(badge);
+    }
+    card.append(make('h3',entry.title),make('p',entry.text));
     for(const ref of entry.refs)attachRef(card,ref);host.append(card);
+  }
+  function appendGroupedCards(host,entries,numbered=true){
+    const active=entries.filter(e=>e.status!=='alternative');
+    const alternatives=entries.filter(e=>e.status==='alternative');
+    active.forEach((entry,index)=>appendCard(host,entry,numbered?index+1:null));
+    if(!alternatives.length)return;
+    const details=make('details',undefined,'k-vault-alternatives');
+    const summary=make('summary',"Альтернативы"+ ' ('+alternatives.length+')');
+    details.append(summary);
+    const inner=make('div',undefined,'k-vault-alternative-cards');details.append(inner);
+    let loaded=false;
+    details.addEventListener('toggle',()=>{
+      if(details.open&&!loaded){loaded=true;for(const entry of alternatives)appendCard(inner,entry);}
+    });
+    host.append(details);
   }
   function renderCharacters(root,entries){
     const groups=new Map();
@@ -75,7 +98,7 @@
       for(const [id,b] of buttons){b.className=id===groupKey?'active':'';b.setAttribute('aria-pressed',String(id===groupKey));}
       clearImages(detail);detail.replaceChildren(make('h2',group.name));
       // Only the selected character's reference images enter the DOM.
-      for(const entry of group.entries)appendCard(detail,entry);
+      appendGroupedCards(detail,group.entries);
     }
     for(const [id,group] of groups){const b=make('button',group.name);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectCharacter(id);buttons.set(id,b);list.append(b);}
     layout.append(list,detail);root.append(layout);selectCharacter(groups.has(selectedCharacter)?selectedCharacter:groups.keys().next().value);
@@ -87,7 +110,7 @@
     const entries=journal.get(name)||[];if(!entries.length)return;
     suppressEmpty();const root=make('div');root.id='k-journal-content';root.append(make('p',entries.length+' записей','small'));content.append(root);
     if(name==='Персонажи'){renderCharacters(root,entries);return;}
-    for(const entry of entries)appendCard(root,entry);
+    appendGroupedCards(root,entries,name==="Техника");
   }
   async function loadJournal(){
     if(!activeK())return;
