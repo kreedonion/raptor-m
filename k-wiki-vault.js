@@ -1,156 +1,144 @@
 (() => {
   'use strict';
-  const panel = document.getElementById('project-k-workspace');
-  const switcher = document.getElementById('project-choice');
-  const logout = document.getElementById('logout');
-  const app = document.getElementById('app');
-  const bar = panel?.querySelector('[aria-label="Разделы проекта K"]');
-  const content = bar?.nextElementSibling;
-  if (!panel || !switcher || !bar || !content || !logout || !app || document.getElementById('k-vault-controls')) return;
+  // Public K project data. This extension never touches W or asks for a K access key.
+  const panel=document.getElementById('project-k-workspace');
+  const switcher=document.getElementById('project-choice');
+  const logout=document.getElementById('logout');
+  const app=document.getElementById('app');
+  const bar=panel?.querySelector('[aria-label="Разделы проекта K"]');
+  const content=bar?.nextElementSibling;
+  if(!panel||!switcher||!bar||!content||!logout||!app||document.getElementById('k-journal-controls'))return;
+  const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+  const sections=new Set(Array.from(bar.querySelectorAll('button'),b=>b.textContent.trim()));
+  const controls=make('section',undefined,'panel');controls.id='k-journal-controls';
+  controls.append(make('p','Журнал проекта K','eyebrow'));
+  controls.append(make('p','Материалы проекта открыты.','small'));
+  const actions=make('div',undefined,'k-journal-actions');
+  const refresh=make('button','Обновить','primary');refresh.type='button';
+  const msg=make('p','Выберите проект K.','small');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
+  actions.append(refresh,msg);controls.append(actions);bar.before(controls);
 
-  const make = (tag, text, cls) => {const e=document.createElement(tag); if (text !== undefined) e.textContent=text; if(cls)e.className=cls; return e;};
-  const sections = new Set(Array.from(bar.querySelectorAll('button'), b => b.textContent.trim()));
-  const controls = make('section',undefined,'panel'); controls.id='k-vault-controls';
-  controls.append(make('p','Защищённый журнал проекта K','eyebrow'));
-  controls.append(make('p','Авторские материалы зашифрованы. Введите отдельный ключ K; он не сохраняется и не отправляется на сервер.','small'));
-  const form=make('form'); form.autocomplete='off';
-  const label=make('label','Ключ K'); label.htmlFor='k-vault-key';
-  const field=make('input'); field.id='k-vault-key'; field.type='password'; field.autocomplete='off'; field.spellcheck=false; field.required=true;
-  const actions=make('div',undefined,'k-vault-actions');
-  const unlock=make('button','Открыть журнал','primary'); unlock.type='submit';
-  const lock=make('button','Закрыть журнал'); lock.type='button'; lock.hidden=true;
-  const msg=make('p','Журнал закрыт.','small'); msg.setAttribute('role','status'); msg.setAttribute('aria-live','polite');
-  actions.append(unlock,lock); form.append(label,field,actions); controls.append(form,msg); bar.before(controls);
-
-  let key=null, journal=null, revision=0, controller=null, selectedCharacter=null;
-  const urls = new Set();
-  const imageTypes=new Set(['image/png','image/jpeg','image/webp','image/gif']);
+  let journal=null, selectedCharacter=null, controller=null, revision=0, wasActive=false, publicEntry=false;
+  function activeK(){return !panel.hidden&&app.dataset.activeProject==='K'&&!app.classList.contains('hidden');}
+  function clearImages(host){for(const img of host.querySelectorAll('img'))img.removeAttribute('src');}
   function wipeRender(){
-    const old=content.querySelector('#k-vault-private'); if(old) old.remove();
-    for (const n of content.querySelectorAll('[data-k-vault-suppressed="true"]')) n.removeAttribute('data-k-vault-suppressed');
-    for(const url of urls) URL.revokeObjectURL(url); urls.clear();
+    const old=content.querySelector('#k-journal-content');if(old){clearImages(old);old.remove();}
+    for(const n of content.querySelectorAll('[data-k-journal-suppressed="true"]'))n.removeAttribute('data-k-journal-suppressed');
   }
-  function activeK(){return !panel.hidden && app.dataset.activeProject==='K' && !app.classList.contains('hidden');}
-  function isCurrent(n){return n===revision && activeK();}
-  function closeVault(){
-    ++revision; controller?.abort(); controller=null; key=null; journal=null; selectedCharacter=null;
-    wipeRender(); field.value=''; field.hidden=false; label.hidden=false; field.required=true; unlock.hidden=false; unlock.disabled=false; lock.hidden=true;
-    msg.className='small'; msg.textContent='Журнал закрыт.';
+  function suppressEmpty(){for(const n of content.children)if(n.tagName==='P'&&n.textContent==='Раздел пока пуст.')n.setAttribute('data-k-journal-suppressed','true');}
+  function clearLive(){
+    ++revision;controller?.abort();controller=null;journal=null;selectedCharacter=null;wipeRender();
+    refresh.disabled=false;msg.className='small';msg.textContent='Выберите проект K.';
   }
-  function fromB64(s){
-    if(typeof s!=='string'|| !/^[A-Za-z0-9_-]+={0,2}$/.test(s)|| s.length%4===1) throw Error('bad encoding');
-    const v=s.replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');
-    return Uint8Array.from(atob(v+'='.repeat((4-v.length%4)%4)), c=>c.charCodeAt(0));
-  }
-  function validRef(s){return typeof s==='string' && /^(?:refs\/|k-refs\/)[A-Za-z0-9._/-]+\.enc\.json$/.test(s) && !s.split('/').some(v=>!v||v==='.'||v==='..');}
-  async function decryptEnvelope(url, cryptoKey, signal){
-    const r=await fetch(url,{cache:'no-store',credentials:'omit',signal,redirect:'error'}); if(!r.ok) throw Error('fetch');
-    const raw=await r.json(); const iv=fromB64(raw.iv), data=fromB64(raw.data);
-    if(iv.byteLength!==12 || data.byteLength<16) throw Error('invalid envelope');
-    return {bytes:await crypto.subtle.decrypt({name:'AES-GCM',iv,tagLength:128}, cryptoKey,data),mime:raw.mime};
-  }
+  function validRef(s){return typeof s==='string'&&/^refs\/k-[A-Za-z0-9._-]+\.(?:jpg|png)$/.test(s)&&!s.includes('..');}
   function normalise(data){
-    if(!data || typeof data!=='object' || Array.isArray(data) || !data.sections || typeof data.sections!=='object' || Array.isArray(data.sections)) throw Error('invalid journal');
-    const clean = new Map();
+    if(!data||typeof data!=='object'||Array.isArray(data)||!data.sections||typeof data.sections!=='object'||Array.isArray(data.sections))throw Error('invalid journal');
+    const clean=new Map();
     for(const name of sections){
-      const entries=data.sections[name]; if(entries===undefined)continue;
-      if(!Array.isArray(entries)) throw Error('invalid entries');
-      clean.set(name, entries.map(e=>{
-        if(!e|| typeof e.text!=='string'||(typeof e.title!=='string'&&(name!=='Персонажи'||typeof e.name!=='string'))) throw Error('invalid card');
-        const refs=Array.isArray(e.refs)?e.refs.filter(v=>v&&validRef(v.ref)&&typeof v.label==='string').map(v=>({label:v.label,ref:v.ref,mime:imageTypes.has(v.mime)?v.mime:undefined})):[];
+      const entries=data.sections[name];if(entries===undefined)continue;
+      if(!Array.isArray(entries))throw Error('invalid entries');
+      clean.set(name,entries.map(e=>{
+        if(!e||typeof e.text!=='string'||(typeof e.title!=='string'&&(name!=='Персонажи'||typeof e.name!=='string')))throw Error('invalid card');
         const title=typeof e.title==='string'?e.title:e.name;
         const characterName=typeof e.name==='string'&&e.name.trim()?e.name.trim():title.trim();
         const id=typeof e.id==='string'&&e.id.trim()?e.id.trim():null;
+        const refs=Array.isArray(e.refs)?e.refs.filter(v=>v&&validRef(v.ref)&&typeof v.label==='string').map(v=>({label:v.label,ref:v.ref})):[];
         return {id,name:characterName,title,text:e.text,refs};
       }));
     }
     return clean;
   }
-  function attachRef(card, ref, renderVersion, renderKey){
-    const wrap=make('div',undefined,'block'); wrap.append(make('h3',ref.label));
-    const load=make('button','Показать референс'); load.type='button'; wrap.append(load); card.append(wrap);
-    load.onclick=async()=>{
-      if(!isCurrent(renderVersion)||key!==renderKey||!wrap.isConnected)return;
-      load.disabled=true; load.textContent='Загрузка…';
-      try{
-        const {bytes,mime:envelopeMime}=await decryptEnvelope('./'+ref.ref,renderKey,controller?.signal);
-        if(!isCurrent(renderVersion)||key!==renderKey||!wrap.isConnected)return;
-        const mime=ref.mime||envelopeMime||'image/png'; if(!imageTypes.has(mime))throw Error('bad mime');
-        const url=URL.createObjectURL(new Blob([bytes],{type:mime})); urls.add(url);
-        const im=make('img',undefined,'k-vault-ref'); im.alt=ref.label; im.src=url; load.replaceWith(im);
-      }catch{if(isCurrent(renderVersion)&&key===renderKey&&wrap.isConnected){load.disabled=false;load.textContent='Не удалось загрузить. Повторить';}}
-    };
-    return load;
+  function attachRef(card,ref){
+    const wrap=make('figure',undefined,'block k-journal-ref');wrap.append(make('figcaption',ref.label));
+    const im=make('img',undefined,'k-vault-ref');im.alt=ref.label;im.loading='eager';im.decoding='async';im.referrerPolicy='no-referrer';
+    im.onerror=()=>{if(im.isConnected)im.replaceWith(make('p','Не удалось загрузить изображение. Обновите журнал.','small'));};
+    // Strict same-origin relative filename allow-list: no URL, traversal, query string or other project.
+    im.src='./'+ref.ref;wrap.append(im);card.append(wrap);
   }
-  function appendCard(host, entry, renderVersion, renderKey){
-    const card=make('article',undefined,'block k-vault-card'); card.append(make('h3',entry.title),make('p',entry.text));
-    const loads=entry.refs.map(ref=>attachRef(card,ref,renderVersion,renderKey)); host.append(card); return loads;
+  function appendCard(host,entry){
+    const card=make('article',undefined,'block k-vault-card');card.append(make('h3',entry.title),make('p',entry.text));
+    for(const ref of entry.refs)attachRef(card,ref);host.append(card);
   }
   function renderCharacters(root,entries){
     const groups=new Map();
     for(const entry of entries){
       const groupKey=entry.id?'id:'+entry.id:'name:'+entry.name.toLocaleLowerCase('ru');
-      if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:entry.name,entries:[]});
-      groups.get(groupKey).entries.push(entry);
+      if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:entry.name,entries:[]});groups.get(groupKey).entries.push(entry);
     }
     const layout=make('div',undefined,'k-vault-character-layout');
-    const list=make('nav',undefined,'k-vault-character-list'); list.setAttribute('aria-label','Персонажи K');
-    const detail=make('section',undefined,'k-vault-character-detail'); detail.setAttribute('aria-live','polite');
+    const list=make('nav',undefined,'k-vault-character-list');list.setAttribute('aria-label','Персонажи K');
+    const detail=make('section',undefined,'k-vault-character-detail');detail.setAttribute('aria-live','polite');
     const buttons=new Map();
     function selectCharacter(groupKey){
-      if(!activeK()||!key||!journal||!layout.isConnected||!groups.has(groupKey))return;
-      const group=groups.get(groupKey); selectedCharacter=groupKey;
-      ++revision; controller?.abort(); controller=new AbortController();
-      for(const url of urls)URL.revokeObjectURL(url); urls.clear();
-      for(const [id,b] of buttons){b.className=id===groupKey?'active':''; b.setAttribute('aria-pressed',String(id===groupKey));}
-      detail.replaceChildren(make('h2',group.name));
-      const n=revision,savedKey=key; const loads=[];
-      for(const entry of group.entries)loads.push(...appendCard(detail,entry,n,savedKey));
-      // Selecting a character opens all of that character’s visual references, while other categories keep their explicit load button.
-      for(const load of loads)void load.onclick();
+      if(!activeK()||!journal||!layout.isConnected||!groups.has(groupKey))return;
+      const group=groups.get(groupKey);selectedCharacter=groupKey;
+      for(const [id,b] of buttons){b.className=id===groupKey?'active':'';b.setAttribute('aria-pressed',String(id===groupKey));}
+      clearImages(detail);detail.replaceChildren(make('h2',group.name));
+      // Only the selected character's reference images enter the DOM.
+      for(const entry of group.entries)appendCard(detail,entry);
     }
     for(const [id,group] of groups){const b=make('button',group.name);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectCharacter(id);buttons.set(id,b);list.append(b);}
-    layout.append(list,detail);root.append(layout);
-    selectCharacter(groups.has(selectedCharacter)?selectedCharacter:groups.keys().next().value);
+    layout.append(list,detail);root.append(layout);selectCharacter(groups.has(selectedCharacter)?selectedCharacter:groups.keys().next().value);
   }
   function render(){
-    // Invalidate all in-flight images whenever a category changes; key/journal stay in memory while K is open.
-    ++revision; controller?.abort(); controller=new AbortController(); wipeRender();
-    if(!activeK()||!key||!journal)return;
-    const name=bar.querySelector('button.active')?.textContent.trim(); if(!sections.has(name))return;
-    const entries=journal.get(name)||[]; if(!entries.length)return;
-    for(const n of content.children) if(n.tagName==='P'&&n.textContent==='Раздел пока пуст.')n.setAttribute('data-k-vault-suppressed','true');
-    const root=make('div'); root.id='k-vault-private';
-    root.append(make('p','Закрытые материалы · '+entries.length+' записей','small'));
-    content.append(root);
+    wipeRender();if(!activeK())return;
+    if(!journal){if(refresh.disabled)suppressEmpty();return;}
+    const name=bar.querySelector('button.active')?.textContent.trim();if(!sections.has(name))return;
+    const entries=journal.get(name)||[];if(!entries.length)return;
+    suppressEmpty();const root=make('div');root.id='k-journal-content';root.append(make('p',entries.length+' записей','small'));content.append(root);
     if(name==='Персонажи'){renderCharacters(root,entries);return;}
-    const n=revision,savedKey=key;
-    for(const entry of entries)appendCard(root,entry,n,savedKey);
+    for(const entry of entries)appendCard(root,entry);
   }
-  form.addEventListener('submit',async e=>{
-    e.preventDefault(); if(!activeK()||unlock.disabled||key)return;
-    const n=++revision; controller?.abort(); controller=new AbortController(); const signal=controller.signal;
-    let input=field.value.trim(); field.value=''; unlock.disabled=true; msg.className='small'; msg.textContent='Проверка ключа…';
+  async function loadJournal(){
+    if(!activeK())return;
+    const n=++revision;controller?.abort();controller=new AbortController();const signal=controller.signal;
+    journal=null;refresh.disabled=true;msg.className='small';msg.textContent='Загрузка материалов…';render();
     try{
-      if(!/^[A-Za-z0-9_-]{43}$/.test(input))throw Error('bad key');
-      const raw=fromB64(input); input=''; if(raw.byteLength!==32)throw Error('bad key');
-      const candidate=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']); raw.fill(0);
-      const {bytes}=await decryptEnvelope('./k-journal.enc.json',candidate,signal);
-      if(!isCurrent(n))return;
-      const parsed=normalise(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
-      new Uint8Array(bytes).fill(0); key=candidate; journal=parsed;
-      field.required=false; field.hidden=true; label.hidden=true; unlock.hidden=true; lock.hidden=false;
-      msg.textContent='Журнал открыт. Выберите раздел проекта.'; render();
-    }catch{if(isCurrent(n)){key=null;journal=null;wipeRender();msg.className='err';msg.textContent='Не удалось открыть журнал: проверьте отдельный ключ K и наличие зашифрованного файла.';}}
-    finally{input=''; if(isCurrent(n)&&!key)unlock.disabled=false;}
-  });
-  lock.addEventListener('click',closeVault);
-  bar.addEventListener('click',e=>{if(e.target.closest('button')){if(!key){if(unlock.disabled)closeVault();}else render();}});
-  switcher.addEventListener('click',()=>{if(!activeK())closeVault();});
-  logout.addEventListener('click',closeVault);
-  // Also clear if the original app changes project or is logged out through any other path.
-  const observer=new MutationObserver(()=>{if(!activeK()&&(key||journal||unlock.disabled||field.value))closeVault();});
+      const r=await fetch('./k-journal.json',{cache:'no-store',credentials:'omit',signal,redirect:'error'});if(!r.ok)throw Error('fetch');
+      const parsed=normalise(await r.json());if(n!==revision||!activeK())return;
+      journal=parsed;refresh.disabled=false;msg.textContent='Материалы загружены.';render();
+    }catch{if(n===revision&&activeK()){journal=null;refresh.disabled=false;msg.className='err';msg.textContent='Не удалось загрузить журнал. Нажмите «Обновить», чтобы повторить.';render();}}
+    finally{if(n===revision)controller=null;}
+  }
+  function syncEnvironment(){
+    const active=activeK();const entered=active&&!wasActive;const left=!active&&wasActive;wasActive=active;
+    if(left||(!active&&(journal||controller)))clearLive();
+    if(entered)void loadJournal();
+  }
+  // A fresh visitor can explicitly open K without entering the W code. Never alter W key/session state.
+  const gate=document.getElementById('gate');
+  const kChoice=Array.from(switcher.querySelectorAll('button')).find(b=>b.textContent.trim()==='K');
+  const wChoice=Array.from(switcher.querySelectorAll('button')).find(b=>b.textContent.trim()==='W');
+  if(gate&&kChoice&&wChoice&&!document.getElementById('k-public-entry')){
+    const entry=make('button','Открыть проект K');entry.id='k-public-entry';entry.type='button';gate.append(entry);
+    function leavePublicK(){
+      // Hide the entire app before resetting the selector; never invoke W's handler on this path.
+      publicEntry=false;app.classList.add('hidden');app.dataset.activeProject='W';panel.hidden=true;
+      wChoice.classList.add('active');kChoice.classList.remove('active');wChoice.setAttribute('aria-pressed','true');kChoice.setAttribute('aria-pressed','false');
+      gate.classList.remove('hidden');syncEnvironment();
+    }
+    entry.addEventListener('click',()=>{
+      if(gate.classList.contains('hidden')||!app.classList.contains('hidden'))return;
+      // Select K while the app remains hidden. Only reveal if the original K selector succeeded.
+      publicEntry=true;kChoice.click();
+      if(app.dataset.activeProject!=='K'||panel.hidden){publicEntry=false;return;}
+      gate.classList.add('hidden');app.classList.remove('hidden');syncEnvironment();
+    });
+    switcher.addEventListener('click',e=>{
+      if(publicEntry&&e.target.closest('button')===wChoice){e.preventDefault();e.stopImmediatePropagation();leavePublicK();}
+    },true);
+    // In public-only K, closing K must not invoke W's existing logout or touch its saved access key.
+    app.addEventListener('click',e=>{
+      if(publicEntry&&e.target.closest('button')===logout){e.preventDefault();e.stopImmediatePropagation();leavePublicK();}
+    },true);
+  }
+  refresh.addEventListener('click',()=>{void loadJournal();});
+  bar.addEventListener('click',e=>{if(e.target.closest('button'))render();});
+  switcher.addEventListener('click',syncEnvironment);
+  logout.addEventListener('click',()=>{wasActive=false;clearLive();});
+  const observer=new MutationObserver(syncEnvironment);
   observer.observe(app,{attributes:true,attributeFilter:['data-active-project','class']});
   observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
-  window.addEventListener('pagehide',closeVault);
+  window.addEventListener('pagehide',()=>{wasActive=false;clearLive();});window.addEventListener('pageshow',syncEnvironment);
+  syncEnvironment();
 })();
