@@ -94,6 +94,7 @@
     const parts=[characterUI.briefStart,group.name,characterUI.briefRule];
     if(group.key==='id:tesman')parts.push(characterUI.briefTesman);
     const themes=[...new Set(current.map(characterCategory))];
+    const role="Роль в проекте";const roleIndex=themes.indexOf(role);if(roleIndex>=0){themes.splice(roleIndex,1);themes.unshift(role);}
     for(const category of themes){
       parts.push(category.toLocaleUpperCase('ru'));
       for(const entry of current.filter(e=>characterCategory(e)===category))parts.push(entry.title+'\n'+entry.text);
@@ -140,6 +141,7 @@
       list.append(selected);
       const present=new Set(group.entries.map(characterCategory));
       const categories=[...characterUI.categories.filter(c=>present.has(c)),...Array.from(present).filter(c=>!characterUI.categories.includes(c))];
+      const role="Роль в проекте";const roleIndex=categories.indexOf(role);if(roleIndex>=0){categories.splice(roleIndex,1);categories.unshift(role);}
       // Keep explicitly relevant empty clothing/voice visible; never imply data exists.
       
       const buttons=new Map();
