@@ -1,4 +1,3 @@
-
 (() => {
   'use strict';
   const panel = document.getElementById('project-k-workspace');
@@ -23,7 +22,7 @@
   const msg=make('p','Журнал закрыт.','small'); msg.setAttribute('role','status'); msg.setAttribute('aria-live','polite');
   actions.append(unlock,lock); form.append(label,field,actions); controls.append(form,msg); bar.before(controls);
 
-  let key=null, journal=null, revision=0, controller=null;
+  let key=null, journal=null, revision=0, controller=null, selectedCharacter=null;
   const urls = new Set();
   const imageTypes=new Set(['image/png','image/jpeg','image/webp','image/gif']);
   function wipeRender(){
@@ -34,7 +33,7 @@
   function activeK(){return !panel.hidden && app.dataset.activeProject==='K' && !app.classList.contains('hidden');}
   function isCurrent(n){return n===revision && activeK();}
   function closeVault(){
-    ++revision; controller?.abort(); controller=null; key=null; journal=null;
+    ++revision; controller?.abort(); controller=null; key=null; journal=null; selectedCharacter=null;
     wipeRender(); field.value=''; field.hidden=false; label.hidden=false; field.required=true; unlock.hidden=false; unlock.disabled=false; lock.hidden=true;
     msg.className='small'; msg.textContent='Журнал закрыт.';
   }
@@ -57,9 +56,12 @@
       const entries=data.sections[name]; if(entries===undefined)continue;
       if(!Array.isArray(entries)) throw Error('invalid entries');
       clean.set(name, entries.map(e=>{
-        if(!e|| typeof e.title!=='string'|| typeof e.text!=='string') throw Error('invalid card');
+        if(!e|| typeof e.text!=='string'||(typeof e.title!=='string'&&(name!=='Персонажи'||typeof e.name!=='string'))) throw Error('invalid card');
         const refs=Array.isArray(e.refs)?e.refs.filter(v=>v&&validRef(v.ref)&&typeof v.label==='string').map(v=>({label:v.label,ref:v.ref,mime:imageTypes.has(v.mime)?v.mime:undefined})):[];
-        return {title:e.title,text:e.text,refs};
+        const title=typeof e.title==='string'?e.title:e.name;
+        const characterName=typeof e.name==='string'&&e.name.trim()?e.name.trim():title.trim();
+        const id=typeof e.id==='string'&&e.id.trim()?e.id.trim():null;
+        return {id,name:characterName,title,text:e.text,refs};
       }));
     }
     return clean;
@@ -78,6 +80,38 @@
         const im=make('img',undefined,'k-vault-ref'); im.alt=ref.label; im.src=url; load.replaceWith(im);
       }catch{if(isCurrent(renderVersion)&&key===renderKey&&wrap.isConnected){load.disabled=false;load.textContent='Не удалось загрузить. Повторить';}}
     };
+    return load;
+  }
+  function appendCard(host, entry, renderVersion, renderKey){
+    const card=make('article',undefined,'block k-vault-card'); card.append(make('h3',entry.title),make('p',entry.text));
+    const loads=entry.refs.map(ref=>attachRef(card,ref,renderVersion,renderKey)); host.append(card); return loads;
+  }
+  function renderCharacters(root,entries){
+    const groups=new Map();
+    for(const entry of entries){
+      const groupKey=entry.id?'id:'+entry.id:'name:'+entry.name.toLocaleLowerCase('ru');
+      if(!groups.has(groupKey))groups.set(groupKey,{key:groupKey,name:entry.name,entries:[]});
+      groups.get(groupKey).entries.push(entry);
+    }
+    const layout=make('div',undefined,'k-vault-character-layout');
+    const list=make('nav',undefined,'k-vault-character-list'); list.setAttribute('aria-label','Персонажи K');
+    const detail=make('section',undefined,'k-vault-character-detail'); detail.setAttribute('aria-live','polite');
+    const buttons=new Map();
+    function selectCharacter(groupKey){
+      if(!activeK()||!key||!journal||!layout.isConnected||!groups.has(groupKey))return;
+      const group=groups.get(groupKey); selectedCharacter=groupKey;
+      ++revision; controller?.abort(); controller=new AbortController();
+      for(const url of urls)URL.revokeObjectURL(url); urls.clear();
+      for(const [id,b] of buttons){b.className=id===groupKey?'active':''; b.setAttribute('aria-pressed',String(id===groupKey));}
+      detail.replaceChildren(make('h2',group.name));
+      const n=revision,savedKey=key; const loads=[];
+      for(const entry of group.entries)loads.push(...appendCard(detail,entry,n,savedKey));
+      // Selecting a character opens all of that character’s visual references, while other categories keep their explicit load button.
+      for(const load of loads)void load.onclick();
+    }
+    for(const [id,group] of groups){const b=make('button',group.name);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectCharacter(id);buttons.set(id,b);list.append(b);}
+    layout.append(list,detail);root.append(layout);
+    selectCharacter(groups.has(selectedCharacter)?selectedCharacter:groups.keys().next().value);
   }
   function render(){
     // Invalidate all in-flight images whenever a category changes; key/journal stay in memory while K is open.
@@ -88,12 +122,10 @@
     for(const n of content.children) if(n.tagName==='P'&&n.textContent==='Раздел пока пуст.')n.setAttribute('data-k-vault-suppressed','true');
     const root=make('div'); root.id='k-vault-private';
     root.append(make('p','Закрытые материалы · '+entries.length+' записей','small'));
-    const n=revision, savedKey=key;
-    for(const entry of entries){
-      const card=make('article',undefined,'block k-vault-card'); card.append(make('h3',entry.title),make('p',entry.text));
-      for(const ref of entry.refs)attachRef(card,ref,n,savedKey); root.append(card);
-    }
     content.append(root);
+    if(name==='Персонажи'){renderCharacters(root,entries);return;}
+    const n=revision,savedKey=key;
+    for(const entry of entries)appendCard(root,entry,n,savedKey);
   }
   form.addEventListener('submit',async e=>{
     e.preventDefault(); if(!activeK()||unlock.disabled||key)return;
@@ -122,4 +154,3 @@
   observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
   window.addEventListener('pagehide',closeVault);
 })();
-
