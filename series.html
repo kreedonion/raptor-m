@@ -37,4 +37,30 @@ if(view==='author'){const head=el('div','panel');head.append(el('div','eyebrow',
 if(view==='motion'){let b=el('div','panel');b.append(el('h2','','Покадровая постановка'),el('p','','Ставим опорные кадры на точное время, прописываем ракурс, деталь, действие и переход. Утверждаем изображения перед передачей на анимацию.'));let a=document.createElement('a');a.textContent='Открыть монтажную шкалу ↗';a.href='./motion.html';a.style.color='#4fae6c';b.append(a);extra.append(b);return}}
 ;for(const b of $('workspace').children)b.onclick=()=>section(b.dataset.view);$('open').onclick=()=>open();$('key').onkeydown=e=>{if(e.key==='Enter')open()};$('logout').onclick=async()=>{try{await rememberKey(null)}catch{};window.RaptorLayoutEditor?.reset();sessionKey=null;p=null;$('app').classList.add('hidden');$('gate').classList.remove('hidden');$('extra').replaceChildren();$('key').value='';$('err').textContent='Устройство вышло из проекта.'};boot()
 function showRefInline(card,ref,label){const placeholder=el('div','small','Загрузка референса…');placeholder.style.minHeight='48px';card.append(placeholder);const key=sessionKey;const load=async()=>{if(!placeholder.isConnected)return;try{const r=await fetch('./'+ref,{cache:'no-store'});if(!r.ok)throw Error();const j=await r.json();const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv),tagLength:128},key,b64(j.data));if(!placeholder.isConnected||key!==sessionKey)return;const im=document.createElement('img');im.alt=label;im.style.width='100%';im.style.maxWidth='960px';im.style.display='block';im.style.borderRadius='8px';const url=URL.createObjectURL(new Blob([bytes],{type:j.mime||'image/png'}));im.onload=()=>URL.revokeObjectURL(url);im.onerror=()=>URL.revokeObjectURL(url);im.src=url;placeholder.replaceWith(im)}catch(e){if(!placeholder.isConnected)return;const retry=el('button','primary','Повторить загрузку');retry.onclick=()=>{placeholder.textContent='Загрузка референса…';load()};placeholder.textContent='Не удалось загрузить. ';placeholder.append(retry)}};if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();load()}},{rootMargin:'500px'});obs.observe(placeholder)}else setTimeout(load,0)}
-</script></body></html>
+</script>
+<style>
+#app[data-active-project="K"] > :not(:first-child):not(#project-choice):not(#project-k-workspace) { display:none !important; }
+#project-choice { margin:12px 0; }
+#project-k-workspace[hidden] { display:none !important; }
+</style>
+<script>
+// Independent project K. Existing encrypted project W and its renderer remain unchanged.
+(() => {
+  const app = document.getElementById('app');
+  if (!app || document.getElementById('project-choice')) return;
+  const make = (tag, text, cls) => { const n=document.createElement(tag); n.textContent=text; if(cls)n.className=cls; return n; };
+  const switcher=make('nav','','tabs'); switcher.id='project-choice'; switcher.setAttribute('aria-label','Выбор проекта');
+  const w=make('button','W','active'), k=make('button','K'); w.type=k.type='button'; switcher.append(w,k); app.firstElementChild.after(switcher);
+  const panel=make('section',''); panel.id='project-k-workspace'; panel.hidden=true; app.append(panel);
+  const title=make('h2','K'), note=make('p','Новый проект · материалы ещё не добавлены.','small');
+  const sections=['Серии','Сценарий','Персонажи','Голоса','Локации','Расстановка декораций','Техника','Реквизит','Авторские детали','Монтаж'];
+  const bar=make('nav','','tabs'); bar.setAttribute('aria-label','Разделы проекта K');
+  const content=make('div','','panel'); panel.append(title,note,bar,content);
+  const sectionButtons=sections.map(name=>{const b=make('button',name);b.type='button';bar.append(b);return b});
+  function selectSection(i){sectionButtons.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j))});content.replaceChildren(make('h2',sections[i]),make('p','Раздел пока пуст.','small'));}
+  sectionButtons.forEach((b,i)=>b.onclick=()=>selectSection(i));selectSection(0);
+  function selectProject(id){const isK=id==='K';app.dataset.activeProject=id;panel.hidden=!isK;w.classList.toggle('active',!isK);k.classList.toggle('active',isK);w.setAttribute('aria-pressed',String(!isK));k.setAttribute('aria-pressed',String(isK));if(isK)selectSection(0);}
+  w.onclick=()=>selectProject('W');k.onclick=()=>selectProject('K');document.getElementById('logout').addEventListener('click',()=>selectProject('W'));selectProject('W');
+})();
+</script>
+</body></html>
