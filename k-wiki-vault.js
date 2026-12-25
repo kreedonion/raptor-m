@@ -48,7 +48,8 @@
         const category=typeof e.category==='string'&&e.category.trim()?e.category.trim():null;
         const displayText=typeof e.displayText==='string'?e.displayText:null;
         const displayRefs=Array.isArray(e.displayRefs)?e.displayRefs.filter(validRef):null;
-        return {id,name:characterName,title,text:e.text,refs,status,category,displayText,displayRefs};
+        const cardId=typeof e.card_id==='string'&&/^[a-z0-9._-]+$/i.test(e.card_id)?e.card_id:null;
+        return {id,name:characterName,title,text:e.text,refs,status,category,displayText,displayRefs,cardId};
       }));
     }
     return clean;
@@ -93,6 +94,27 @@
   const plannedLabel="Не заполнено";
   function characterCategory(entry){
     return entry.category||characterUI.categories[0];
+  }
+  const exportSchema={"jsonDownload": "Скачать JSON-пакет референсов", "jsonCopy": "Скопировать JSON", "jsonCopied": "JSON скопирован", "schemaName": "project-k.generation-reference-package", "styleName": "V3 Carbon Flow", "styleReference": "Ганнибал Чао — утверждённые листы в рисовке K", "styleRules": ["Кинематографическое 2D-аниме", "Средняя детализация 6,5/10", "Чёткие чистые контуры", "Выразительные объёмные тени, три ступени cel shading", "Выборочная фактура материалов", "На общем плане упрощать мелкие детали", "Сохранять единый визуальный канон в персонажах, предметах, транспорте и сценах"], "negative": ["Не применять фотореализм, 3D или чрезмерно упрощённую мультяшность.", "Не использовать архивные и альтернативные дизайны либо незаполненные разделы.", "Не вводить новые детали канона без решения автора.", "Не передавать приватные исходные фото."], "handoff": "Передайте JSON и только нужные для выбранного кадра изображения по URL. K не отправляет материалы во внешние сервисы автоматически. Астра может сформировать промпт из пакета; доступ к изображениям зависит от возможностей выбранного генератора.", "continuityCategory": "Правила непрерывности", "roles": {"k-tesman-v3-character.jpg": ["character_turnaround", "Актуальная идентичность, полный рост, три ракурса"], "k-tesman-v3-paper-crane.jpg": ["prosthesis_canon", "Единственный актуальный протез № 02, геометрия и материалы"], "k-tesman-v3-sole.jpg": ["prosthesis_sole", "Подошва и протектор, альбом деталей"], "k-tesman-v3-cyberglasses.jpg": ["eyewear_states", "Киберочки, состояния и ракурсы"], "k-tesman-tattoo-dollar.jpg": ["tattoo_motif_right", "Доллар, правые рёбра"], "k-tesman-tattoo-eye.jpg": ["tattoo_motif_left", "Всевидящее око, левые рёбра"], "k-tesman-tattoo-guardian.jpg": ["tattoo_guardian_motif", "Центральный мотив хэчи"], "k-tesman-tattoo-back-v2.jpg": ["tattoo_back_composition", "Утверждённая композиция спины V2"], "k-tesman-tattoo-back-fitting.jpg": ["tattoo_back_fitting", "Расположение композиции на спине"], "k-tesman-tattoo-front-placement.jpg": ["tattoo_placement_only", "Только размер и положение; эффект наклейки НЕ использовать"], "k-bmw-m4-g83-tesman-v2-open.jpg": ["vehicle_exterior_open", "BMW, открытая крыша"], "k-bmw-m4-g83-tesman-v2-closed.jpg": ["vehicle_exterior_closed", "BMW, закрытая тканевая крыша"], "k-bmw-m4-g83-tesman-v2-interior.jpg": ["vehicle_interior", "Салон автомобиля"], "k-chao-full.jpg": ["character_turnaround", "Актуальный общий образ"], "k-chao-shoes.jpg": ["footwear", "Обувь, детали и ракурсы"], "k-chao-eyes.jpg": ["eyewear", "Очки"], "k-chao-costume.jpg": ["wardrobe", "Костюм и цепочка"], "k-chao-cane.jpg": ["prop", "Трость, авторский аксессуар"]}, "shots": [["portrait", "Портрет", ["character_turnaround", "eyewear_states", "eyewear"]], ["full_body", "Полный рост", ["character_turnaround", "prosthesis_canon", "prosthesis_sole", "tattoo_motif_right", "tattoo_motif_left", "tattoo_back_composition", "wardrobe", "footwear", "prop"]], ["back_view", "Вид со спины", ["character_turnaround", "tattoo_back_composition", "tattoo_back_fitting", "prosthesis_canon", "wardrobe"]], ["vehicle_scene", "Сцена с автомобилем", ["character_turnaround", "vehicle_exterior_open", "vehicle_exterior_closed", "vehicle_interior"]]], "shotNote": "Выберите ракурсы и изображения, нужные конкретному кадру; не требуется загружать все. Для автомобиля выберите состояние крыши по сцене."};
+  function referencePackage(group){
+    const current=group.entries.filter(e=>e.status==='active');
+    const assets=new Map();
+    const cardId=e=>e.cardId||e.card_id||((e.id||group.key).replace(/[^a-z0-9.-]/gi,'-')+'-legacy-'+Array.from(e.title).reduce((h,c)=>(Math.imul(h,31)+c.codePointAt(0))>>>0,2166136261).toString(16));
+    const cards=current.map(entry=>{
+      const assetIds=[];
+      for(const ref of entry.refs){
+        const id=ref.ref.split('/').pop();
+        if(!assets.has(id)){
+          const role=exportSchema.roles[id]||['reference',ref.label];
+          assets.set(id,{asset_id:id,label:ref.label,role:role[0],usage:role[1],url:new URL('./'+ref.ref,document.baseURI).href,card_ids:[]});
+        }
+        const asset=assets.get(id);if(!asset.card_ids.includes(cardId(entry)))asset.card_ids.push(cardId(entry));assetIds.push(id);
+      }
+      return {id:cardId(entry),title:entry.title,category:characterCategory(entry),status:'active',approved_constraints:entry.text,display_summary:entry.displayText||undefined,asset_ids:assetIds};
+    });
+    const assetList=Array.from(assets.values());
+    const shots=exportSchema.shots.map(([id,label,roles])=>({id,label,asset_ids:assetList.filter(a=>roles.includes(a.role)).map(a=>a.asset_id),note:exportSchema.shotNote})).filter(s=>s.asset_ids.length&& (s.id!=='vehicle_scene'||assetList.some(a=>a.role.startsWith('vehicle_'))));
+    return {schema:exportSchema.schemaName,schema_version:'1.0.0',project:'K',character:{id:group.key.replace(/^id:/,''),name:group.name},canon_style:{name:exportSchema.styleName,reference:exportSchema.styleReference,rules:exportSchema.styleRules},cards,assets:assetList,continuity_rules:cards.filter(c=>c.category===exportSchema.continuityCategory).map(c=>c.approved_constraints),negative_rules:exportSchema.negative,shot_checklist:shots,handoff:exportSchema.handoff};
   }
   function briefForCharacter(group){
     const current=group.entries.filter(e=>e.status==='active');
@@ -160,7 +182,12 @@
           const message=make('p',undefined,'small');message.setAttribute('role','status');
           const field=make('textarea',undefined,'k-character-brief');field.value=txt;field.readOnly=true;field.rows=18;field.setAttribute('aria-label',characterUI.brief);
           copy.onclick=async()=>{try{await navigator.clipboard.writeText(txt);message.textContent=characterUI.copied;}catch{field.focus();field.select();message.textContent=characterUI.manual;}};
-          detail.append(copy,message,field);return;
+          const jsonText=JSON.stringify(referencePackage(group),null,2);
+          const copyJson=make('button',exportSchema.jsonCopy);copyJson.type='button';
+          const downloadJson=make('button',exportSchema.jsonDownload);downloadJson.type='button';
+          copyJson.onclick=async()=>{try{await navigator.clipboard.writeText(jsonText);message.textContent=exportSchema.jsonCopied;}catch{field.value=jsonText;field.focus();field.select();message.textContent=characterUI.manual;}};
+          downloadJson.onclick=()=>{const url=URL.createObjectURL(new Blob([jsonText],{type:'application/json;charset=utf-8'}));const link=make('a');link.href=url;link.download='K-'+group.key.replace(/^id:/,'').replace(/[^a-z0-9.-]/gi,'-')+'-references.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+          detail.append(copy,copyJson,downloadJson,message,field);return;
         }
         const cards=group.entries.filter(e=>characterCategory(e)===category);
         if(!cards.length){detail.append(make('p',characterUI.empty,'small'));return;}
