@@ -1,0 +1,5903 @@
+{
+  "title": "K / E01 — ASTRA sound direction",
+  "source_manifest": "K-E01-CURRENT-124-SHOTS-BABLOS-CHAIR-PATH-MANIFEST.json",
+  "source_blender": "K-E01-ASTRA-BABLOS-CHAO-CHAIR-PATH-FINAL-QA.blend",
+  "frame_rate": 30,
+  "frames": 6379,
+  "duration_seconds": 212.63333333333333,
+  "sound_status": "34 source effects generated and decoded; 19 existing sources incl ring; 16 persistent beds and 97 FX cues. Not mixed or integrated into Blender; no music generated. Camera and edit unchanged.",
+  "frame_convention": "1-based inclusive, MM:SS+FF displays frame-1. Exact marker vs suggested contact windows distinguished.",
+  "mix_rules": {
+    "level_note": "FX/bed levels are proposed dB gain relative to normalized project buses, not measured LUFS. Verify actual stems and room; peak values in voice table are existing QA sample peaks.",
+    "dialogue_peak_target": "about -8 to -12 dBFS peak; Hiko intentionally -23 to -27 dBFS peak; no clipping.",
+    "duck": "During dialogue or narrator lower music 6–8 dB, vehicle/bed 3–6 dB as needed; Hiko muffled source only. Attack 4–6f, release 8–12f; never hard gate rain.",
+    "transition": "Crossfade persistent beds 6–12f (0.2–0.4s), keep source spatial location; no individual ambience reset at each camera cut.",
+    "panning": "pan numeric -1 left +1 right is proposed listener perspective; exterior follow screen motion, cabin keep source placement, inner and narrator center.",
+    "silence": "Office deliberate quiet after Chao final line; no suspense hits. Final fade 6327–6379; room tone/music fade to black.",
+    "master": "After mix target roughly -16 to -14 LUFS integrated stereo, ceiling -1 dBTP; measure on actual complete export."
+  },
+  "voices": [
+    {
+      "id": "00_hiko_incoming_ring",
+      "speaker_text": "Входящий звонок Хико",
+      "bus": "physical_phone",
+      "start_frame": 291,
+      "end_frame": 410,
+      "start_timecode": "00:09+20",
+      "end_timecode": "00:13+19",
+      "source_duration_seconds": 4.0,
+      "nominal_clip_frames": 120,
+      "nominal_peak_dbfs": -0.3,
+      "target_peak_dbfs": -17,
+      "pan": 0,
+      "listener": "physical source at scene; camera perspective",
+      "note": "Repeat once through 470; stop on accepted 471.",
+      "existing": true
+    },
+    {
+      "id": "01_bablos_who",
+      "speaker_text": "Бабло́с: «Грок, кто звонит?»",
+      "bus": "dialogue",
+      "start_frame": 310,
+      "end_frame": 360,
+      "start_timecode": "00:10+09",
+      "end_timecode": "00:11+29",
+      "source_duration_seconds": 1.68,
+      "nominal_clip_frames": 51,
+      "nominal_peak_dbfs": -5.98,
+      "target_peak_dbfs": -8,
+      "pan": -0.12,
+      "listener": "physical source at scene; camera perspective",
+      "note": "Calm, audible in cabin.",
+      "existing": true
+    },
+    {
+      "id": "02_grok_hiko",
+      "speaker_text": "Грок: «Хико»",
+      "bus": "inner_ui",
+      "start_frame": 369,
+      "end_frame": 390,
+      "start_timecode": "00:12+08",
+      "end_timecode": "00:12+29",
+      "source_duration_seconds": 0.71,
+      "nominal_clip_frames": 22,
+      "nominal_peak_dbfs": -6.13,
+      "target_peak_dbfs": -9,
+      "pan": 0,
+      "listener": "subjective center",
+      "note": "Subjective answer, dry centered.",
+      "existing": true
+    },
+    {
+      "id": "03_hiko_female_muffled",
+      "speaker_text": "Хико: приглушённый неразборчивый женский голос",
+      "bus": "phone_dialogue",
+      "start_frame": 504,
+      "end_frame": 631,
+      "start_timecode": "00:16+23",
+      "end_timecode": "00:21+00",
+      "source_duration_seconds": 4.24,
+      "nominal_clip_frames": 128,
+      "nominal_peak_dbfs": -23.48,
+      "target_peak_dbfs": -23,
+      "pan": -0.16,
+      "listener": "physical source at scene; camera perspective",
+      "note": "Keep filtered source; L-cut exterior shots.",
+      "existing": true
+    },
+    {
+      "id": "05_intro_bablos",
+      "speaker_text": "Диктор: «Бабло́с»",
+      "bus": "narrator",
+      "start_frame": 660,
+      "end_frame": 698,
+      "start_timecode": "00:21+29",
+      "end_timecode": "00:23+07",
+      "source_duration_seconds": 1.29,
+      "nominal_clip_frames": 39,
+      "nominal_peak_dbfs": -4.58,
+      "target_peak_dbfs": -8,
+      "pan": 0,
+      "listener": "subjective center",
+      "note": "Title visible 651–710; no permanent subs.",
+      "existing": true
+    },
+    {
+      "id": "06_bablos_understood",
+      "speaker_text": "Бабло́с: «Так, понял»",
+      "bus": "dialogue",
+      "start_frame": 789,
+      "end_frame": 836,
+      "start_timecode": "00:26+08",
+      "end_timecode": "00:27+25",
+      "source_duration_seconds": 1.6,
+      "nominal_clip_frames": 48,
+      "nominal_peak_dbfs": -7.11,
+      "target_peak_dbfs": -9,
+      "pan": -0.1,
+      "listener": "physical source at scene; camera perspective",
+      "note": "Quiet confirmation.",
+      "existing": true
+    },
+    {
+      "id": "04_bablos_amount",
+      "speaker_text": "Бабло́с: «Двести пятьдесят долларов»",
+      "bus": "dialogue",
+      "start_frame": 1032,
+      "end_frame": 1091,
+      "start_timecode": "00:34+11",
+      "end_timecode": "00:36+10",
+      "source_duration_seconds": 2.0,
+      "nominal_clip_frames": 60,
+      "nominal_peak_dbfs": -7.6,
+      "target_peak_dbfs": -8,
+      "pan": -0.1,
+      "listener": "physical source at scene; camera perspective",
+      "note": "L-cut ends in P21; Wallet +0.001 BTC ≈ $250.",
+      "existing": true
+    },
+    {
+      "id": "07_intro_chao",
+      "speaker_text": "Диктор: «Ганнибал Чао»",
+      "bus": "narrator",
+      "start_frame": 1685,
+      "end_frame": 1736,
+      "start_timecode": "00:56+04",
+      "end_timecode": "00:57+25",
+      "source_duration_seconds": 1.72,
+      "nominal_clip_frames": 52,
+      "nominal_peak_dbfs": -4.57,
+      "target_peak_dbfs": -8,
+      "pan": 0,
+      "listener": "subjective center",
+      "note": "Visible title 1676–1735; one frame natural tail.",
+      "existing": true
+    },
+    {
+      "id": "08_bablos_check",
+      "speaker_text": "Бабло́с: «Грок, проверь номера»",
+      "bus": "inner_dialogue",
+      "start_frame": 3103,
+      "end_frame": 3155,
+      "start_timecode": "01:43+12",
+      "end_timecode": "01:45+04",
+      "source_duration_seconds": 1.76,
+      "nominal_clip_frames": 53,
+      "nominal_peak_dbfs": -8.35,
+      "target_peak_dbfs": -8,
+      "pan": 0,
+      "listener": "subjective center",
+      "note": "Thought/listener-only; guards cannot hear.",
+      "existing": true
+    },
+    {
+      "id": "09_grok_dossier",
+      "speaker_text": "Грок: «Через „Ляньхай Лоджистикс“ отмывают крупные суммы денег»",
+      "bus": "inner_ui",
+      "start_frame": 3159,
+      "end_frame": 3248,
+      "start_timecode": "01:45+08",
+      "end_timecode": "01:48+07",
+      "source_duration_seconds": 3.0,
+      "nominal_clip_frames": 90,
+      "nominal_peak_dbfs": -2.7,
+      "target_peak_dbfs": -8,
+      "pan": 0,
+      "listener": "subjective center",
+      "note": "Marker3151; start +8f to avoid prior recording overlap; HUD3150–3299.",
+      "existing": true
+    },
+    {
+      "id": "10_bablos_save",
+      "speaker_text": "Бабло́с: «Сохрани это»",
+      "bus": "inner_dialogue",
+      "start_frame": 3278,
+      "end_frame": 3325,
+      "start_timecode": "01:49+07",
+      "end_timecode": "01:50+24",
+      "source_duration_seconds": 1.6,
+      "nominal_clip_frames": 48,
+      "nominal_peak_dbfs": -5.23,
+      "target_peak_dbfs": -8,
+      "pan": 0,
+      "listener": "subjective center",
+      "note": "Viewer-only thought; L-cut return to counter.",
+      "existing": true
+    },
+    {
+      "id": "11_vendor_order",
+      "speaker_text": "Продавец: «Ваш заказ готов!»",
+      "bus": "dialogue",
+      "start_frame": 3390,
+      "end_frame": 3433,
+      "start_timecode": "01:52+29",
+      "end_timecode": "01:54+12",
+      "source_duration_seconds": 1.45,
+      "nominal_clip_frames": 44,
+      "nominal_peak_dbfs": -5.14,
+      "target_peak_dbfs": -10,
+      "pan": 0.2,
+      "listener": "physical source at scene; camera perspective",
+      "note": "Only approved line; actual WAIT END. No extra words.",
+      "existing": true
+    },
+    {
+      "id": "12_intro_shen",
+      "speaker_text": "Диктор: «Шэнь»",
+      "bus": "narrator",
+      "start_frame": 4590,
+      "end_frame": 4616,
+      "start_timecode": "02:32+29",
+      "end_timecode": "02:33+25",
+      "source_duration_seconds": 0.9,
+      "nominal_clip_frames": 27,
+      "nominal_peak_dbfs": -6.61,
+      "target_peak_dbfs": -8,
+      "pan": 0,
+      "listener": "subjective center",
+      "note": "Title 4581–4640.",
+      "existing": true
+    },
+    {
+      "id": "13_shen_question",
+      "speaker_text": "Шэнь: «Ты приехал за деньгами?»",
+      "bus": "dialogue",
+      "start_frame": 4865,
+      "end_frame": 4932,
+      "start_timecode": "02:42+04",
+      "end_timecode": "02:44+11",
+      "source_duration_seconds": 2.24,
+      "nominal_clip_frames": 68,
+      "nominal_peak_dbfs": -6.39,
+      "target_peak_dbfs": -8,
+      "pan": -0.15,
+      "listener": "physical source at scene; camera perspective",
+      "note": "Exact approved anchor.",
+      "existing": true
+    },
+    {
+      "id": "14_chao_pay",
+      "speaker_text": "Чао: «Ты перестал платить»",
+      "bus": "dialogue",
+      "start_frame": 5051,
+      "end_frame": 5110,
+      "start_timecode": "02:48+10",
+      "end_timecode": "02:50+09",
+      "source_duration_seconds": 2.0,
+      "nominal_clip_frames": 60,
+      "nominal_peak_dbfs": -7.61,
+      "target_peak_dbfs": -8,
+      "pan": 0.15,
+      "listener": "physical source at scene; camera perspective",
+      "note": "Exact approved anchor.",
+      "existing": true
+    },
+    {
+      "id": "15_shen_protection",
+      "speaker_text": "Шэнь: «За что? Моих людей избивают и грабят»",
+      "bus": "dialogue",
+      "start_frame": 5258,
+      "end_frame": 5363,
+      "start_timecode": "02:55+07",
+      "end_timecode": "02:58+22",
+      "source_duration_seconds": 3.52,
+      "nominal_clip_frames": 106,
+      "nominal_peak_dbfs": -3.24,
+      "target_peak_dbfs": -8,
+      "pan": -0.15,
+      "listener": "physical source at scene; camera perspective",
+      "note": "L-cut into hand detail; no violence sound.",
+      "existing": true
+    },
+    {
+      "id": "16_chao_who",
+      "speaker_text": "Чао: «Кто за этим стоит?»",
+      "bus": "dialogue",
+      "start_frame": 5447,
+      "end_frame": 5497,
+      "start_timecode": "03:01+16",
+      "end_timecode": "03:03+06",
+      "source_duration_seconds": 1.68,
+      "nominal_clip_frames": 51,
+      "nominal_peak_dbfs": -3.9,
+      "target_peak_dbfs": -8,
+      "pan": 0.15,
+      "listener": "physical source at scene; camera perspective",
+      "note": "L-cut into first chair motion.",
+      "existing": true
+    },
+    {
+      "id": "17_shen_unknown",
+      "speaker_text": "Шэнь: «Пока не знаю. Но это уже не только моя проблема»",
+      "bus": "dialogue",
+      "start_frame": 5675,
+      "end_frame": 5806,
+      "start_timecode": "03:09+04",
+      "end_timecode": "03:13+15",
+      "source_duration_seconds": 4.4,
+      "nominal_clip_frames": 132,
+      "nominal_peak_dbfs": -5.17,
+      "target_peak_dbfs": -8,
+      "pan": -0.15,
+      "listener": "physical source at scene; camera perspective",
+      "note": "L-cut into P69 pause, no promise of alliance.",
+      "existing": true
+    },
+    {
+      "id": "18_chao_resolve",
+      "speaker_text": "Чао: «Я разберусь»",
+      "bus": "dialogue",
+      "start_frame": 5970,
+      "end_frame": 6015,
+      "start_timecode": "03:18+29",
+      "end_timecode": "03:20+14",
+      "source_duration_seconds": 1.52,
+      "nominal_clip_frames": 46,
+      "nominal_peak_dbfs": -6.78,
+      "target_peak_dbfs": -8,
+      "pan": 0.15,
+      "listener": "physical source at scene; camera perspective",
+      "note": "Final statement, then quiet reaction/fade.",
+      "existing": true
+    }
+  ],
+  "existing_ring_repeat": {
+    "asset": "00_hiko_incoming_ring",
+    "start_frame": 291,
+    "stop_before_frame": 471,
+    "source_duration_seconds": 4.0,
+    "repeat_or_trim": "Original 291–410 inclusive; short repeat segment 411–470, crossfade at seam 2–3f. Duck for Bablos/Grok. Stop exactly when accepted 471."
+  },
+  "assets": [
+    {
+      "asset_id": "R01",
+      "name": "rain exterior",
+      "duration_seconds": 10,
+      "type": "loop",
+      "prompt_ru": "Лёгкий ровный ночной дождь на мокрую дорогу, мелкие нерегулярные капли, без грозы/голосов/музыки.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "R02",
+      "name": "cabin rain",
+      "duration_seconds": 6,
+      "type": "loop",
+      "prompt_ru": "Дождь по закрытой крыше и стеклу из салона, приглушенный внешний мир; без двигателя/музыки.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "V01",
+      "name": "wet tire road roll",
+      "duration_seconds": 7,
+      "type": "loop",
+      "prompt_ru": "Мягкое непрерывное шипение шин по мокрому асфальту; без ревов.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "V02",
+      "name": "engine steady",
+      "duration_seconds": 7,
+      "type": "loop",
+      "prompt_ru": "Низкий устойчивый тон работающего автомобильного двигателя, без мелодии/свиста.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "V03",
+      "name": "engine acceleration tail",
+      "duration_seconds": 3.5,
+      "type": "one-shot",
+      "prompt_ru": "Естественный подъём автомобильного мотора с коротким хвостом.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "V04",
+      "name": "vehicle pass",
+      "duration_seconds": 3,
+      "type": "one-shot",
+      "prompt_ru": "Одно проезжающее авто на мокрой дороге, приближение/удаление, без сигнала.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "V05",
+      "name": "wet spray / drift texture",
+      "duration_seconds": 4,
+      "type": "one-shot",
+      "prompt_ru": "Влажный шлейф от вращающейся шины, шорох воды и короткий ненавязчивый скрип, без ударов.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "V06",
+      "name": "wiper sweep cycle",
+      "duration_seconds": 2.2,
+      "type": "loop",
+      "prompt_ru": "Один мягкий цикл дворников по мокрому стеклу: движение, возврат, небольшая пауза.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "V07",
+      "name": "engine ignition stop variant",
+      "duration_seconds": 2.5,
+      "type": "multi",
+      "prompt_ru": "Короткий пуск двигателя, затем отдельный чистый стоп мотора, пригодный для нарезки.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "A01",
+      "name": "tunnel tone",
+      "duration_seconds": 5,
+      "type": "loop",
+      "prompt_ru": "Глухой воздушный тон дорожного тоннеля и отражения; без отдельного мотора.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "A02",
+      "name": "night city",
+      "duration_seconds": 8,
+      "type": "loop",
+      "prompt_ru": "Ночная улица: отдалённые машины, неразборчивая толпа; без отчётливой речи.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "A03",
+      "name": "streetfood room tone",
+      "duration_seconds": 7,
+      "type": "loop",
+      "prompt_ru": "Крытая витрина фастфуда, спокойная бытовая деятельность, слабый воздухообмен.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "A04",
+      "name": "office room tone",
+      "duration_seconds": 8,
+      "type": "loop",
+      "prompt_ru": "Тихий тёплый кабинет: слабый комнатный тон без голосов или мелодии.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "A05",
+      "name": "service corridor tone",
+      "duration_seconds": 5,
+      "type": "loop",
+      "prompt_ru": "Узкий служебный проход, вентиляция и обычный дальний бытовой шум, без технологических деталей.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "A06",
+      "name": "cooking sizzle",
+      "duration_seconds": 5,
+      "type": "loop",
+      "prompt_ru": "Тихое натуральное шипение еды на кухне, без посторонних голосов.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F01",
+      "name": "car door opening",
+      "duration_seconds": 1.2,
+      "type": "one-shot",
+      "prompt_ru": "Открытие обычной двери: лёгкий механический щелчок, движение петли.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F02",
+      "name": "car door close latch",
+      "duration_seconds": 1.2,
+      "type": "one-shot",
+      "prompt_ru": "Обычное плотное закрытие автомобильной двери и защёлка, без громкого выстрелоподобного хлопка.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F03",
+      "name": "wet shoe steps pack",
+      "duration_seconds": 4,
+      "type": "multi",
+      "prompt_ru": "Четыре раздельных естественных шага обычной обуви по мокрому тротуару, небольшие разные брызги.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F04",
+      "name": "indoor shoe steps pack",
+      "duration_seconds": 3,
+      "type": "multi",
+      "prompt_ru": "Четыре раздельных мягких шага обуви по плитке/бетону внутри помещения.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F05",
+      "name": "prosthetic step contrast",
+      "duration_seconds": 1.5,
+      "type": "one-shot",
+      "prompt_ru": "Сдержанный твёрдый характерный шаг протезной опоры плюс контакт с мокрой поверхностью; без лязга.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F06",
+      "name": "cane wet contact",
+      "duration_seconds": 1.5,
+      "type": "one-shot",
+      "prompt_ru": "Тяжёлый натуральный одиночный контакт наконечника трости с мокрым асфальтом, маленькая брызга; не оружие.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F07",
+      "name": "paper bag rustle",
+      "duration_seconds": 2,
+      "type": "multi",
+      "prompt_ru": "Два мягких отдельных шороха бумажного пакета, подъём и укладка.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F08",
+      "name": "cup straw sip holder",
+      "duration_seconds": 2.5,
+      "type": "multi",
+      "prompt_ru": "Глоток через трубочку, короткий шорох стаканчика и мягкая постановка в подстаканник.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F09",
+      "name": "gear lever soft click",
+      "duration_seconds": 1,
+      "type": "one-shot",
+      "prompt_ru": "Короткий тактильный механический щелчок рычага/кнопки, тихий автомобильный интерьер.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F10",
+      "name": "phone touch and placement",
+      "duration_seconds": 1.5,
+      "type": "multi",
+      "prompt_ru": "Мягкое касание смартфона и отдельный глухой контакт телефона с подставкой, без мелодии.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "U01",
+      "name": "subtle UI pulse click",
+      "duration_seconds": 1,
+      "type": "one-shot",
+      "prompt_ru": "Короткий чистый немелодический интерфейсный сигнал, мягкая атака, без голосов.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "source peak reaches full-scale: normalize and inspect transient for clipping before mix"
+    },
+    {
+      "asset_id": "U02",
+      "name": "character title accent",
+      "duration_seconds": 1.5,
+      "type": "one-shot",
+      "prompt_ru": "Сдержанный немелодический удар воздуха/мягкий басовый акцент и хвост, не выстрел.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F11",
+      "name": "chair move and sit",
+      "duration_seconds": 2.5,
+      "type": "multi",
+      "prompt_ru": "Короткий мягкий скрип стула и ткани при посадке, затем успокоение.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F12",
+      "name": "cloth fabric micro",
+      "duration_seconds": 2,
+      "type": "multi",
+      "prompt_ru": "Два тихих отдельных шороха одежды и поворот корпуса, близкий мягкий звук.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F13",
+      "name": "ceramic cup table",
+      "duration_seconds": 1.5,
+      "type": "one-shot",
+      "prompt_ru": "Тихий керамический контакт чашки с деревянной поверхностью, без звона осколков.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F14",
+      "name": "produce vendor cloth and fruit",
+      "duration_seconds": 2,
+      "type": "multi",
+      "prompt_ru": "Негромкое протирание фрукта тканью, шорох корзины.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F15",
+      "name": "water bead macro",
+      "duration_seconds": 1,
+      "type": "one-shot",
+      "prompt_ru": "Одна очень маленькая естественная капля по влажной поверхности.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "F16",
+      "name": "service door soft wood",
+      "duration_seconds": 2,
+      "type": "one-shot",
+      "prompt_ru": "Тихое обычное движение служебной двери, петли и касание двери, без хлопка.",
+      "loop_crossfade_sec": 0,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    },
+    {
+      "asset_id": "R03",
+      "name": "umbrella rain close",
+      "duration_seconds": 3,
+      "type": "loop",
+      "prompt_ru": "Лёгкие капли на мокрую ткань зонта, без грозы и постороннего фона.",
+      "loop_crossfade_sec": 0.4,
+      "status": "generated by root; decoded and durations within .02s (reported by root)",
+      "mix_note": "normalize peak before mix; no extra generation"
+    }
+  ],
+  "continuous_beds": [
+    {
+      "id": "bed01",
+      "asset_id": "R01",
+      "start_frame": 1,
+      "end_frame": 1169,
+      "start_timecode": "00:00+00",
+      "end_timecode": "00:38+28",
+      "duration_seconds": 38.967,
+      "level_db": -25,
+      "pan": "stereo wide",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Exterior drizzle; cabin shots -7dB and LPF 2.5kHz; no re-trigger per cut."
+    },
+    {
+      "id": "bed02",
+      "asset_id": "R02",
+      "start_frame": 149,
+      "end_frame": 1169,
+      "start_timecode": "00:04+28",
+      "end_timecode": "00:38+28",
+      "duration_seconds": 34.033,
+      "level_db": -30,
+      "pan": "stereo narrow",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Cabin filtration roof/glass; only cabin shots, 3–5f transition across cuts."
+    },
+    {
+      "id": "bed03",
+      "asset_id": "V01",
+      "start_frame": 1,
+      "end_frame": 1390,
+      "start_timecode": "00:00+00",
+      "end_timecode": "00:46+09",
+      "duration_seconds": 46.333,
+      "level_db": -20,
+      "pan": "stereo medium",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Continuous rolling bed for S01; cabin attenuate 6 dB / LPF."
+    },
+    {
+      "id": "bed04",
+      "asset_id": "V02",
+      "start_frame": 1,
+      "end_frame": 1390,
+      "start_timecode": "00:00+00",
+      "end_timecode": "00:46+09",
+      "duration_seconds": 46.333,
+      "level_db": -23,
+      "pan": "stereo narrow",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Same BMW engine identity; cabin attenuate high end; lift on acceleration."
+    },
+    {
+      "id": "bed05",
+      "asset_id": "A01",
+      "start_frame": 1170,
+      "end_frame": 1390,
+      "start_timecode": "00:38+29",
+      "end_timecode": "00:46+09",
+      "duration_seconds": 7.367,
+      "level_db": -28,
+      "pan": "stereo wide",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Tunnel late reverb 0.4–0.8s."
+    },
+    {
+      "id": "bed06",
+      "asset_id": "A02",
+      "start_frame": 1391,
+      "end_frame": 4114,
+      "start_timecode": "00:46+10",
+      "end_timecode": "02:17+03",
+      "duration_seconds": 90.8,
+      "level_db": -28,
+      "pan": "stereo wide",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Continuous city; soften under narration, no intelligible crowd lines."
+    },
+    {
+      "id": "bed07",
+      "asset_id": "R01",
+      "start_frame": 1391,
+      "end_frame": 4114,
+      "start_timecode": "00:46+10",
+      "end_timecode": "02:17+03",
+      "duration_seconds": 90.8,
+      "level_db": -28,
+      "pan": "stereo wide",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Drizzle/wet street, perspective near store and parked BMW; lower before indoor cut."
+    },
+    {
+      "id": "bed08",
+      "asset_id": "A03",
+      "start_frame": 2329,
+      "end_frame": 3509,
+      "start_timecode": "01:17+18",
+      "end_timecode": "01:56+28",
+      "duration_seconds": 39.367,
+      "level_db": -30,
+      "pan": "stereo medium",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Takeaway stall, remains spatially right/behind during guard POV."
+    },
+    {
+      "id": "bed09",
+      "asset_id": "A06",
+      "start_frame": 2426,
+      "end_frame": 3509,
+      "start_timecode": "01:20+25",
+      "end_timecode": "01:56+28",
+      "duration_seconds": 36.133,
+      "level_db": -31,
+      "pan": "right rear",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Kitchen sizzle background; soften on UI thought and vendor call."
+    },
+    {
+      "id": "bed10",
+      "asset_id": "V01",
+      "start_frame": 1980,
+      "end_frame": 2190,
+      "start_timecode": "01:05+29",
+      "end_timecode": "01:12+29",
+      "duration_seconds": 7.033,
+      "level_db": -23,
+      "pan": "stereo medium",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "BMW wet slow approach until stop."
+    },
+    {
+      "id": "bed11",
+      "asset_id": "V02",
+      "start_frame": 1980,
+      "end_frame": 2198,
+      "start_timecode": "01:05+29",
+      "end_timecode": "01:13+07",
+      "duration_seconds": 7.3,
+      "level_db": -23,
+      "pan": "stereo narrow",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Approach motor then fade on explicit stop."
+    },
+    {
+      "id": "bed12",
+      "asset_id": "V02",
+      "start_frame": 3923,
+      "end_frame": 4114,
+      "start_timecode": "02:10+22",
+      "end_timecode": "02:17+03",
+      "duration_seconds": 6.4,
+      "level_db": -23,
+      "pan": "stereo narrow",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Engine restart and departure; same source."
+    },
+    {
+      "id": "bed13",
+      "asset_id": "V01",
+      "start_frame": 3934,
+      "end_frame": 4114,
+      "start_timecode": "02:11+03",
+      "end_timecode": "02:17+03",
+      "duration_seconds": 6.033,
+      "level_db": -20,
+      "pan": "stereo medium",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Departure/drift wet wheel bed, V05 accents separately."
+    },
+    {
+      "id": "bed14",
+      "asset_id": "A03",
+      "start_frame": 4115,
+      "end_frame": 4324,
+      "start_timecode": "02:17+04",
+      "end_timecode": "02:24+03",
+      "duration_seconds": 7.0,
+      "level_db": -33,
+      "pan": "stereo narrow",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Muffled produce shop atmosphere, not takeaway sizzle."
+    },
+    {
+      "id": "bed15",
+      "asset_id": "A05",
+      "start_frame": 4325,
+      "end_frame": 4474,
+      "start_timecode": "02:24+04",
+      "end_timecode": "02:29+03",
+      "duration_seconds": 5.0,
+      "level_db": -30,
+      "pan": "stereo narrow",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Service corridor; distant room neutral atmosphere."
+    },
+    {
+      "id": "bed16",
+      "asset_id": "A04",
+      "start_frame": 4475,
+      "end_frame": 6379,
+      "start_timecode": "02:29+04",
+      "end_timecode": "03:32+18",
+      "duration_seconds": 63.5,
+      "level_db": -35,
+      "pan": "stereo narrow",
+      "mode": "loop_reuse",
+      "crossfade_frames": 12,
+      "notes": "Cabinet room tone, intentional quiet; final fade 6327–6379."
+    }
+  ],
+  "fx_events": [
+    {
+      "id": "S01 macro droplet",
+      "asset_id": "F15",
+      "start_frame": 58,
+      "end_frame": 77,
+      "start_timecode": "00:01+27",
+      "end_timecode": "00:02+16",
+      "duration_seconds": 0.667,
+      "level_db": -19,
+      "pan": "left close",
+      "source": "body bead",
+      "mode": "window",
+      "notes": "Pick one source transient align visible bead."
+    },
+    {
+      "id": "S01 pass 1",
+      "asset_id": "V04",
+      "start_frame": 188,
+      "end_frame": 240,
+      "start_timecode": "00:06+07",
+      "end_timecode": "00:07+29",
+      "duration_seconds": 1.767,
+      "level_db": -16,
+      "pan": "moving left↔right",
+      "source": "passing exterior car",
+      "mode": "anchor",
+      "notes": "Pan follows actual movement."
+    },
+    {
+      "id": "S01 pass 2",
+      "asset_id": "V04",
+      "start_frame": 528,
+      "end_frame": 580,
+      "start_timecode": "00:17+17",
+      "end_timecode": "00:19+09",
+      "duration_seconds": 1.767,
+      "level_db": -16,
+      "pan": "moving left↔right",
+      "source": "passing exterior car",
+      "mode": "anchor",
+      "notes": "Pan follows actual movement."
+    },
+    {
+      "id": "S01 pass 3",
+      "asset_id": "V04",
+      "start_frame": 700,
+      "end_frame": 752,
+      "start_timecode": "00:23+09",
+      "end_timecode": "00:25+01",
+      "duration_seconds": 1.767,
+      "level_db": -16,
+      "pan": "moving left↔right",
+      "source": "passing exterior car",
+      "mode": "anchor",
+      "notes": "Pan follows actual movement."
+    },
+    {
+      "id": "S01 pass 4",
+      "asset_id": "V04",
+      "start_frame": 880,
+      "end_frame": 932,
+      "start_timecode": "00:29+09",
+      "end_timecode": "00:31+01",
+      "duration_seconds": 1.767,
+      "level_db": -16,
+      "pan": "moving left↔right",
+      "source": "passing exterior car",
+      "mode": "anchor",
+      "notes": "Pan follows actual movement."
+    },
+    {
+      "id": "S01 wiper cycle",
+      "asset_id": "V06",
+      "start_frame": 1,
+      "end_frame": 1169,
+      "start_timecode": "00:00+00",
+      "end_timecode": "00:38+28",
+      "duration_seconds": 38.967,
+      "level_db": -28,
+      "pan": "front stereo",
+      "source": "actual wiper pivots",
+      "mode": "loop_retime",
+      "notes": "Use individual 64-frame cycles; hold f651–710 freeze; cabin perspective only."
+    },
+    {
+      "id": "S01 call accepts",
+      "asset_id": "F10",
+      "start_frame": 469,
+      "end_frame": 477,
+      "start_timecode": "00:15+18",
+      "end_timecode": "00:15+26",
+      "duration_seconds": 0.3,
+      "level_db": -21,
+      "pan": "phone left close",
+      "source": "thumb accepts",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "S01 phone reach",
+      "asset_id": "F12",
+      "start_frame": 474,
+      "end_frame": 499,
+      "start_timecode": "00:15+23",
+      "end_timecode": "00:16+18",
+      "duration_seconds": 0.867,
+      "level_db": -25,
+      "pan": "left close",
+      "source": "arm/clothing",
+      "mode": "window",
+      "notes": ""
+    },
+    {
+      "id": "S01 title accent",
+      "asset_id": "U02",
+      "start_frame": 661,
+      "end_frame": 696,
+      "start_timecode": "00:22+00",
+      "end_timecode": "00:23+05",
+      "duration_seconds": 1.2,
+      "level_db": -13,
+      "pan": "center",
+      "source": "non-diegetic title",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "S01 lens opens",
+      "asset_id": "U01",
+      "start_frame": 716,
+      "end_frame": 733,
+      "start_timecode": "00:23+25",
+      "end_timecode": "00:24+12",
+      "duration_seconds": 0.6,
+      "level_db": -18,
+      "pan": "center",
+      "source": "subjective HUD",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "S01 lens folds",
+      "asset_id": "U01",
+      "start_frame": 790,
+      "end_frame": 805,
+      "start_timecode": "00:26+09",
+      "end_timecode": "00:26+24",
+      "duration_seconds": 0.533,
+      "level_db": -23,
+      "pan": "center",
+      "source": "subjective fold, quieter variation",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "S01 phone lower cloth",
+      "asset_id": "F12",
+      "start_frame": 899,
+      "end_frame": 928,
+      "start_timecode": "00:29+28",
+      "end_timecode": "00:30+27",
+      "duration_seconds": 1.0,
+      "level_db": -24,
+      "pan": "cabin",
+      "source": "hand/arm",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "S01 phone set down",
+      "asset_id": "F10",
+      "start_frame": 943,
+      "end_frame": 962,
+      "start_timecode": "00:31+12",
+      "end_timecode": "00:32+01",
+      "duration_seconds": 0.667,
+      "level_db": -18,
+      "pan": "cabin console right",
+      "source": "actual tray contact and display sleeps",
+      "mode": "contact_window",
+      "notes": "Align hand release."
+    },
+    {
+      "id": "S01 wallet notification",
+      "asset_id": "U01",
+      "start_frame": 1013,
+      "end_frame": 1034,
+      "start_timecode": "00:33+22",
+      "end_timecode": "00:34+13",
+      "duration_seconds": 0.733,
+      "level_db": -14,
+      "pan": "physical phone center-right",
+      "source": "Wallet popup",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "S01 gear shift",
+      "asset_id": "F09",
+      "start_frame": 1124,
+      "end_frame": 1140,
+      "start_timecode": "00:37+13",
+      "end_timecode": "00:37+29",
+      "duration_seconds": 0.567,
+      "level_db": -15,
+      "pan": "console",
+      "source": "manual gear click",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "S01 acceleration",
+      "asset_id": "V03",
+      "start_frame": 1308,
+      "end_frame": 1388,
+      "start_timecode": "00:43+17",
+      "end_timecode": "00:46+07",
+      "duration_seconds": 2.7,
+      "level_db": -14,
+      "pan": "center to rear",
+      "source": "vehicle engine departure",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "Lexus roll",
+      "asset_id": "V01",
+      "start_frame": 1538,
+      "end_frame": 1552,
+      "start_timecode": "00:51+07",
+      "end_timecode": "00:51+21",
+      "duration_seconds": 0.5,
+      "level_db": -21,
+      "pan": "road exterior",
+      "source": "Lexus wheel then stop",
+      "mode": "window",
+      "notes": ""
+    },
+    {
+      "id": "Lexus door ensemble 1",
+      "asset_id": "F01",
+      "start_frame": 1557,
+      "end_frame": 1575,
+      "start_timecode": "00:51+26",
+      "end_timecode": "00:52+14",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 2",
+      "asset_id": "F01",
+      "start_frame": 1559,
+      "end_frame": 1577,
+      "start_timecode": "00:51+28",
+      "end_timecode": "00:52+16",
+      "duration_seconds": 0.633,
+      "level_db": -25,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 3",
+      "asset_id": "F01",
+      "start_frame": 1569,
+      "end_frame": 1587,
+      "start_timecode": "00:52+08",
+      "end_timecode": "00:52+26",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 4",
+      "asset_id": "F02",
+      "start_frame": 1581,
+      "end_frame": 1599,
+      "start_timecode": "00:52+20",
+      "end_timecode": "00:53+08",
+      "duration_seconds": 0.633,
+      "level_db": -25,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 5",
+      "asset_id": "F02",
+      "start_frame": 1595,
+      "end_frame": 1613,
+      "start_timecode": "00:53+04",
+      "end_timecode": "00:53+22",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 6",
+      "asset_id": "F02",
+      "start_frame": 1596,
+      "end_frame": 1614,
+      "start_timecode": "00:53+05",
+      "end_timecode": "00:53+23",
+      "duration_seconds": 0.633,
+      "level_db": -25,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 7",
+      "asset_id": "F01",
+      "start_frame": 1605,
+      "end_frame": 1623,
+      "start_timecode": "00:53+14",
+      "end_timecode": "00:54+02",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 8",
+      "asset_id": "F02",
+      "start_frame": 1606,
+      "end_frame": 1624,
+      "start_timecode": "00:53+15",
+      "end_timecode": "00:54+03",
+      "duration_seconds": 0.633,
+      "level_db": -25,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 9",
+      "asset_id": "F01",
+      "start_frame": 1607,
+      "end_frame": 1625,
+      "start_timecode": "00:53+16",
+      "end_timecode": "00:54+04",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 10",
+      "asset_id": "F01",
+      "start_frame": 1617,
+      "end_frame": 1635,
+      "start_timecode": "00:53+26",
+      "end_timecode": "00:54+14",
+      "duration_seconds": 0.633,
+      "level_db": -25,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 11",
+      "asset_id": "F02",
+      "start_frame": 1635,
+      "end_frame": 1653,
+      "start_timecode": "00:54+14",
+      "end_timecode": "00:55+02",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 12",
+      "asset_id": "F02",
+      "start_frame": 1637,
+      "end_frame": 1655,
+      "start_timecode": "00:54+16",
+      "end_timecode": "00:55+04",
+      "duration_seconds": 0.633,
+      "level_db": -25,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 13",
+      "asset_id": "F02",
+      "start_frame": 1652,
+      "end_frame": 1670,
+      "start_timecode": "00:55+01",
+      "end_timecode": "00:55+19",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 14",
+      "asset_id": "F02",
+      "start_frame": 1670,
+      "end_frame": 1688,
+      "start_timecode": "00:55+19",
+      "end_timecode": "00:56+07",
+      "duration_seconds": 0.633,
+      "level_db": -25,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Lexus door ensemble 15",
+      "asset_id": "F02",
+      "start_frame": 1736,
+      "end_frame": 1754,
+      "start_timecode": "00:57+25",
+      "end_timecode": "00:58+13",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street mid-left/right",
+      "source": "visible Lexus door group",
+      "mode": "anchor",
+      "notes": "First movement anchor; trim varied clip, limit simultaneous duplicates."
+    },
+    {
+      "id": "Chao group wet steps 1",
+      "asset_id": "F03",
+      "start_frame": 1565,
+      "end_frame": 1619,
+      "start_timecode": "00:52+04",
+      "end_timecode": "00:53+28",
+      "duration_seconds": 1.833,
+      "level_db": -22,
+      "pan": "street perspective",
+      "source": "boots and group movement",
+      "mode": "contact_window",
+      "notes": "Align individual source steps to visible contacts."
+    },
+    {
+      "id": "Chao group wet steps 2",
+      "asset_id": "F03",
+      "start_frame": 1620,
+      "end_frame": 1638,
+      "start_timecode": "00:53+29",
+      "end_timecode": "00:54+17",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street perspective",
+      "source": "boots and group movement",
+      "mode": "contact_window",
+      "notes": "Align individual source steps to visible contacts."
+    },
+    {
+      "id": "Chao group wet steps 3",
+      "asset_id": "F03",
+      "start_frame": 1657,
+      "end_frame": 1675,
+      "start_timecode": "00:55+06",
+      "end_timecode": "00:55+24",
+      "duration_seconds": 0.633,
+      "level_db": -22,
+      "pan": "street perspective",
+      "source": "boots and group movement",
+      "mode": "contact_window",
+      "notes": "Align individual source steps to visible contacts."
+    },
+    {
+      "id": "Chao group wet steps 4",
+      "asset_id": "F03",
+      "start_frame": 1736,
+      "end_frame": 1884,
+      "start_timecode": "00:57+25",
+      "end_timecode": "01:02+23",
+      "duration_seconds": 4.967,
+      "level_db": -22,
+      "pan": "street perspective",
+      "source": "boots and group movement",
+      "mode": "contact_window",
+      "notes": "Align individual source steps to visible contacts."
+    },
+    {
+      "id": "Chao cane signature contact",
+      "asset_id": "F06",
+      "start_frame": 1648,
+      "end_frame": 1674,
+      "start_timecode": "00:54+27",
+      "end_timecode": "00:55+23",
+      "duration_seconds": 0.9,
+      "level_db": -12,
+      "pan": "foreground low center",
+      "source": "actual tip landing on wet pavement",
+      "mode": "exact",
+      "notes": "Heavy hit at 1648, small water tail."
+    },
+    {
+      "id": "Chao title accent",
+      "asset_id": "U02",
+      "start_frame": 1686,
+      "end_frame": 1722,
+      "start_timecode": "00:56+05",
+      "end_timecode": "00:57+11",
+      "duration_seconds": 1.233,
+      "level_db": -14,
+      "pan": "center",
+      "source": "title once",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "Produce cloth",
+      "asset_id": "F14",
+      "start_frame": 1900,
+      "end_frame": 1952,
+      "start_timecode": "01:03+09",
+      "end_timecode": "01:05+01",
+      "duration_seconds": 1.767,
+      "level_db": -24,
+      "pan": "shop right",
+      "source": "vendor wiping fruit",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW window opening perspective",
+      "asset_id": "F09",
+      "start_frame": 1981,
+      "end_frame": 1990,
+      "start_timecode": "01:06+00",
+      "end_timecode": "01:06+09",
+      "duration_seconds": 0.333,
+      "level_db": -24,
+      "pan": "driver side",
+      "source": "switch/glass if audible",
+      "mode": "anchor",
+      "notes": "Automate outside ambience +4 dB, remove cabin LPF."
+    },
+    {
+      "id": "BMW stop",
+      "asset_id": "V07",
+      "start_frame": 2198,
+      "end_frame": 2212,
+      "start_timecode": "01:13+07",
+      "end_timecode": "01:13+21",
+      "duration_seconds": 0.5,
+      "level_db": -15,
+      "pan": "cabin front",
+      "source": "motor stops",
+      "mode": "exact",
+      "notes": "Use end/stop portion."
+    },
+    {
+      "id": "BMW driver exit opens",
+      "asset_id": "F01",
+      "start_frame": 2207,
+      "end_frame": 2224,
+      "start_timecode": "01:13+16",
+      "end_timecode": "01:14+03",
+      "duration_seconds": 0.6,
+      "level_db": -16,
+      "pan": "left driver",
+      "source": "door hinge begins",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "BMW left Salomon ground",
+      "asset_id": "F03",
+      "start_frame": 2218,
+      "end_frame": 2235,
+      "start_timecode": "01:13+27",
+      "end_timecode": "01:14+14",
+      "duration_seconds": 0.6,
+      "level_db": -17,
+      "pan": "left low",
+      "source": "visible planted shoe",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW exit footsteps",
+      "asset_id": "F03",
+      "start_frame": 2230,
+      "end_frame": 2266,
+      "start_timecode": "01:14+09",
+      "end_timecode": "01:15+15",
+      "duration_seconds": 1.233,
+      "level_db": -20,
+      "pan": "left exterior",
+      "source": "walk/exit",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW driver first closure",
+      "asset_id": "F02",
+      "start_frame": 2269,
+      "end_frame": 2290,
+      "start_timecode": "01:15+18",
+      "end_timecode": "01:16+09",
+      "duration_seconds": 0.733,
+      "level_db": -15,
+      "pan": "left side",
+      "source": "real closure 879+1390",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "BMW Salomon contrast",
+      "asset_id": "F03",
+      "start_frame": 2293,
+      "end_frame": 2308,
+      "start_timecode": "01:16+12",
+      "end_timecode": "01:16+27",
+      "duration_seconds": 0.533,
+      "level_db": -18,
+      "pan": "foreground left",
+      "source": "left shoe",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW prosthetic foot distinct",
+      "asset_id": "F05",
+      "start_frame": 2309,
+      "end_frame": 2328,
+      "start_timecode": "01:16+28",
+      "end_timecode": "01:17+17",
+      "duration_seconds": 0.667,
+      "level_db": -17,
+      "pan": "foreground right",
+      "source": "bare right prosthetic contact",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW glancing last steps",
+      "asset_id": "F03",
+      "start_frame": 2330,
+      "end_frame": 2354,
+      "start_timecode": "01:17+19",
+      "end_timecode": "01:18+13",
+      "duration_seconds": 0.833,
+      "level_db": -22,
+      "pan": "street",
+      "source": "approach storefront",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW rain bead disk",
+      "asset_id": "F15",
+      "start_frame": 2376,
+      "end_frame": 2391,
+      "start_timecode": "01:19+05",
+      "end_timecode": "01:19+20",
+      "duration_seconds": 0.533,
+      "level_db": -24,
+      "pan": "right front wheel",
+      "source": "isolated bead",
+      "mode": "window",
+      "notes": ""
+    },
+    {
+      "id": "Counter clothing",
+      "asset_id": "F12",
+      "start_frame": 2477,
+      "end_frame": 2535,
+      "start_timecode": "01:22+16",
+      "end_timecode": "01:24+14",
+      "duration_seconds": 1.967,
+      "level_db": -27,
+      "pan": "front counter",
+      "source": "order indication",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "QR scan tap",
+      "asset_id": "F10",
+      "start_frame": 2575,
+      "end_frame": 2588,
+      "start_timecode": "01:25+24",
+      "end_timecode": "01:26+07",
+      "duration_seconds": 0.467,
+      "level_db": -22,
+      "pan": "phone close",
+      "source": "phone presentation",
+      "mode": "window",
+      "notes": ""
+    },
+    {
+      "id": "QR payment confirmation",
+      "asset_id": "U01",
+      "start_frame": 2608,
+      "end_frame": 2626,
+      "start_timecode": "01:26+27",
+      "end_timecode": "01:27+15",
+      "duration_seconds": 0.633,
+      "level_db": -16,
+      "pan": "physical phone center",
+      "source": "decorative QR payment UI",
+      "mode": "window",
+      "notes": "Align actual confirmation."
+    },
+    {
+      "id": "Scan plate magnification 1",
+      "asset_id": "U01",
+      "start_frame": 3057,
+      "end_frame": 3074,
+      "start_timecode": "01:41+26",
+      "end_timecode": "01:42+13",
+      "duration_seconds": 0.6,
+      "level_db": -24,
+      "pan": "center",
+      "source": "subjective plate overlay",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "Scan plate magnification 2",
+      "asset_id": "U01",
+      "start_frame": 3075,
+      "end_frame": 3088,
+      "start_timecode": "01:42+14",
+      "end_timecode": "01:42+27",
+      "duration_seconds": 0.467,
+      "level_db": -27,
+      "pan": "center",
+      "source": "secondary cut minimal",
+      "mode": "optional",
+      "notes": "Omit if first tail overlaps."
+    },
+    {
+      "id": "Lens deploy",
+      "asset_id": "U01",
+      "start_frame": 3108,
+      "end_frame": 3125,
+      "start_timecode": "01:43+17",
+      "end_timecode": "01:44+04",
+      "duration_seconds": 0.6,
+      "level_db": -19,
+      "pan": "center",
+      "source": "left lens opens",
+      "mode": "anchor",
+      "notes": ""
+    },
+    {
+      "id": "Dossier appears",
+      "asset_id": "U01",
+      "start_frame": 3150,
+      "end_frame": 3166,
+      "start_timecode": "01:44+29",
+      "end_timecode": "01:45+15",
+      "duration_seconds": 0.567,
+      "level_db": -20,
+      "pan": "center",
+      "source": "HUD appearance",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "Order bag pickup",
+      "asset_id": "F07",
+      "start_frame": 3429,
+      "end_frame": 3453,
+      "start_timecode": "01:54+08",
+      "end_timecode": "01:55+02",
+      "duration_seconds": 0.833,
+      "level_db": -18,
+      "pan": "front left",
+      "source": "bag left",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "Order cup pickup",
+      "asset_id": "F08",
+      "start_frame": 3465,
+      "end_frame": 3486,
+      "start_timecode": "01:55+14",
+      "end_timecode": "01:56+05",
+      "duration_seconds": 0.733,
+      "level_db": -21,
+      "pan": "front right",
+      "source": "cup right",
+      "mode": "exact",
+      "notes": "Contact only, not sip."
+    },
+    {
+      "id": "BMW passenger approach",
+      "asset_id": "F03",
+      "start_frame": 3510,
+      "end_frame": 3525,
+      "start_timecode": "01:56+29",
+      "end_timecode": "01:57+14",
+      "duration_seconds": 0.533,
+      "level_db": -21,
+      "pan": "right street",
+      "source": "approach door",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW passenger opening",
+      "asset_id": "F01",
+      "start_frame": 3526,
+      "end_frame": 3552,
+      "start_timecode": "01:57+15",
+      "end_timecode": "01:58+11",
+      "duration_seconds": 0.9,
+      "level_db": -15,
+      "pan": "right exterior",
+      "source": "door begins after touch 2136+1390",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "BMW bag on seat",
+      "asset_id": "F07",
+      "start_frame": 3570,
+      "end_frame": 3608,
+      "start_timecode": "01:58+29",
+      "end_timecode": "02:00+07",
+      "duration_seconds": 1.3,
+      "level_db": -18,
+      "pan": "right cabin",
+      "source": "bag settles",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW passenger closure",
+      "asset_id": "F02",
+      "start_frame": 3615,
+      "end_frame": 3628,
+      "start_timecode": "02:00+14",
+      "end_timecode": "02:00+27",
+      "duration_seconds": 0.467,
+      "level_db": -15,
+      "pan": "right side",
+      "source": "close at 2225+1390",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "Round hood footsteps",
+      "asset_id": "F03",
+      "start_frame": 3629,
+      "end_frame": 3674,
+      "start_timecode": "02:00+28",
+      "end_timecode": "02:02+13",
+      "duration_seconds": 1.533,
+      "level_db": -20,
+      "pan": "moving left→front",
+      "source": "walk around hood",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Salomon close",
+      "asset_id": "F03",
+      "start_frame": 3675,
+      "end_frame": 3686,
+      "start_timecode": "02:02+14",
+      "end_timecode": "02:02+25",
+      "duration_seconds": 0.4,
+      "level_db": -16,
+      "pan": "left low",
+      "source": "shoe close",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Prosthetic contrast close",
+      "asset_id": "F05",
+      "start_frame": 3687,
+      "end_frame": 3698,
+      "start_timecode": "02:02+26",
+      "end_timecode": "02:03+07",
+      "duration_seconds": 0.4,
+      "level_db": -17,
+      "pan": "right low",
+      "source": "right contact",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Overhead hood walk",
+      "asset_id": "F03",
+      "start_frame": 3699,
+      "end_frame": 3746,
+      "start_timecode": "02:03+08",
+      "end_timecode": "02:04+25",
+      "duration_seconds": 1.6,
+      "level_db": -21,
+      "pan": "front→driver",
+      "source": "steps continue",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Cup/ring texture",
+      "asset_id": "F08",
+      "start_frame": 3752,
+      "end_frame": 3764,
+      "start_timecode": "02:05+01",
+      "end_timecode": "02:05+13",
+      "duration_seconds": 0.433,
+      "level_db": -24,
+      "pan": "close hands",
+      "source": "cup/ring touch",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW driver approach",
+      "asset_id": "F03",
+      "start_frame": 3765,
+      "end_frame": 3777,
+      "start_timecode": "02:05+14",
+      "end_timecode": "02:05+26",
+      "duration_seconds": 0.433,
+      "level_db": -22,
+      "pan": "left driver",
+      "source": "last steps",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW driver open",
+      "asset_id": "F01",
+      "start_frame": 3778,
+      "end_frame": 3800,
+      "start_timecode": "02:05+27",
+      "end_timecode": "02:06+19",
+      "duration_seconds": 0.767,
+      "level_db": -16,
+      "pan": "left driver",
+      "source": "actual 2388+1390",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "BMW seat clothing",
+      "asset_id": "F12",
+      "start_frame": 3801,
+      "end_frame": 3845,
+      "start_timecode": "02:06+20",
+      "end_timecode": "02:08+04",
+      "duration_seconds": 1.5,
+      "level_db": -23,
+      "pan": "cabin close",
+      "source": "sits",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "BMW driver close",
+      "asset_id": "F02",
+      "start_frame": 3853,
+      "end_frame": 3866,
+      "start_timecode": "02:08+12",
+      "end_timecode": "02:08+25",
+      "duration_seconds": 0.467,
+      "level_db": -17,
+      "pan": "left cabin",
+      "source": "2463+1390",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "Cola sip",
+      "asset_id": "F08",
+      "start_frame": 3867,
+      "end_frame": 3898,
+      "start_timecode": "02:08+26",
+      "end_timecode": "02:09+27",
+      "duration_seconds": 1.067,
+      "level_db": -19,
+      "pan": "close cabin",
+      "source": "visible sip",
+      "mode": "anchor",
+      "notes": "Only sip portion."
+    },
+    {
+      "id": "Cola cup holder",
+      "asset_id": "F08",
+      "start_frame": 3899,
+      "end_frame": 3915,
+      "start_timecode": "02:09+28",
+      "end_timecode": "02:10+14",
+      "duration_seconds": 0.567,
+      "level_db": -18,
+      "pan": "console",
+      "source": "cup bottom contact",
+      "mode": "anchor",
+      "notes": "Holder contact portion."
+    },
+    {
+      "id": "BMW starter button",
+      "asset_id": "F09",
+      "start_frame": 3923,
+      "end_frame": 3930,
+      "start_timecode": "02:10+22",
+      "end_timecode": "02:10+29",
+      "duration_seconds": 0.267,
+      "level_db": -19,
+      "pan": "console",
+      "source": "engine press",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "BMW ignition",
+      "asset_id": "V07",
+      "start_frame": 3923,
+      "end_frame": 3950,
+      "start_timecode": "02:10+22",
+      "end_timecode": "02:11+19",
+      "duration_seconds": 0.933,
+      "level_db": -16,
+      "pan": "front cabin/exterior",
+      "source": "restart portion",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "departure lift",
+      "asset_id": "V03",
+      "start_frame": 3934,
+      "end_frame": 3995,
+      "start_timecode": "02:11+03",
+      "end_timecode": "02:13+04",
+      "duration_seconds": 2.067,
+      "level_db": -16,
+      "pan": "vehicle",
+      "source": "engine accelerates",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "wet drift spray 1",
+      "asset_id": "V05",
+      "start_frame": 3952,
+      "end_frame": 4015,
+      "start_timecode": "02:11+21",
+      "end_timecode": "02:13+24",
+      "duration_seconds": 2.133,
+      "level_db": -17,
+      "pan": "left wheel close",
+      "source": "cinematic spray",
+      "mode": "anchor",
+      "notes": ""
+    },
+    {
+      "id": "wet drift spray 2",
+      "asset_id": "V05",
+      "start_frame": 4016,
+      "end_frame": 4065,
+      "start_timecode": "02:13+25",
+      "end_timecode": "02:15+14",
+      "duration_seconds": 1.667,
+      "level_db": -19,
+      "pan": "left wheel receding",
+      "source": "continuous spray variation",
+      "mode": "window",
+      "notes": ""
+    },
+    {
+      "id": "wet drift spray 3",
+      "asset_id": "V05",
+      "start_frame": 4066,
+      "end_frame": 4114,
+      "start_timecode": "02:15+15",
+      "end_timecode": "02:17+03",
+      "duration_seconds": 1.633,
+      "level_db": -21,
+      "pan": "receding exterior",
+      "source": "tail, cut to interior",
+      "mode": "window",
+      "notes": "Fade 4–6f into shop ambience, no bang."
+    },
+    {
+      "id": "Shop walking footsteps",
+      "asset_id": "F04",
+      "start_frame": 4175,
+      "end_frame": 4264,
+      "start_timecode": "02:19+04",
+      "end_timecode": "02:22+03",
+      "duration_seconds": 3.0,
+      "level_db": -22,
+      "pan": "indoor medium",
+      "source": "Chao walking in same shop",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Shop cane footsteps",
+      "asset_id": "F06",
+      "start_frame": 4220,
+      "end_frame": 4246,
+      "start_timecode": "02:20+19",
+      "end_timecode": "02:21+15",
+      "duration_seconds": 0.9,
+      "level_db": -23,
+      "pan": "indoor close",
+      "source": "cane footfalls",
+      "mode": "contact_window",
+      "notes": "Use softer dry EQ; no signature title hit repeated."
+    },
+    {
+      "id": "Internal threshold footsteps",
+      "asset_id": "F04",
+      "start_frame": 4265,
+      "end_frame": 4324,
+      "start_timecode": "02:22+04",
+      "end_timecode": "02:24+03",
+      "duration_seconds": 2.0,
+      "level_db": -18,
+      "pan": "low close",
+      "source": "shoe and cane",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Internal threshold cane",
+      "asset_id": "F06",
+      "start_frame": 4285,
+      "end_frame": 4310,
+      "start_timecode": "02:22+24",
+      "end_timecode": "02:23+19",
+      "duration_seconds": 0.867,
+      "level_db": -18,
+      "pan": "low close",
+      "source": "cane tip threshold",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Corridor slow steps",
+      "asset_id": "F04",
+      "start_frame": 4325,
+      "end_frame": 4360,
+      "start_timecode": "02:24+04",
+      "end_timecode": "02:25+09",
+      "duration_seconds": 1.2,
+      "level_db": -24,
+      "pan": "slight reverb",
+      "source": "Chao continues then glances",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Corridor resumed steps",
+      "asset_id": "F04",
+      "start_frame": 4420,
+      "end_frame": 4474,
+      "start_timecode": "02:27+09",
+      "end_timecode": "02:29+03",
+      "duration_seconds": 1.833,
+      "level_db": -22,
+      "pan": "left corridor",
+      "source": "turns toward cabinet",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Office doorway movement",
+      "asset_id": "F16",
+      "start_frame": 4443,
+      "end_frame": 4463,
+      "start_timecode": "02:28+02",
+      "end_timecode": "02:28+22",
+      "duration_seconds": 0.7,
+      "level_db": -29,
+      "pan": "left doorway",
+      "source": "only if blade/hinge actually moves",
+      "mode": "optional",
+      "notes": "Door may already be open: omit if no motion."
+    },
+    {
+      "id": "Chair detour footsteps",
+      "asset_id": "F04",
+      "start_frame": 4475,
+      "end_frame": 4580,
+      "start_timecode": "02:29+04",
+      "end_timecode": "02:32+19",
+      "duration_seconds": 3.533,
+      "level_db": -19,
+      "pan": "office side→front",
+      "source": "walk around chair and stops",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Chair detour cane",
+      "asset_id": "F06",
+      "start_frame": 4490,
+      "end_frame": 4555,
+      "start_timecode": "02:29+19",
+      "end_timecode": "02:31+24",
+      "duration_seconds": 2.2,
+      "level_db": -20,
+      "pan": "office side→front",
+      "source": "cane support during detour",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Shen title accent",
+      "asset_id": "U02",
+      "start_frame": 4591,
+      "end_frame": 4627,
+      "start_timecode": "02:33+00",
+      "end_timecode": "02:34+06",
+      "duration_seconds": 1.233,
+      "level_db": -15,
+      "pan": "center",
+      "source": "non-diegetic first introduction",
+      "mode": "exact",
+      "notes": ""
+    },
+    {
+      "id": "Chao silent reaction cloth",
+      "asset_id": "F12",
+      "start_frame": 4775,
+      "end_frame": 4795,
+      "start_timecode": "02:39+04",
+      "end_timecode": "02:39+24",
+      "duration_seconds": 0.7,
+      "level_db": -35,
+      "pan": "right",
+      "source": "small gestural cloth",
+      "mode": "optional",
+      "notes": "If actual still, omit."
+    },
+    {
+      "id": "Shen hands desk cloth",
+      "asset_id": "F12",
+      "start_frame": 5010,
+      "end_frame": 5030,
+      "start_timecode": "02:46+29",
+      "end_timecode": "02:47+19",
+      "duration_seconds": 0.7,
+      "level_db": -35,
+      "pan": "left",
+      "source": "cloth detail if motion audible",
+      "mode": "optional",
+      "notes": "No cup tap if untouched."
+    },
+    {
+      "id": "Chao standing cane grip",
+      "asset_id": "F12",
+      "start_frame": 5150,
+      "end_frame": 5194,
+      "start_timecode": "02:51+19",
+      "end_timecode": "02:53+03",
+      "duration_seconds": 1.5,
+      "level_db": -35,
+      "pan": "right close",
+      "source": "grip adjustment if visible",
+      "mode": "optional",
+      "notes": ""
+    },
+    {
+      "id": "Chair sit steps",
+      "asset_id": "F04",
+      "start_frame": 5495,
+      "end_frame": 5524,
+      "start_timecode": "03:03+04",
+      "end_timecode": "03:04+03",
+      "duration_seconds": 1.0,
+      "level_db": -20,
+      "pan": "right office",
+      "source": "backs toward chair",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Chair movement/settle",
+      "asset_id": "F11",
+      "start_frame": 5525,
+      "end_frame": 5620,
+      "start_timecode": "03:04+04",
+      "end_timecode": "03:07+09",
+      "duration_seconds": 3.2,
+      "level_db": -17,
+      "pan": "right office",
+      "source": "seat and controlled lowering",
+      "mode": "contact_window",
+      "notes": "Align actual seat moment, soft scrape/cloth."
+    },
+    {
+      "id": "Cane placement/rest",
+      "asset_id": "F06",
+      "start_frame": 5519,
+      "end_frame": 5539,
+      "start_timecode": "03:03+28",
+      "end_timecode": "03:04+18",
+      "duration_seconds": 0.7,
+      "level_db": -22,
+      "pan": "right close",
+      "source": "actual cane action marker",
+      "mode": "anchor",
+      "notes": "No weapon-like impact."
+    },
+    {
+      "id": "Crossed legs cloth",
+      "asset_id": "F12",
+      "start_frame": 5630,
+      "end_frame": 5674,
+      "start_timecode": "03:07+19",
+      "end_timecode": "03:09+03",
+      "duration_seconds": 1.5,
+      "level_db": -27,
+      "pan": "right close",
+      "source": "trousers and posture settle",
+      "mode": "contact_window",
+      "notes": ""
+    },
+    {
+      "id": "Umbrella rain detail",
+      "asset_id": "R03",
+      "start_frame": 1890,
+      "end_frame": 1979,
+      "start_timecode": "01:02+29",
+      "end_timecode": "01:05+28",
+      "duration_seconds": 3.0,
+      "level_db": -33,
+      "pan": "street distant",
+      "source": "background umbrellas",
+      "mode": "optional",
+      "notes": "Use only if umbrella visible in shot, no spotlight."
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "scene": 1,
+      "marker": "S1 P01 | low body rig",
+      "camera": "TWO FACED | S1 P01 | low body rig",
+      "start_frame": 1,
+      "end_frame": 53,
+      "start_timecode": "00:00+00",
+      "end_timecode": "00:01+22",
+      "duration_seconds": 1.767,
+      "sound_direction_ru": "Шина крупно: вода и вращение, тихий мокрый контакт",
+      "listener_perspective": "ext-low",
+      "reference_asset_ids": [
+        "R01",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 2,
+      "scene": 1,
+      "marker": "S1 P02 | low body rig",
+      "camera": "TWO FACED | S1 P02 | low body rig",
+      "start_frame": 54,
+      "end_frame": 77,
+      "start_timecode": "00:01+23",
+      "end_timecode": "00:02+16",
+      "duration_seconds": 0.8,
+      "sound_direction_ru": "Макрокапля на кузове, единственный маленький всплеск",
+      "listener_perspective": "ext-macro",
+      "reference_asset_ids": [
+        "F15",
+        "R01",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 macro droplet",
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 3,
+      "scene": 1,
+      "marker": "S1 P03 | low body rig",
+      "camera": "03 rear wheel - low body rig",
+      "start_frame": 78,
+      "end_frame": 120,
+      "start_timecode": "00:02+17",
+      "end_timecode": "00:03+29",
+      "duration_seconds": 1.433,
+      "sound_direction_ru": "Заднее колесо: шипение мокрой дороги и тонкий шлейф",
+      "listener_perspective": "ext-low",
+      "reference_asset_ids": [
+        "R01",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 4,
+      "scene": 1,
+      "marker": "S1 P04 | road geometry",
+      "camera": "04 exterior wide - road geometry",
+      "start_frame": 121,
+      "end_frame": 148,
+      "start_timecode": "00:04+00",
+      "end_timecode": "00:04+27",
+      "duration_seconds": 0.933,
+      "sound_direction_ru": "Общий дорожный план: далеко поток и дождь",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "R01",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 5,
+      "scene": 1,
+      "marker": "S1 P04B | close steady hand / wheel",
+      "camera": "S1 P04B | close steady hand / wheel",
+      "start_frame": 149,
+      "end_frame": 169,
+      "start_timecode": "00:04+28",
+      "end_timecode": "00:05+18",
+      "duration_seconds": 0.7,
+      "sound_direction_ru": "Рука на руле, дорожный слой приглушен",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 6,
+      "scene": 1,
+      "marker": "S1 P04B | close steady hand / wheel | return",
+      "camera": "04 exterior wide - road geometry",
+      "start_frame": 170,
+      "end_frame": 193,
+      "start_timecode": "00:05+19",
+      "end_timecode": "00:06+12",
+      "duration_seconds": 0.8,
+      "sound_direction_ru": "Тот же руль, сохранить непрерывность мотора",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 1",
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 7,
+      "scene": 1,
+      "marker": "S1 P04A | ultrawide dynamic cut",
+      "camera": "TWO FACED | S1 P04A | ultrawide dynamic cut",
+      "start_frame": 194,
+      "end_frame": 218,
+      "start_timecode": "00:06+13",
+      "end_timecode": "00:07+07",
+      "duration_seconds": 0.833,
+      "sound_direction_ru": "Широкий динамичный ракурс: локальный проезжающий автомобиль",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 1",
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 8,
+      "scene": 1,
+      "marker": "S1 P04D | mounted body right / passed car",
+      "camera": "TWO FACED | S1 P04D | mounted body right / passed car",
+      "start_frame": 219,
+      "end_frame": 254,
+      "start_timecode": "00:07+08",
+      "end_timecode": "00:08+13",
+      "duration_seconds": 1.2,
+      "sound_direction_ru": "Правый борт: проезд машины удаляется",
+      "listener_perspective": "ext-right",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 1",
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 9,
+      "scene": 1,
+      "marker": "S1 P04C | passenger mirror / road reflections",
+      "camera": "S1 P04C | passenger mirror / road reflections",
+      "start_frame": 255,
+      "end_frame": 305,
+      "start_timecode": "00:08+14",
+      "end_timecode": "00:10+04",
+      "duration_seconds": 1.7,
+      "sound_direction_ru": "Зеркало, мокрая дорога; звонок начинается 291",
+      "listener_perspective": "cabin-right",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "00_hiko_incoming_ring"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 10,
+      "scene": 1,
+      "marker": "S1 P05 | 05 steering thumb near driver",
+      "camera": "05 steering thumb near driver",
+      "start_frame": 306,
+      "end_frame": 326,
+      "start_timecode": "00:10+05",
+      "end_timecode": "00:10+25",
+      "duration_seconds": 0.7,
+      "sound_direction_ru": "Палец на руле, первая реплика тихо",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "00_hiko_incoming_ring",
+        "01_bablos_who"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 11,
+      "scene": 1,
+      "marker": "S1 P06 | 06 driver reaction from passenger",
+      "camera": "06 driver reaction from passenger",
+      "start_frame": 327,
+      "end_frame": 362,
+      "start_timecode": "00:10+26",
+      "end_timecode": "00:12+01",
+      "duration_seconds": 1.2,
+      "sound_direction_ru": "Реакция Баблоса, фраза продолжается",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "00_hiko_incoming_ring",
+        "01_bablos_who"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 12,
+      "scene": 1,
+      "marker": "S1 P07 | 07 eyes detail",
+      "camera": "07 eyes detail",
+      "start_frame": 363,
+      "end_frame": 385,
+      "start_timecode": "00:12+02",
+      "end_timecode": "00:12+24",
+      "duration_seconds": 0.767,
+      "sound_direction_ru": "Глаза: внутренний ответ Грока",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "00_hiko_incoming_ring",
+        "02_grok_hiko"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 13,
+      "scene": 1,
+      "marker": "S1 P08 | passenger A-pillar / hands / phone",
+      "camera": "08 AUTHOR - passenger A-pillar / hands / phone",
+      "start_frame": 386,
+      "end_frame": 426,
+      "start_timecode": "00:12+25",
+      "end_timecode": "00:14+05",
+      "duration_seconds": 1.367,
+      "sound_direction_ru": "Стойка, руки/телефон; звонок сохраняется",
+      "listener_perspective": "cabin-right",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "00_hiko_incoming_ring",
+        "02_grok_hiko"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 14,
+      "scene": 1,
+      "marker": "S1 P09 | front side only",
+      "camera": "09 phone screen - front side only",
+      "start_frame": 427,
+      "end_frame": 446,
+      "start_timecode": "00:14+06",
+      "end_timecode": "00:14+25",
+      "duration_seconds": 0.667,
+      "sound_direction_ru": "Экран телефона: звонок тихо",
+      "listener_perspective": "phone close",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 15,
+      "scene": 1,
+      "marker": "S1 P10 | front side only",
+      "camera": "V03 P10 folded display close",
+      "start_frame": 447,
+      "end_frame": 473,
+      "start_timecode": "00:14+26",
+      "end_timecode": "00:15+22",
+      "duration_seconds": 0.9,
+      "sound_direction_ru": "Принятие вызова 471, звонок прекращается",
+      "listener_perspective": "phone close",
+      "reference_asset_ids": [
+        "F10",
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle",
+        "S01 call accepts"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 16,
+      "scene": 1,
+      "marker": "S1 P11 | 11 passenger-side phone reach",
+      "camera": "11 passenger-side phone reach",
+      "start_frame": 474,
+      "end_frame": 499,
+      "start_timecode": "00:15+23",
+      "end_timecode": "00:16+18",
+      "duration_seconds": 0.867,
+      "sound_direction_ru": "Телефон к уху: ткань и мягкое касание",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "F10",
+        "F12",
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle",
+        "S01 call accepts",
+        "S01 phone reach"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 17,
+      "scene": 1,
+      "marker": "S1 P12B | mounted left side / approaching pass",
+      "camera": "S1 P12B | mounted left side / approaching pass",
+      "start_frame": 500,
+      "end_frame": 526,
+      "start_timecode": "00:16+19",
+      "end_timecode": "00:17+15",
+      "duration_seconds": 0.9,
+      "sound_direction_ru": "Бортовая камера: приглушенный голос Хико L-cut",
+      "listener_perspective": "ext-left",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "03_hiko_female_muffled"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 18,
+      "scene": 1,
+      "marker": "S1 P12A | exterior BMW while listening",
+      "camera": "TWO FACED | S1 P12A | exterior BMW while listening",
+      "start_frame": 527,
+      "end_frame": 556,
+      "start_timecode": "00:17+16",
+      "end_timecode": "00:18+15",
+      "duration_seconds": 1.0,
+      "sound_direction_ru": "Внешний BMW: голос телефона сохраняется субъективно",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 2",
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "03_hiko_female_muffled"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 19,
+      "scene": 1,
+      "marker": "S1 P12A | exterior BMW while listening | return",
+      "camera": "P12 listening - unobstructed medium close",
+      "start_frame": 557,
+      "end_frame": 609,
+      "start_timecode": "00:18+16",
+      "end_timecode": "00:20+08",
+      "duration_seconds": 1.767,
+      "sound_direction_ru": "Возврат внешнего плана, не перезапускать двигатель",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 2",
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "03_hiko_female_muffled"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 20,
+      "scene": 1,
+      "marker": "S1 P13 | 06 driver reaction from passenger",
+      "camera": "06 driver reaction from passenger",
+      "start_frame": 610,
+      "end_frame": 650,
+      "start_timecode": "00:20+09",
+      "end_timecode": "00:21+19",
+      "duration_seconds": 1.367,
+      "sound_direction_ru": "Слушает, Хико заканчивает до 631",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [
+        "03_hiko_female_muffled"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 21,
+      "scene": 1,
+      "marker": "INTRO | БАБЛОС",
+      "camera": "ASTRA first introduction | БАБЛОС",
+      "start_frame": 651,
+      "end_frame": 710,
+      "start_timecode": "00:21+20",
+      "end_timecode": "00:23+19",
+      "duration_seconds": 2.0,
+      "sound_direction_ru": "Стоп/титр Баблос, один акцент, приглушенный фон",
+      "listener_perspective": "intro",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "U02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 3",
+        "S01 wiper cycle",
+        "S01 title accent"
+      ],
+      "voice_clip_ids": [
+        "05_intro_bablos"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 22,
+      "scene": 1,
+      "marker": "S1 P14 | 15 eye and interface",
+      "camera": "V03 P14 left brow detail",
+      "start_frame": 711,
+      "end_frame": 740,
+      "start_timecode": "00:23+20",
+      "end_timecode": "00:24+19",
+      "duration_seconds": 1.0,
+      "sound_direction_ru": "Линза/интерфейс открывается: тихий UI",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "U01",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 3",
+        "S01 wiper cycle",
+        "S01 lens opens"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 23,
+      "scene": 1,
+      "marker": "S1 P15 | 15 eye and interface",
+      "camera": "15 eye and interface",
+      "start_frame": 741,
+      "end_frame": 788,
+      "start_timecode": "00:24+20",
+      "end_timecode": "00:26+07",
+      "duration_seconds": 1.6,
+      "sound_direction_ru": "Интерфейс держится, без повторного сигнала",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 3",
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 24,
+      "scene": 1,
+      "marker": "S1 P16 | 06 driver reaction from passenger",
+      "camera": "06 driver reaction from passenger",
+      "start_frame": 789,
+      "end_frame": 878,
+      "start_timecode": "00:26+08",
+      "end_timecode": "00:29+07",
+      "duration_seconds": 3.0,
+      "sound_direction_ru": "«Так, понял», складка линзы",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "U01",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle",
+        "S01 lens folds"
+      ],
+      "voice_clip_ids": [
+        "06_bablos_understood"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 25,
+      "scene": 1,
+      "marker": "S1 P17A | mounted right flank / passing car",
+      "camera": "S1 P17A | mounted right flank / passing car",
+      "start_frame": 879,
+      "end_frame": 898,
+      "start_timecode": "00:29+08",
+      "end_timecode": "00:29+27",
+      "duration_seconds": 0.667,
+      "sound_direction_ru": "Проходит поток, слышен мокрый борт",
+      "listener_perspective": "ext-right",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 4",
+        "S01 wiper cycle"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 26,
+      "scene": 1,
+      "marker": "S1 P18 | 11 passenger-side phone reach",
+      "camera": "V03 P18 follow phone down",
+      "start_frame": 899,
+      "end_frame": 928,
+      "start_timecode": "00:29+28",
+      "end_timecode": "00:30+27",
+      "duration_seconds": 1.0,
+      "sound_direction_ru": "Опускает телефон, мягкий шорох ткани",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "F12",
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 4",
+        "S01 wiper cycle",
+        "S01 phone lower cloth"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 27,
+      "scene": 1,
+      "marker": "S1 P19 | passenger A-pillar / hands / phone",
+      "camera": "V03 P19 phone returns tray",
+      "start_frame": 929,
+      "end_frame": 954,
+      "start_timecode": "00:30+28",
+      "end_timecode": "00:31+23",
+      "duration_seconds": 0.867,
+      "sound_direction_ru": "Телефон возвращается, контакт подставки",
+      "listener_perspective": "cabin close",
+      "reference_asset_ids": [
+        "F10",
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V04",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 pass 4",
+        "S01 wiper cycle",
+        "S01 phone set down"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 28,
+      "scene": 1,
+      "marker": "P19B | left central pillar, phone asleep then Wallet",
+      "camera": "ASTRA left B-pillar | glance toward phone",
+      "start_frame": 955,
+      "end_frame": 1031,
+      "start_timecode": "00:31+24",
+      "end_timecode": "00:34+10",
+      "duration_seconds": 2.567,
+      "sound_direction_ru": "Стойка, взгляд, тёмный дисплей затем Wallet",
+      "listener_perspective": "cabin-left",
+      "reference_asset_ids": [
+        "F10",
+        "R01",
+        "R02",
+        "U01",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle",
+        "S01 phone set down",
+        "S01 wallet notification"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 29,
+      "scene": 1,
+      "marker": "P20 | Wallet notification close, Russian",
+      "camera": "20 BTC display - console",
+      "start_frame": 1032,
+      "end_frame": 1078,
+      "start_timecode": "00:34+11",
+      "end_timecode": "00:35+27",
+      "duration_seconds": 1.567,
+      "sound_direction_ru": "Уведомление, «Двести пятьдесят долларов»",
+      "listener_perspective": "phone close",
+      "reference_asset_ids": [
+        "R01",
+        "R02",
+        "U01",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle",
+        "S01 wallet notification"
+      ],
+      "voice_clip_ids": [
+        "04_bablos_amount"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 30,
+      "scene": 1,
+      "marker": "S1 P21 | 05 steering thumb near driver",
+      "camera": "V03 P21 thumb at steering",
+      "start_frame": 1079,
+      "end_frame": 1129,
+      "start_timecode": "00:35+28",
+      "end_timecode": "00:37+18",
+      "duration_seconds": 1.7,
+      "sound_direction_ru": "Рука на руле, L-cut конца суммы",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "F09",
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle",
+        "S01 gear shift"
+      ],
+      "voice_clip_ids": [
+        "04_bablos_amount"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 31,
+      "scene": 1,
+      "marker": "S1 P22 | console",
+      "camera": "22 ring / manual shift - console",
+      "start_frame": 1130,
+      "end_frame": 1169,
+      "start_timecode": "00:37+19",
+      "end_timecode": "00:38+28",
+      "duration_seconds": 1.333,
+      "sound_direction_ru": "Рычаг/консоль: хвост реального щелчка 1124",
+      "listener_perspective": "cabin close",
+      "reference_asset_ids": [
+        "F09",
+        "R01",
+        "R02",
+        "V01",
+        "V02",
+        "V06"
+      ],
+      "continuous_bed_ids": [
+        "bed01",
+        "bed02",
+        "bed03",
+        "bed04"
+      ],
+      "fx_event_ids": [
+        "S01 wiper cycle",
+        "S01 gear shift"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 32,
+      "scene": 1,
+      "marker": "S1 P23 | 23 road into tunnel",
+      "camera": "23 road into tunnel",
+      "start_frame": 1170,
+      "end_frame": 1192,
+      "start_timecode": "00:38+29",
+      "end_timecode": "00:39+21",
+      "duration_seconds": 0.767,
+      "sound_direction_ru": "Въезд в тоннель, меняется акустическое пространство",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 33,
+      "scene": 1,
+      "marker": "S1 P23B | roof camera / tunnel approach",
+      "camera": "TWO FACED | S1 P23B | roof camera / tunnel approach",
+      "start_frame": 1193,
+      "end_frame": 1209,
+      "start_timecode": "00:39+22",
+      "end_timecode": "00:40+08",
+      "duration_seconds": 0.567,
+      "sound_direction_ru": "Крыша, мокрая дорога и тоннельный воздух",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 34,
+      "scene": 1,
+      "marker": "S1 P23B | roof camera / tunnel approach | return",
+      "camera": "23 road into tunnel",
+      "start_frame": 1210,
+      "end_frame": 1229,
+      "start_timecode": "00:40+09",
+      "end_timecode": "00:40+28",
+      "duration_seconds": 0.667,
+      "sound_direction_ru": "Возврат крыши, непрерывный звук",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 35,
+      "scene": 1,
+      "marker": "S1 P23A | close right headlight / tunnel road",
+      "camera": "S1 P23A | close right headlight / tunnel road",
+      "start_frame": 1230,
+      "end_frame": 1247,
+      "start_timecode": "00:40+29",
+      "end_timecode": "00:41+16",
+      "duration_seconds": 0.6,
+      "sound_direction_ru": "Фара в тоннеле, шипение шин",
+      "listener_perspective": "ext-right",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 36,
+      "scene": 1,
+      "marker": "S1 P23A | close right headlight / tunnel road | return",
+      "camera": "23 road into tunnel",
+      "start_frame": 1248,
+      "end_frame": 1286,
+      "start_timecode": "00:41+17",
+      "end_timecode": "00:42+25",
+      "duration_seconds": 1.3,
+      "sound_direction_ru": "Возврат фары, держать непрерывность",
+      "listener_perspective": "ext-right",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 37,
+      "scene": 1,
+      "marker": "S1 P24 | 24 driver smirk",
+      "camera": "24 driver smirk",
+      "start_frame": 1287,
+      "end_frame": 1307,
+      "start_timecode": "00:42+26",
+      "end_timecode": "00:43+16",
+      "duration_seconds": 0.7,
+      "sound_direction_ru": "Усмешка Баблоса, без реплики",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 38,
+      "scene": 1,
+      "marker": "S1 P25 | 25 body-mounted wheel",
+      "camera": "TWO FACED | S1 P25 | 25 body-mounted wheel",
+      "start_frame": 1308,
+      "end_frame": 1333,
+      "start_timecode": "00:43+17",
+      "end_timecode": "00:44+12",
+      "duration_seconds": 0.867,
+      "sound_direction_ru": "Колесо/ускорение, мотор и влажный след",
+      "listener_perspective": "ext-low",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02",
+        "V03"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [
+        "S01 acceleration"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 39,
+      "scene": 1,
+      "marker": "S1 P26 | 26 rear departure",
+      "camera": "26 rear departure",
+      "start_frame": 1334,
+      "end_frame": 1349,
+      "start_timecode": "00:44+13",
+      "end_timecode": "00:44+28",
+      "duration_seconds": 0.533,
+      "sound_direction_ru": "Удаляющийся автомобиль, уменьшить уровень",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02",
+        "V03"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [
+        "S01 acceleration"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 40,
+      "scene": 1,
+      "marker": "S1 P26A | rear-side camera / tunnel departure",
+      "camera": "S1 P26A | rear-side camera / tunnel departure",
+      "start_frame": 1350,
+      "end_frame": 1373,
+      "start_timecode": "00:44+29",
+      "end_timecode": "00:45+22",
+      "duration_seconds": 0.8,
+      "sound_direction_ru": "Борт сзади, хвост тоннеля",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02",
+        "V03"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [
+        "S01 acceleration"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 41,
+      "scene": 1,
+      "marker": "S1 P26A | rear-side camera / tunnel departure | return",
+      "camera": "26 rear departure",
+      "start_frame": 1374,
+      "end_frame": 1390,
+      "start_timecode": "00:45+23",
+      "end_timecode": "00:46+09",
+      "duration_seconds": 0.567,
+      "sound_direction_ru": "Последний дорожный план, мягкий переход",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "A01",
+        "V01",
+        "V02",
+        "V03"
+      ],
+      "continuous_bed_ids": [
+        "bed03",
+        "bed04",
+        "bed05"
+      ],
+      "fx_event_ids": [
+        "S01 acceleration"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 42,
+      "scene": 2,
+      "marker": "P27 | 27 City overhead",
+      "camera": "TWO FACED | P27 | 27 City overhead",
+      "start_frame": 1391,
+      "end_frame": 1537,
+      "start_timecode": "00:46+10",
+      "end_timecode": "00:51+06",
+      "duration_seconds": 4.9,
+      "sound_direction_ru": "Город сверху: широкий ночной фон и дождь",
+      "listener_perspective": "city-wide",
+      "reference_asset_ids": [
+        "A02",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 43,
+      "scene": 2,
+      "marker": "P28 | 28 Lexus wheel low",
+      "camera": "28 Lexus wheel low",
+      "start_frame": 1538,
+      "end_frame": 1552,
+      "start_timecode": "00:51+07",
+      "end_timecode": "00:51+21",
+      "duration_seconds": 0.5,
+      "sound_direction_ru": "Lexus колесо: тихая остановка",
+      "listener_perspective": "ext-low",
+      "reference_asset_ids": [
+        "A02",
+        "R01",
+        "V01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Lexus roll"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 44,
+      "scene": 2,
+      "marker": "P29 | 29 Eight exits",
+      "camera": "29 Eight exits",
+      "start_frame": 1553,
+      "end_frame": 1619,
+      "start_timecode": "00:51+22",
+      "end_timecode": "00:53+28",
+      "duration_seconds": 2.233,
+      "sound_direction_ru": "Выход Lexus: разнесённые двери и шаги, без шума толпы",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F01",
+        "F02",
+        "F03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Lexus door ensemble 1",
+        "Lexus door ensemble 2",
+        "Lexus door ensemble 3",
+        "Lexus door ensemble 4",
+        "Lexus door ensemble 5",
+        "Lexus door ensemble 6",
+        "Lexus door ensemble 7",
+        "Lexus door ensemble 8",
+        "Lexus door ensemble 9",
+        "Lexus door ensemble 10",
+        "Chao group wet steps 1"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 45,
+      "scene": 2,
+      "marker": "P29B | Chao first boot, second boot, rising front follow",
+      "camera": "V25 Chao two boots to leading camera",
+      "start_frame": 1620,
+      "end_frame": 1638,
+      "start_timecode": "00:53+29",
+      "end_timecode": "00:54+17",
+      "duration_seconds": 0.633,
+      "sound_direction_ru": "Первый/второй ботинок и трость",
+      "listener_perspective": "street-low",
+      "reference_asset_ids": [
+        "A02",
+        "F01",
+        "F02",
+        "F03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Lexus door ensemble 7",
+        "Lexus door ensemble 8",
+        "Lexus door ensemble 9",
+        "Lexus door ensemble 10",
+        "Lexus door ensemble 11",
+        "Lexus door ensemble 12",
+        "Chao group wet steps 2"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 46,
+      "scene": 2,
+      "marker": "P29C | low cane tip contacts wet pavement",
+      "camera": "ASTRA cane tip | contact splash low detail",
+      "start_frame": 1639,
+      "end_frame": 1656,
+      "start_timecode": "00:54+18",
+      "end_timecode": "00:55+05",
+      "duration_seconds": 0.6,
+      "sound_direction_ru": "Точный тяжелый контакт трости и маленькая брызга",
+      "listener_perspective": "street-low",
+      "reference_asset_ids": [
+        "A02",
+        "F02",
+        "F06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Lexus door ensemble 11",
+        "Lexus door ensemble 12",
+        "Lexus door ensemble 13",
+        "Chao cane signature contact"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 47,
+      "scene": 2,
+      "marker": "P29B continuation | rising from cane toward face",
+      "camera": "V25 Chao two boots to leading camera",
+      "start_frame": 1657,
+      "end_frame": 1675,
+      "start_timecode": "00:55+06",
+      "end_timecode": "00:55+24",
+      "duration_seconds": 0.633,
+      "sound_direction_ru": "Подъём камеры: хвост трости затихает",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F02",
+        "F03",
+        "F06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Lexus door ensemble 13",
+        "Lexus door ensemble 14",
+        "Chao group wet steps 3",
+        "Chao cane signature contact"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 48,
+      "scene": 2,
+      "marker": "INTRO | ГАННИБАЛ ЧАО",
+      "camera": "ASTRA first introduction | ГАННИБАЛ ЧАО",
+      "start_frame": 1676,
+      "end_frame": 1884,
+      "start_timecode": "00:55+25",
+      "end_timecode": "01:02+23",
+      "duration_seconds": 6.967,
+      "sound_direction_ru": "Ганнибал Чао: только один дикторский акцент, дальнейшая ходьба",
+      "listener_perspective": "intro",
+      "reference_asset_ids": [
+        "A02",
+        "F02",
+        "F03",
+        "R01",
+        "U02"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Lexus door ensemble 14",
+        "Lexus door ensemble 15",
+        "Chao group wet steps 4",
+        "Chao title accent"
+      ],
+      "voice_clip_ids": [
+        "07_intro_chao"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 49,
+      "scene": 2,
+      "marker": "P32 | produce vendor wiping fruit, sidelong glance",
+      "camera": "TWO FACED | P32 | produce vendor wiping fruit, sidelong glance",
+      "start_frame": 1885,
+      "end_frame": 1979,
+      "start_timecode": "01:02+24",
+      "end_timecode": "01:05+28",
+      "duration_seconds": 3.167,
+      "sound_direction_ru": "Продавщица вытирает фрукты: ткань/корзина",
+      "listener_perspective": "shop exterior",
+      "reference_asset_ids": [
+        "A02",
+        "F14",
+        "R01",
+        "R03"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Produce cloth",
+        "Umbrella rain detail"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 50,
+      "scene": 2,
+      "marker": "P33 | 33 Interior approaching",
+      "camera": "33 Interior approaching",
+      "start_frame": 1980,
+      "end_frame": 2094,
+      "start_timecode": "01:05+29",
+      "end_timecode": "01:09+23",
+      "duration_seconds": 3.833,
+      "sound_direction_ru": "Подъезд BMW, окно открывается 1981: внешняя улица справа",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "A02",
+        "F09",
+        "R01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed10",
+        "bed11"
+      ],
+      "fx_event_ids": [
+        "BMW window opening perspective"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 51,
+      "scene": 2,
+      "marker": "P34 | 34 Eyes",
+      "camera": "34 Eyes",
+      "start_frame": 2095,
+      "end_frame": 2111,
+      "start_timecode": "01:09+24",
+      "end_timecode": "01:10+10",
+      "duration_seconds": 0.567,
+      "sound_direction_ru": "Глаза Баблоса, без добавочного звука",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "A02",
+        "R01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed10",
+        "bed11"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 52,
+      "scene": 2,
+      "marker": "P35 | BMW parks roadside, rear three-quarter",
+      "camera": "ASTRA P35 | BMW rear three-quarter roadside follow",
+      "start_frame": 2112,
+      "end_frame": 2190,
+      "start_timecode": "01:10+11",
+      "end_timecode": "01:12+29",
+      "duration_seconds": 2.633,
+      "sound_direction_ru": "BMW паркуется вдоль дороги, убавить мотор",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "A02",
+        "R01",
+        "V01",
+        "V02"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed10",
+        "bed11"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 53,
+      "scene": 2,
+      "marker": "P36 | 36 Engine stop",
+      "camera": "36 Engine stop",
+      "start_frame": 2191,
+      "end_frame": 2205,
+      "start_timecode": "01:13+00",
+      "end_timecode": "01:13+14",
+      "duration_seconds": 0.5,
+      "sound_direction_ru": "Двигатель остановлен 2198, салон стихает",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "A02",
+        "R01",
+        "V02",
+        "V07"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed11"
+      ],
+      "fx_event_ids": [
+        "BMW stop"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 54,
+      "scene": 2,
+      "marker": "P37A | left rear wheel, open driver door, left Salomon plants",
+      "camera": "V25 P37A left exit ultra-wide",
+      "start_frame": 2206,
+      "end_frame": 2229,
+      "start_timecode": "01:13+15",
+      "end_timecode": "01:14+08",
+      "duration_seconds": 0.8,
+      "sound_direction_ru": "Дверь открывается после касания; левый Salomon на мокром асфальте",
+      "listener_perspective": "street-low",
+      "reference_asset_ids": [
+        "A02",
+        "F01",
+        "F03",
+        "R01",
+        "V07"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW stop",
+        "BMW driver exit opens",
+        "BMW left Salomon ground"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 55,
+      "scene": 2,
+      "marker": "P37B | return to driver exit main",
+      "camera": "37 Driver exit",
+      "start_frame": 2230,
+      "end_frame": 2266,
+      "start_timecode": "01:14+09",
+      "end_timecode": "01:15+15",
+      "duration_seconds": 1.233,
+      "sound_direction_ru": "Выход из салона: ткань и шаги",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW left Salomon ground",
+        "BMW exit footsteps"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 56,
+      "scene": 2,
+      "marker": "P37C | round door, hand closes and latches",
+      "camera": "V27 P37C hand closes driver door",
+      "start_frame": 2267,
+      "end_frame": 2292,
+      "start_timecode": "01:15+16",
+      "end_timecode": "01:16+11",
+      "duration_seconds": 0.867,
+      "sound_direction_ru": "Обход двери, защёлка после контакта",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F02",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW driver first closure"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 57,
+      "scene": 2,
+      "marker": "P38 | 38 Left Salomon and right carbon",
+      "camera": "38 Left Salomon and right carbon",
+      "start_frame": 2293,
+      "end_frame": 2328,
+      "start_timecode": "01:16+12",
+      "end_timecode": "01:17+17",
+      "duration_seconds": 1.2,
+      "sound_direction_ru": "Контраст обычной обуви и правого протеза",
+      "listener_perspective": "street-low",
+      "reference_asset_ids": [
+        "A02",
+        "F03",
+        "F05",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW Salomon contrast",
+        "BMW prosthetic foot distinct"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 58,
+      "scene": 2,
+      "marker": "P39A | high angle Egor glances right",
+      "camera": "V24 P39A top look right before rim",
+      "start_frame": 2329,
+      "end_frame": 2368,
+      "start_timecode": "01:17+18",
+      "end_timecode": "01:18+27",
+      "duration_seconds": 1.333,
+      "sound_direction_ru": "Взгляд вправо, хвост шагов",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "F03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08"
+      ],
+      "fx_event_ids": [
+        "BMW glancing last steps"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 59,
+      "scene": 2,
+      "marker": "P39B | right front wheel rain bead, Lexus behind",
+      "camera": "V24 P39B right front rim and two Lexus",
+      "start_frame": 2369,
+      "end_frame": 2405,
+      "start_timecode": "01:18+28",
+      "end_timecode": "01:20+04",
+      "duration_seconds": 1.233,
+      "sound_direction_ru": "Капля на диске, улица с Lexus",
+      "listener_perspective": "street-low",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "F15",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08"
+      ],
+      "fx_event_ids": [
+        "BMW rain bead disk"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 60,
+      "scene": 2,
+      "marker": "P39C | return to AUTHOR same side view",
+      "camera": "39 and 41 AUTHOR same fixed side frame",
+      "start_frame": 2406,
+      "end_frame": 2425,
+      "start_timecode": "01:20+05",
+      "end_timecode": "01:20+24",
+      "duration_seconds": 0.667,
+      "sound_direction_ru": "Контрплан сбоку, подход к стойке",
+      "listener_perspective": "street/shop",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 61,
+      "scene": 2,
+      "marker": "P39C1 | POV hanging menus",
+      "camera": "V26 P39C1 menu boards POV",
+      "start_frame": 2426,
+      "end_frame": 2448,
+      "start_timecode": "01:20+25",
+      "end_timecode": "01:21+17",
+      "duration_seconds": 0.767,
+      "sound_direction_ru": "Меню, тихая кухня/шипение",
+      "listener_perspective": "shop",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 62,
+      "scene": 2,
+      "marker": "P39C2 | select COMBO DEAL",
+      "camera": "V26 P39C2 featured combo POV",
+      "start_frame": 2449,
+      "end_frame": 2476,
+      "start_timecode": "01:21+18",
+      "end_timecode": "01:22+15",
+      "duration_seconds": 0.933,
+      "sound_direction_ru": "Выбор комбо, без искусственного UI",
+      "listener_perspective": "shop",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 63,
+      "scene": 2,
+      "marker": "P39C3 | Tesman notices and indicates combo",
+      "camera": "V26 P39C3 Tesman chooses",
+      "start_frame": 2477,
+      "end_frame": 2509,
+      "start_timecode": "01:22+16",
+      "end_timecode": "01:23+18",
+      "duration_seconds": 1.1,
+      "sound_direction_ru": "Указывает на комбо, шорох одежды",
+      "listener_perspective": "shop",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "F12",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [
+        "Counter clothing"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 64,
+      "scene": 2,
+      "marker": "P39C4 | places order at takeaway",
+      "camera": "V26 P39C4 order over shoulder",
+      "start_frame": 2510,
+      "end_frame": 2535,
+      "start_timecode": "01:23+19",
+      "end_timecode": "01:24+14",
+      "duration_seconds": 0.867,
+      "sound_direction_ru": "Заказ: без лишних слов продавца",
+      "listener_perspective": "shop",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "F12",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [
+        "Counter clothing"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 65,
+      "scene": 2,
+      "marker": "P39C5 | return AUTHOR side view",
+      "camera": "39 and 41 AUTHOR same fixed side frame",
+      "start_frame": 2536,
+      "end_frame": 2559,
+      "start_timecode": "01:24+15",
+      "end_timecode": "01:25+08",
+      "duration_seconds": 0.8,
+      "sound_direction_ru": "Возврат к прилавку, кухня не обрывается",
+      "listener_perspective": "shop",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 66,
+      "scene": 2,
+      "marker": "P39D | QR payment OTS left head/back right scan",
+      "camera": "V25 P39D QR over shoulder",
+      "start_frame": 2560,
+      "end_frame": 2643,
+      "start_timecode": "01:25+09",
+      "end_timecode": "01:28+02",
+      "duration_seconds": 2.8,
+      "sound_direction_ru": "QR: мягкое касание и одно подтверждение",
+      "listener_perspective": "phone close",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "F10",
+        "R01",
+        "U01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [
+        "QR scan tap",
+        "QR payment confirmation"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 67,
+      "scene": 2,
+      "marker": "P39E | return to AUTHOR same side view",
+      "camera": "39 and 41 AUTHOR same fixed side frame",
+      "start_frame": 2644,
+      "end_frame": 2915,
+      "start_timecode": "01:28+03",
+      "end_timecode": "01:37+04",
+      "duration_seconds": 9.067,
+      "sound_direction_ru": "Ожидание у стойки, кухня и дождь",
+      "listener_perspective": "shop",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 68,
+      "scene": 2,
+      "marker": "P40A | POV wide two guards",
+      "camera": "V20 P40A two guards wide",
+      "start_frame": 2916,
+      "end_frame": 2946,
+      "start_timecode": "01:37+05",
+      "end_timecode": "01:38+05",
+      "duration_seconds": 1.033,
+      "sound_direction_ru": "Два охранника, они Баблоса не замечают, фон остается улицей",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 69,
+      "scene": 2,
+      "marker": "P40B | guard one head to feet",
+      "camera": "V20 P40B first guard scan",
+      "start_frame": 2947,
+      "end_frame": 2988,
+      "start_timecode": "01:38+06",
+      "end_timecode": "01:39+17",
+      "duration_seconds": 1.4,
+      "sound_direction_ru": "Скан первого, не добавлять агрессивных сигналов",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 70,
+      "scene": 2,
+      "marker": "P40C | whip gaze",
+      "camera": "V20 P40C fast gaze transfer",
+      "start_frame": 2989,
+      "end_frame": 3009,
+      "start_timecode": "01:39+18",
+      "end_timecode": "01:40+08",
+      "duration_seconds": 0.7,
+      "sound_direction_ru": "Быстрый перенос взгляда без навязчивого whoosh",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 71,
+      "scene": 2,
+      "marker": "P40D | guard two head to feet",
+      "camera": "V20 P40D second guard scan",
+      "start_frame": 3010,
+      "end_frame": 3056,
+      "start_timecode": "01:40+09",
+      "end_timecode": "01:41+25",
+      "duration_seconds": 1.567,
+      "sound_direction_ru": "Скан второго, тихая улица",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 72,
+      "scene": 2,
+      "marker": "P40E | fictional plate virtual magnification",
+      "camera": "V20 P40E fictional plate scan",
+      "start_frame": 3057,
+      "end_frame": 3074,
+      "start_timecode": "01:41+26",
+      "end_timecode": "01:42+13",
+      "duration_seconds": 0.6,
+      "sound_direction_ru": "Виртуальное увеличение номера: мягкий UI",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01",
+        "U01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [
+        "Scan plate magnification 1"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 73,
+      "scene": 2,
+      "marker": "P40E2 | sharp cut to second fictional plate",
+      "camera": "V30 P40E2 fictional plate closeup",
+      "start_frame": 3075,
+      "end_frame": 3101,
+      "start_timecode": "01:42+14",
+      "end_timecode": "01:43+10",
+      "duration_seconds": 0.9,
+      "sound_direction_ru": "Второй номер, короткий UI только при необходимости",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01",
+        "U01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [
+        "Scan plate magnification 2"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 74,
+      "scene": 2,
+      "marker": "P40F | left lens deploy",
+      "camera": "V20 P40F left lens deploy",
+      "start_frame": 3102,
+      "end_frame": 3149,
+      "start_timecode": "01:43+11",
+      "end_timecode": "01:44+28",
+      "duration_seconds": 1.6,
+      "sound_direction_ru": "Линза открыта, внутренняя проверка номеров",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01",
+        "U01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [
+        "Lens deploy"
+      ],
+      "voice_clip_ids": [
+        "08_bablos_check"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 75,
+      "scene": 2,
+      "marker": "P40G | fictional info / listen",
+      "camera": "V20 P40G fictional info POV",
+      "start_frame": 3150,
+      "end_frame": 3299,
+      "start_timecode": "01:44+29",
+      "end_timecode": "01:49+28",
+      "duration_seconds": 5.0,
+      "sound_direction_ru": "Пятисекундное досье: Грок и внутренняя мысль Баблоса",
+      "listener_perspective": "subjective",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "R01",
+        "U01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [
+        "Dossier appears"
+      ],
+      "voice_clip_ids": [
+        "08_bablos_check",
+        "09_grok_dossier",
+        "10_bablos_save"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 76,
+      "scene": 2,
+      "marker": "P41 | 39 and 41 AUTHOR same fixed side frame",
+      "camera": "39 and 41 AUTHOR same fixed side frame",
+      "start_frame": 3300,
+      "end_frame": 3509,
+      "start_timecode": "01:49+29",
+      "end_timecode": "01:56+28",
+      "duration_seconds": 7.0,
+      "sound_direction_ru": "Заказ готов, единственная реплика продавца, пакет и стакан",
+      "listener_perspective": "shop",
+      "reference_asset_ids": [
+        "A02",
+        "A03",
+        "A06",
+        "F07",
+        "F08",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed08",
+        "bed09"
+      ],
+      "fx_event_ids": [
+        "Order bag pickup",
+        "Order cup pickup"
+      ],
+      "voice_clip_ids": [
+        "10_bablos_save",
+        "11_vendor_order"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 77,
+      "scene": 2,
+      "marker": "P42 | 42 Passenger door",
+      "camera": "42 Passenger door",
+      "start_frame": 3510,
+      "end_frame": 3569,
+      "start_timecode": "01:56+29",
+      "end_timecode": "01:58+28",
+      "duration_seconds": 2.0,
+      "sound_direction_ru": "Подход к пассажирской двери и открытие после касания",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F01",
+        "F03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW passenger approach",
+        "BMW passenger opening"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 78,
+      "scene": 2,
+      "marker": "P43 | 43 Bag on seat",
+      "camera": "43 Bag on seat",
+      "start_frame": 3570,
+      "end_frame": 3608,
+      "start_timecode": "01:58+29",
+      "end_timecode": "02:00+07",
+      "duration_seconds": 1.3,
+      "sound_direction_ru": "Пакет мягко положен на сиденье",
+      "listener_perspective": "cabin close",
+      "reference_asset_ids": [
+        "A02",
+        "F07",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW bag on seat"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 79,
+      "scene": 2,
+      "marker": "P44 | 44 Passenger closure",
+      "camera": "44 Passenger closure",
+      "start_frame": 3609,
+      "end_frame": 3628,
+      "start_timecode": "02:00+08",
+      "end_timecode": "02:00+27",
+      "duration_seconds": 0.667,
+      "sound_direction_ru": "Пассажирская дверь закрывается и защелкивается",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F02",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW passenger closure"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 80,
+      "scene": 2,
+      "marker": "P45 | 45 Hood approach",
+      "camera": "45 Hood approach",
+      "start_frame": 3629,
+      "end_frame": 3674,
+      "start_timecode": "02:00+28",
+      "end_timecode": "02:02+13",
+      "duration_seconds": 1.533,
+      "sound_direction_ru": "Обход капота, мокрые шаги",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Round hood footsteps"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 81,
+      "scene": 2,
+      "marker": "P46 | 46 Salomon detail",
+      "camera": "46 Salomon detail",
+      "start_frame": 3675,
+      "end_frame": 3698,
+      "start_timecode": "02:02+14",
+      "end_timecode": "02:03+07",
+      "duration_seconds": 0.8,
+      "sound_direction_ru": "Salomon крупно и характерный протезный шаг",
+      "listener_perspective": "street-low",
+      "reference_asset_ids": [
+        "A02",
+        "F03",
+        "F05",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Salomon close",
+        "Prosthetic contrast close"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 82,
+      "scene": 2,
+      "marker": "P47 | 47 Overhead hood slide",
+      "camera": "TWO FACED | P47 | 47 Overhead hood slide",
+      "start_frame": 3699,
+      "end_frame": 3746,
+      "start_timecode": "02:03+08",
+      "end_timecode": "02:04+25",
+      "duration_seconds": 1.6,
+      "sound_direction_ru": "Верхний план обхода капота, шаги непрерывны",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Overhead hood walk"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 83,
+      "scene": 2,
+      "marker": "P48 | 48 Ring and cup",
+      "camera": "48 Ring and cup",
+      "start_frame": 3747,
+      "end_frame": 3764,
+      "start_timecode": "02:04+26",
+      "end_timecode": "02:05+13",
+      "duration_seconds": 0.6,
+      "sound_direction_ru": "Перстень и стакан, мягкая фактура руки",
+      "listener_perspective": "street close",
+      "reference_asset_ids": [
+        "A02",
+        "F08",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Cup/ring texture"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 84,
+      "scene": 2,
+      "marker": "P49 | 49 Driver door",
+      "camera": "49 Driver door",
+      "start_frame": 3765,
+      "end_frame": 3800,
+      "start_timecode": "02:05+14",
+      "end_timecode": "02:06+19",
+      "duration_seconds": 1.2,
+      "sound_direction_ru": "Водительская дверь открывается после подхода",
+      "listener_perspective": "street",
+      "reference_asset_ids": [
+        "A02",
+        "F01",
+        "F03",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW driver approach",
+        "BMW driver open"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 85,
+      "scene": 2,
+      "marker": "P50 | 50 Seated from cabin",
+      "camera": "50 Seated from cabin",
+      "start_frame": 3801,
+      "end_frame": 3845,
+      "start_timecode": "02:06+20",
+      "end_timecode": "02:08+04",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Посадка, одежда и сиденье",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "A02",
+        "F12",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW seat clothing"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 86,
+      "scene": 2,
+      "marker": "P51 | 51 Driver door closes",
+      "camera": "51 Driver door closes",
+      "start_frame": 3846,
+      "end_frame": 3866,
+      "start_timecode": "02:08+05",
+      "end_timecode": "02:08+25",
+      "duration_seconds": 0.7,
+      "sound_direction_ru": "Дверь закрыта из салона, защёлка",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "A02",
+        "F02",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "BMW driver close"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 87,
+      "scene": 2,
+      "marker": "P52A | Cola sip before holder",
+      "camera": "V27 P52A cola sip profile",
+      "start_frame": 3867,
+      "end_frame": 3898,
+      "start_timecode": "02:08+26",
+      "end_timecode": "02:09+27",
+      "duration_seconds": 1.067,
+      "sound_direction_ru": "Глоток колы, естественный звук трубочки",
+      "listener_perspective": "cabin close",
+      "reference_asset_ids": [
+        "A02",
+        "F08",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Cola sip"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 88,
+      "scene": 2,
+      "marker": "P52B | return to cup holder",
+      "camera": "52 Cup holder",
+      "start_frame": 3899,
+      "end_frame": 3915,
+      "start_timecode": "02:09+28",
+      "end_timecode": "02:10+14",
+      "duration_seconds": 0.567,
+      "sound_direction_ru": "Стакан возвращается в подстаканник",
+      "listener_perspective": "cabin close",
+      "reference_asset_ids": [
+        "A02",
+        "F08",
+        "R01"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07"
+      ],
+      "fx_event_ids": [
+        "Cola cup holder"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 89,
+      "scene": 2,
+      "marker": "P53 | 53 Engine restart",
+      "camera": "53 Engine restart",
+      "start_frame": 3916,
+      "end_frame": 3933,
+      "start_timecode": "02:10+15",
+      "end_timecode": "02:11+02",
+      "duration_seconds": 0.6,
+      "sound_direction_ru": "Перезапуск двигателя 3923",
+      "listener_perspective": "cabin",
+      "reference_asset_ids": [
+        "A02",
+        "F09",
+        "R01",
+        "V02",
+        "V07"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed12"
+      ],
+      "fx_event_ids": [
+        "BMW starter button",
+        "BMW ignition"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 90,
+      "scene": 2,
+      "marker": "P54 | 54 Departure left",
+      "camera": "54 Departure left",
+      "start_frame": 3934,
+      "end_frame": 3951,
+      "start_timecode": "02:11+03",
+      "end_timecode": "02:11+20",
+      "duration_seconds": 0.6,
+      "sound_direction_ru": "Отъезд, мотор набирает и мокрые шины",
+      "listener_perspective": "ext-wide",
+      "reference_asset_ids": [
+        "A02",
+        "R01",
+        "V01",
+        "V02",
+        "V03",
+        "V07"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed12",
+        "bed13"
+      ],
+      "fx_event_ids": [
+        "BMW ignition",
+        "departure lift"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 91,
+      "scene": 2,
+      "marker": "P55 | front left wheel turns during cinematic drift",
+      "camera": "V25 P55 FRONT left arch looking rearward",
+      "start_frame": 3952,
+      "end_frame": 4114,
+      "start_timecode": "02:11+21",
+      "end_timecode": "02:17+03",
+      "duration_seconds": 5.433,
+      "sound_direction_ru": "Дрифт: вращение шин/вода, шлейф и мотор",
+      "listener_perspective": "ext-low",
+      "reference_asset_ids": [
+        "A02",
+        "R01",
+        "V01",
+        "V02",
+        "V03",
+        "V05"
+      ],
+      "continuous_bed_ids": [
+        "bed06",
+        "bed07",
+        "bed12",
+        "bed13"
+      ],
+      "fx_event_ids": [
+        "departure lift",
+        "wet drift spray 1",
+        "wet drift spray 2",
+        "wet drift spray 3"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 92,
+      "scene": 3,
+      "marker": "P56A | inside produce shop, Chao already present",
+      "camera": "P56A | inside produce shop, Chao already present",
+      "start_frame": 4115,
+      "end_frame": 4174,
+      "start_timecode": "02:17+04",
+      "end_timecode": "02:19+03",
+      "duration_seconds": 2.0,
+      "sound_direction_ru": "Возвращаемся в ту же продуктовую лавку, приглушенный фон",
+      "listener_perspective": "shop interior",
+      "reference_asset_ids": [
+        "A03"
+      ],
+      "continuous_bed_ids": [
+        "bed14"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 93,
+      "scene": 3,
+      "marker": "P56B | Chao crosses shop toward inner service door",
+      "camera": "P56B | Chao crosses shop toward inner service door",
+      "start_frame": 4175,
+      "end_frame": 4264,
+      "start_timecode": "02:19+04",
+      "end_timecode": "02:22+03",
+      "duration_seconds": 3.0,
+      "sound_direction_ru": "Чао идет через магазин: шаги и трость",
+      "listener_perspective": "shop interior",
+      "reference_asset_ids": [
+        "A03",
+        "F04",
+        "F06"
+      ],
+      "continuous_bed_ids": [
+        "bed14"
+      ],
+      "fx_event_ids": [
+        "Shop walking footsteps",
+        "Shop cane footsteps"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 94,
+      "scene": 3,
+      "marker": "P56C | low shoe and cane at internal threshold",
+      "camera": "P56C | low shoe and cane at internal threshold",
+      "start_frame": 4265,
+      "end_frame": 4324,
+      "start_timecode": "02:22+04",
+      "end_timecode": "02:24+03",
+      "duration_seconds": 2.0,
+      "sound_direction_ru": "Порог: обувь и трость крупно",
+      "listener_perspective": "corridor threshold",
+      "reference_asset_ids": [
+        "A03",
+        "F04",
+        "F06"
+      ],
+      "continuous_bed_ids": [
+        "bed14"
+      ],
+      "fx_event_ids": [
+        "Internal threshold footsteps",
+        "Internal threshold cane"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 95,
+      "scene": 3,
+      "marker": "P56D | corridor, Chao glances toward open far room",
+      "camera": "P56D | corridor, Chao glances toward open far room",
+      "start_frame": 4325,
+      "end_frame": 4369,
+      "start_timecode": "02:24+04",
+      "end_timecode": "02:25+18",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Взгляд в дальнюю комнату, шаги редеют",
+      "listener_perspective": "corridor",
+      "reference_asset_ids": [
+        "A05",
+        "F04"
+      ],
+      "continuous_bed_ids": [
+        "bed15"
+      ],
+      "fx_event_ids": [
+        "Corridor slow steps"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 96,
+      "scene": 3,
+      "marker": "P56E | subjective glimpse of distant yellow silhouettes",
+      "camera": "P56E | subjective glimpse of distant yellow silhouettes",
+      "start_frame": 4370,
+      "end_frame": 4414,
+      "start_timecode": "02:25+19",
+      "end_timecode": "02:27+03",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Дальняя комната: нейтральный неразборчивый фон",
+      "listener_perspective": "corridor subjective",
+      "reference_asset_ids": [
+        "A05"
+      ],
+      "continuous_bed_ids": [
+        "bed15"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 97,
+      "scene": 3,
+      "marker": "P56F | gaze returns, Chao turns through left office door",
+      "camera": "P56F | gaze returns, Chao turns through left office door",
+      "start_frame": 4415,
+      "end_frame": 4474,
+      "start_timecode": "02:27+04",
+      "end_timecode": "02:29+03",
+      "duration_seconds": 2.0,
+      "sound_direction_ru": "Чао повернул влево к кабинету",
+      "listener_perspective": "corridor/office",
+      "reference_asset_ids": [
+        "A05",
+        "F04",
+        "F16"
+      ],
+      "continuous_bed_ids": [
+        "bed15"
+      ],
+      "fx_event_ids": [
+        "Corridor resumed steps",
+        "Office doorway movement"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 98,
+      "scene": 3,
+      "marker": "P57 | room wide reveal, seated ally",
+      "camera": "ASTRA verified wide | P57 | room wide reveal, seated ally",
+      "start_frame": 4475,
+      "end_frame": 4564,
+      "start_timecode": "02:29+04",
+      "end_timecode": "02:32+03",
+      "duration_seconds": 3.0,
+      "sound_direction_ru": "Чао физически обходит стул и останавливается; шаги/трость",
+      "listener_perspective": "office",
+      "reference_asset_ids": [
+        "A04",
+        "F04",
+        "F06"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [
+        "Chair detour footsteps",
+        "Chair detour cane"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 99,
+      "scene": 3,
+      "marker": "P58 | boss portrait in warm desk light",
+      "camera": "P58 | boss portrait in warm desk light",
+      "start_frame": 4565,
+      "end_frame": 4580,
+      "start_timecode": "02:32+04",
+      "end_timecode": "02:32+19",
+      "duration_seconds": 0.533,
+      "sound_direction_ru": "Шэнь в тёплом свете, предвкушение",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04",
+        "F04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [
+        "Chair detour footsteps"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 100,
+      "scene": 3,
+      "marker": "INTRO | ШЭНЬ",
+      "camera": "ASTRA first introduction | ШЭНЬ",
+      "start_frame": 4581,
+      "end_frame": 4640,
+      "start_timecode": "02:32+20",
+      "end_timecode": "02:34+19",
+      "duration_seconds": 2.0,
+      "sound_direction_ru": "Шэнь представлен, один акцент",
+      "listener_perspective": "intro",
+      "reference_asset_ids": [
+        "A04",
+        "U02"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [
+        "Shen title accent"
+      ],
+      "voice_clip_ids": [
+        "12_intro_shen"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Automate lower bed and dry central near-field narrator/internal voice."
+    },
+    {
+      "shot_number": 101,
+      "scene": 3,
+      "marker": "P58 continuation | boss portrait after first introduction",
+      "camera": "P58 | boss portrait in warm desk light",
+      "start_frame": 4641,
+      "end_frame": 4714,
+      "start_timecode": "02:34+20",
+      "end_timecode": "02:37+03",
+      "duration_seconds": 2.467,
+      "sound_direction_ru": "Портрет продолжен, тишина кабинета",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 102,
+      "scene": 3,
+      "marker": "P58A | ally eyes, restrained look",
+      "camera": "ASTRA close detail | P58A | ally eyes, restrained look",
+      "start_frame": 4715,
+      "end_frame": 4759,
+      "start_timecode": "02:37+04",
+      "end_timecode": "02:38+18",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Глаза Шэня, без искусственного whoosh",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 103,
+      "scene": 3,
+      "marker": "P59 | Chao silent sidelong reaction",
+      "camera": "P59 | Chao silent sidelong reaction",
+      "start_frame": 4760,
+      "end_frame": 4819,
+      "start_timecode": "02:38+19",
+      "end_timecode": "02:40+18",
+      "duration_seconds": 2.0,
+      "sound_direction_ru": "Молчаливая реакция Чао, ткань только если видима",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04",
+        "F12"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [
+        "Chao silent reaction cloth"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 104,
+      "scene": 3,
+      "marker": "P59A | Chao purple lenses and brows",
+      "camera": "ASTRA close detail | P59A | Chao purple lenses and brows",
+      "start_frame": 4820,
+      "end_frame": 4864,
+      "start_timecode": "02:40+19",
+      "end_timecode": "02:42+03",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Фиолетовые очки, без sci-fi сигнала",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 105,
+      "scene": 3,
+      "marker": "P60 | ally first line, unhurried close",
+      "camera": "P60 | ally first line, unhurried close",
+      "start_frame": 4865,
+      "end_frame": 4954,
+      "start_timecode": "02:42+04",
+      "end_timecode": "02:45+03",
+      "duration_seconds": 3.0,
+      "sound_direction_ru": "Шэнь спрашивает про деньги",
+      "listener_perspective": "office speaker",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [
+        "13_shen_question"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 106,
+      "scene": 3,
+      "marker": "P61 | tea, closed dossier, waiting hands",
+      "camera": "P61 | tea, closed dossier, waiting hands",
+      "start_frame": 4955,
+      "end_frame": 5005,
+      "start_timecode": "02:45+04",
+      "end_timecode": "02:46+24",
+      "duration_seconds": 1.7,
+      "sound_direction_ru": "Чай, папка, руки; тишина если нет контакта",
+      "listener_perspective": "office detail",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 107,
+      "scene": 3,
+      "marker": "P61A | ceramic cup and resting fingers",
+      "camera": "ASTRA close detail | P61A | ceramic cup and resting fingers",
+      "start_frame": 5006,
+      "end_frame": 5050,
+      "start_timecode": "02:46+25",
+      "end_timecode": "02:48+09",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Пальцы и чашка, мягкий фон",
+      "listener_perspective": "office detail",
+      "reference_asset_ids": [
+        "A04",
+        "F12"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [
+        "Shen hands desk cloth"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 108,
+      "scene": 3,
+      "marker": "P62 | Chao first reply",
+      "camera": "P62 | Chao first reply",
+      "start_frame": 5051,
+      "end_frame": 5149,
+      "start_timecode": "02:48+10",
+      "end_timecode": "02:51+18",
+      "duration_seconds": 3.3,
+      "sound_direction_ru": "Чао: «Ты перестал платить»",
+      "listener_perspective": "office speaker",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [
+        "14_chao_pay"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 109,
+      "scene": 3,
+      "marker": "P62A | Chao hand on his walking cane",
+      "camera": "ASTRA close detail | P62A | Chao hand on his walking cane",
+      "start_frame": 5150,
+      "end_frame": 5194,
+      "start_timecode": "02:51+19",
+      "end_timecode": "02:53+03",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Рука и трость, без удара",
+      "listener_perspective": "office detail",
+      "reference_asset_ids": [
+        "A04",
+        "F12"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [
+        "Chao standing cane grip"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 110,
+      "scene": 3,
+      "marker": "P63 | two figures separated by desk, pause",
+      "camera": "ASTRA verified wide | P63 | two figures separated by desk, pause",
+      "start_frame": 5195,
+      "end_frame": 5257,
+      "start_timecode": "02:53+04",
+      "end_timecode": "02:55+06",
+      "duration_seconds": 2.1,
+      "sound_direction_ru": "Два собеседника и сознательная пауза",
+      "listener_perspective": "office wide",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 111,
+      "scene": 3,
+      "marker": "P64 | Shen explains the attack",
+      "camera": "P64 | ally quiet unexpected admission",
+      "start_frame": 5258,
+      "end_frame": 5329,
+      "start_timecode": "02:55+07",
+      "end_timecode": "02:57+18",
+      "duration_seconds": 2.4,
+      "sound_direction_ru": "Шэнь объясняет, без звука насилия",
+      "listener_perspective": "office speaker",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [
+        "15_shen_protection"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 112,
+      "scene": 3,
+      "marker": "P64A | ally fingers quiet on table",
+      "camera": "ASTRA close detail | P64A | ally fingers quiet on table",
+      "start_frame": 5330,
+      "end_frame": 5374,
+      "start_timecode": "02:57+19",
+      "end_timecode": "02:59+03",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Пальцы, L-cut речи",
+      "listener_perspective": "office detail",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [
+        "15_shen_protection"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 113,
+      "scene": 3,
+      "marker": "P65 | Chao hears the answer",
+      "camera": "P65 | Chao hears the answer",
+      "start_frame": 5375,
+      "end_frame": 5446,
+      "start_timecode": "02:59+04",
+      "end_timecode": "03:01+15",
+      "duration_seconds": 2.4,
+      "sound_direction_ru": "Чао слушает: тишина",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 114,
+      "scene": 3,
+      "marker": "P66 | Chao answer, calm restrained look",
+      "camera": "P66 | Chao answer, calm restrained look",
+      "start_frame": 5447,
+      "end_frame": 5494,
+      "start_timecode": "03:01+16",
+      "end_timecode": "03:03+03",
+      "duration_seconds": 1.6,
+      "sound_direction_ru": "Чао спрашивает; небольшой L-cut на посадку",
+      "listener_perspective": "office speaker",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [
+        "16_chao_who"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 115,
+      "scene": 3,
+      "marker": "P67 | Chao takes chair, both in frame",
+      "camera": "ASTRA verified wide | P67 | Chao takes chair, both in frame",
+      "start_frame": 5495,
+      "end_frame": 5629,
+      "start_timecode": "03:03+04",
+      "end_timecode": "03:07+18",
+      "duration_seconds": 4.5,
+      "sound_direction_ru": "Обходит/отступает и садится, скрип стула и ткань",
+      "listener_perspective": "office wide",
+      "reference_asset_ids": [
+        "A04",
+        "F04",
+        "F06",
+        "F11"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [
+        "Chair sit steps",
+        "Chair movement/settle",
+        "Cane placement/rest"
+      ],
+      "voice_clip_ids": [
+        "16_chao_who"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 116,
+      "scene": 3,
+      "marker": "P67A | low ally-side view, crossed legs, cane and face",
+      "camera": "ASTRA low chair-side verified fingers and cane",
+      "start_frame": 5630,
+      "end_frame": 5674,
+      "start_timecode": "03:07+19",
+      "end_timecode": "03:09+03",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Нога на ногу, трость у руки, мягкая ткань",
+      "listener_perspective": "office low",
+      "reference_asset_ids": [
+        "A04",
+        "F12"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [
+        "Crossed legs cloth"
+      ],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 117,
+      "scene": 3,
+      "marker": "P68 | Shen states shared problem",
+      "camera": "P68 | ally proposes unexpected alliance",
+      "start_frame": 5675,
+      "end_frame": 5784,
+      "start_timecode": "03:09+04",
+      "end_timecode": "03:12+23",
+      "duration_seconds": 3.667,
+      "sound_direction_ru": "Шэнь говорит что проблема не только его",
+      "listener_perspective": "office speaker",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [
+        "17_shen_unknown"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 118,
+      "scene": 3,
+      "marker": "P69 | deliberate silence, two-shot",
+      "camera": "ASTRA verified wide | P69 | deliberate silence, two-shot",
+      "start_frame": 5785,
+      "end_frame": 5924,
+      "start_timecode": "03:12+24",
+      "end_timecode": "03:17+13",
+      "duration_seconds": 4.667,
+      "sound_direction_ru": "Тишина двух собеседников после естественного L-cut",
+      "listener_perspective": "office wide",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [
+        "17_shen_unknown"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 119,
+      "scene": 3,
+      "marker": "P69A | closed folder and second cup, deliberate pause",
+      "camera": "ASTRA close detail | P69A | closed folder and second cup, deliberate pause",
+      "start_frame": 5925,
+      "end_frame": 5969,
+      "start_timecode": "03:17+14",
+      "end_timecode": "03:18+28",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Папка и вторая чашка, без вымышленного действия",
+      "listener_perspective": "office detail",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 120,
+      "scene": 3,
+      "marker": "P70 | Chao final line, seated close",
+      "camera": "P70 | Chao final line, seated close",
+      "start_frame": 5970,
+      "end_frame": 6069,
+      "start_timecode": "03:18+29",
+      "end_timecode": "03:22+08",
+      "duration_seconds": 3.333,
+      "sound_direction_ru": "Чао «Я разберусь»",
+      "listener_perspective": "office speaker",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [
+        "18_chao_resolve"
+      ],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 121,
+      "scene": 3,
+      "marker": "P70A | seated Chao eyes and reaction",
+      "camera": "ASTRA close detail | P70A | seated Chao eyes and reaction",
+      "start_frame": 6070,
+      "end_frame": 6114,
+      "start_timecode": "03:22+09",
+      "end_timecode": "03:23+23",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Глаза/реакция Чао, тишина",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 122,
+      "scene": 3,
+      "marker": "P71 | ally small nod, no threat",
+      "camera": "P71 | ally small nod, no threat",
+      "start_frame": 6115,
+      "end_frame": 6194,
+      "start_timecode": "03:23+24",
+      "end_timecode": "03:26+13",
+      "duration_seconds": 2.667,
+      "sound_direction_ru": "Кивок Шэня без слов",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 123,
+      "scene": 3,
+      "marker": "P71A | ally eyes, small acknowledgement",
+      "camera": "ASTRA close detail | P71A | ally eyes, small acknowledgement",
+      "start_frame": 6195,
+      "end_frame": 6239,
+      "start_timecode": "03:26+14",
+      "end_timecode": "03:27+28",
+      "duration_seconds": 1.5,
+      "sound_direction_ru": "Глаза Шэня: удержать тишину",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    },
+    {
+      "shot_number": 124,
+      "scene": 3,
+      "marker": "P72 | close reaction of Shen, gradual fade to black",
+      "camera": "ASTRA verified wide | P72 | pull back, warm lamp between the new allies",
+      "start_frame": 6240,
+      "end_frame": 6379,
+      "start_timecode": "03:27+29",
+      "end_timecode": "03:32+18",
+      "duration_seconds": 4.667,
+      "sound_direction_ru": "Финальная реакция Шэня, постепенное затухание 6327–6379",
+      "listener_perspective": "office close",
+      "reference_asset_ids": [
+        "A04"
+      ],
+      "continuous_bed_ids": [
+        "bed16"
+      ],
+      "fx_event_ids": [],
+      "voice_clip_ids": [],
+      "mix_notes": "Use existing continuous beds without restarting at cut. Keep dialogue intelligible; preserve local room/vehicle perspective. Natural foreground level and spatial source; no forced montage impact."
+    }
+  ],
+  "music_plan": [
+    {
+      "section": "M1",
+      "start_frame": 1,
+      "end_frame": 1390,
+      "mood": "Ночная дорога: авторская оригинальная напряжённая электроника/инструментальная, ощущение движения, умеренно.",
+      "dynamic": "Держать ниже машины и дождя; приглушать под Хико/Баблосом/Гроком и титром.",
+      "start_timecode": "00:00+00",
+      "end_timecode": "00:46+09",
+      "status": "music direction only; no generation/commitment",
+      "base_level_db": -24,
+      "duck_dialogue_db": -7
+    },
+    {
+      "section": "M2",
+      "start_frame": 1391,
+      "end_frame": 4114,
+      "mood": "Улица: спокойный городской грув → любопытство/саспенс HUD → подъём к дрифту.",
+      "dynamic": "Не изображать слежку как столкновение; фон улицы остается слышим.",
+      "start_timecode": "00:46+10",
+      "end_timecode": "02:17+03",
+      "status": "music direction only; no generation/commitment",
+      "base_level_db": -24,
+      "duck_dialogue_db": -7
+    },
+    {
+      "section": "M3",
+      "start_frame": 4115,
+      "end_frame": 6379,
+      "mood": "Тихая тревожная оригинальная музыка, напряжённый диалог, пространство и паузы.",
+      "dynamic": "Не подразумевать раскрытия врага или союза; убирать после последней реплики, финальный fade до 6379.",
+      "start_timecode": "02:17+04",
+      "end_timecode": "03:32+18",
+      "status": "music direction only; no generation/commitment",
+      "base_level_db": -24,
+      "duck_dialogue_db": -7
+    }
+  ],
+  "questions": [
+    "Music: choose original three moods, exact style and provider later; no track generated.",
+    "Confirm desired ring audibility and title impacts taste (suggested one restrained impact per first introduction).",
+    "Verify exact walking step contacts, cup/QR confirmation frame, and actual door latch vs swing after rendered footage; contact_window cues intentionally adjustable without changing story/timecode."
+  ]
+}
