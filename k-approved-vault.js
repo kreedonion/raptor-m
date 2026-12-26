@@ -8,11 +8,11 @@ root.append(el("h3","K — утверждённые кадры (защищённ
 const form=el("form"),input=el("input"),unlock=el("button","Открыть кадры"),lock=el("button","Закрыть кадры"),status=el("p","Закрыто"),body=el("div");
 input.type="password";input.autocomplete="off";input.placeholder="Отдельный ключ K";input.required=true;
 unlock.type="submit";lock.type="button";lock.hidden=true;form.append(input,unlock);root.append(form,lock,status,body);panel.prepend(root);
-let key=null,generation=0,controller=null;const urls=new Set();
+let key=null,generation=0,controller=null;const urls=new Set(),media=new Set();
 function active(){return !panel.hidden && app.dataset.activeProject==="K"&&!app.classList.contains("hidden");}
-function reset(){generation++;controller?.abort();controller=null;key=null;body.replaceChildren();for(const url of urls)URL.revokeObjectURL(url);urls.clear();input.value="";input.disabled=false;unlock.disabled=false;form.hidden=false;lock.hidden=true;status.textContent="Закрыто";}
+function reset(){generation++;controller?.abort();controller=null;key=null;for(const v of media){try{v.pause();v.removeAttribute("src");v.load();}catch{}}media.clear();body.replaceChildren();for(const url of urls)URL.revokeObjectURL(url);urls.clear();input.value="";input.disabled=false;unlock.disabled=false;form.hidden=false;lock.hidden=true;status.textContent="Закрыто";}
 function b64(s){if(typeof s!=="string"||!/^[A-Za-z0-9_-]+$/.test(s)||s.length%4===1)throw Error("bad encoding");return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));}
-const valid=name=>typeof name==="string"&&/^(?:manifest|production-overview|frame-[0-9a-f]{32})\.enc\.json$/.test(name);
+const valid=name=>typeof name==="string"&&/^(?:manifest|production-overview|frame-[0-9a-f]{32}|video-[0-9a-f]{32})\.enc\.json$/.test(name);
 async function read(name,k,signal){
  if(!valid(name))throw Error("path");
  const res=await fetch("./k-approved-vault-v1/"+name,{cache:"no-store",credentials:"omit",signal,redirect:"error"});
@@ -52,6 +52,7 @@ function renderOverview(o,target,frameCount){
    const details=el("details"),summary=el("summary","№"+p.shot+" · "+p.plan+" · "+p.start+"–"+p.end+" · "+(p.motion_status||"HOLD"));details.append(summary);list.append(details);visible++;
    if(p.action)addText(details,"p",p.action);
    if(p.motion_notes)addText(details,"p","Движение / исправления: "+p.motion_notes);
+   if(p.video_state)addText(details,"p","Видео: "+p.video_state+(p.video_note?" · "+p.video_note:""));
    if(p.hold_reason)addText(details,"p","HOLD: "+p.hold_reason);
    for(const a of anchors){if(selector.value!=="all"&&a.status!==selector.value)continue;addText(details,"p",a.phase+" · G"+a.frame+" · "+RU[a.status]+(a.note?" · "+a.note:""));}
    if(p.reference_summary)addText(details,"p","Референсы: "+p.reference_summary);
@@ -67,8 +68,37 @@ function attachOverview(m,k,g){
  open.onclick=async()=>{if(g!==generation||!active()||key!==k)return;open.disabled=true;try{const bytes=await read(m.overview,k,controller.signal);const data=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));bytes.fill(0);if(g!==generation||!active()||key!==k)return;renderOverview(data,pane,m.frames.length);open.hidden=true;}catch{if(g===generation&&active()){pane.replaceChildren();open.disabled=false;open.textContent="Не удалось открыть обзор. Повторить";}}};
 }
 
+
+const VIDEO_RU={author_approved:"Утверждено автором",author_rejected:"Отклонено автором / HOLD",qa_failed:"QA не пройден / HOLD",technical_pass:"Техническая проверка пройдена; автор ещё не утвердил",completed_review:"Получено, ожидает авторской проверки",accepted:"В работе",stopped_after_error:"Остановлено после ошибки",not_generated:"Не генерировалось / HOLD"};
+function attachVideos(m,k,g){
+ if(!Object.hasOwn(m,"videos"))return;
+ if(!Array.isArray(m.videos)||!Array.isArray(m.video_status))throw Error("video manifest");
+ const sec=el("section");sec.append(el("h3","Видео K — утверждённые отрезки"));body.append(sec);
+ const seen=new Set(),statuses=new Map();
+ for(const x of m.video_status){
+  if(!Number.isInteger(x.shot)||x.shot<1||x.shot>124||statuses.has(x.shot)||!Object.hasOwn(VIDEO_RU,x.state))throw Error("video state");
+  statuses.set(x.shot,x);
+ }
+ const count=[...statuses.values()].filter(x=>x.state==="author_approved").length;
+ if(count!==m.videos.length)throw Error("approval count mismatch");
+ addText(sec,"p","Видеопланы, утверждённые автором: "+count+". Воспроизведение — только утверждённый отрезок (локальная проверенная trim-версия, не полный оригинал).");
+ const stat=el("details");stat.append(el("summary","Статусы полученных видео и HOLD"));
+ for(const x of [...statuses.values()].filter(x=>x.state!=="not_generated").sort((a,b)=>a.shot-b.shot))addText(stat,"p","№"+x.shot+" / "+x.plan+" · "+VIDEO_RU[x.state]+(x.note?" · "+x.note:""));
+ sec.append(stat);
+ for(const v of m.videos){
+  if(!Number.isInteger(v.shot)||seen.has(v.shot)||statuses.get(v.shot)?.state!=="author_approved"||v.status!=="author_approved"||!/^video-[0-9a-f]{32}\.enc\.json$/.test(v.filename)||v.mime!=="video/mp4"||!Number.isInteger(v.trim_frames)||!Number.isInteger(v.source_frames)||v.trim_frames<1||v.trim_frames>v.source_frames)throw Error("video asset");
+  seen.add(v.shot);const card=el("article"),load=el("button","Воспроизвести утверждённый отрезок");load.type="button";card.append(el("h4","№"+v.shot+" / "+v.plan),el("p",v.trim_frames+" из "+v.source_frames+" кадров · 30 fps · "+(v.trim_frames/30).toFixed(2)+" с"),el("small",v.method==="lossless_remux"?"Lossless remux, декодированные кадры идентичны исходнику.":"Trim-версия H264 высокого качества; оригинал сохранён отдельно."),load);sec.append(card);
+  load.onclick=async()=>{if(g!==generation||!active()||key!==k)return;load.disabled=true;try{
+   const bytes=await read(v.filename,k,controller.signal);if(g!==generation||!active()||key!==k){bytes.fill(0);return;}
+   const url=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));bytes.fill(0);urls.add(url);
+   const video=el("video");video.controls=true;video.preload="metadata";video.playsInline=true;video.autoplay=false;video.style.maxWidth="100%";video.src=url;media.add(video);load.replaceWith(video);
+  }catch{if(g===generation&&active()){load.disabled=false;load.textContent="Не удалось загрузить. Повторить";}}};
+ }
+}
+
 function render(m,k,g){
  if(m.v!==1||!Array.isArray(m.frames)||m.frames.length>203)throw Error("manifest");
+ attachVideos(m,k,g);
  attachOverview(m,k,g);
  for(const f of m.frames){
   if(typeof f.title!=="string"||!["approved_user","approved_reuse"].includes(f.status)||!valid(f.filename)||!/^frame-[0-9a-f]{32}\.enc\.json$/.test(f.filename)||!["image/png","image/jpeg"].includes(f.mime))throw Error("frame");
