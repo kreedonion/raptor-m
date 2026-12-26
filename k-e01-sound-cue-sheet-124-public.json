@@ -5,7 +5,7 @@
   "frame_rate": 30,
   "frames": 6379,
   "duration_seconds": 212.63333333333333,
-  "sound_status": "34 source effects generated and decoded; 19 existing sources incl ring; 16 persistent beds and 97 FX cues. Not mixed or integrated into Blender; no music generated. Camera and edit unchanged.",
+  "sound_status": "АКТУАЛЬНО: Астра свела отдельный stereo mix без музыки (212,633 с / 6379f @30fps), передан автору на прослушивание. 34 SFX сгенерированы; 18 голосовых фрагментов и звонок, 97 FX cues учтены, 96 слышимых, 16 непрерывных слоёв, 0 clipping. В Blender звук не интегрирован. Три оригинальные музыкальные темы запущены через ElevenCreative Music UI: две подтверждённо готовы, третья проверяется; скачивание заблокировано тарифом, музыка не интегрирована. Автор отказался от пересмотра камер, монтаж 124 планов неизменен.",
   "frame_convention": "1-based inclusive, MM:SS+FF displays frame-1. Exact marker vs suggested contact windows distinguished.",
   "mix_rules": {
     "level_note": "FX/bed levels are proposed dB gain relative to normalized project buses, not measured LUFS. Verify actual stems and room; peak values in voice table are existing QA sample peaks.",
@@ -5899,5 +5899,6 @@
     "Music: choose original three moods, exact style and provider later; no track generated.",
     "Confirm desired ring audibility and title impacts taste (suggested one restrained impact per first introduction).",
     "Verify exact walking step contacts, cup/QR confirmation frame, and actual door latch vs swing after rendered footage; contact_window cues intentionally adjustable without changing story/timecode."
-  ]
+  ],
+  "music_status": "Three original music themes requested in ElevenCreative Music UI; two ready, third being checked; download blocked by plan; not integrated."
 }
