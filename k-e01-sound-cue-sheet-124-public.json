@@ -5900,5 +5900,6 @@
     "Confirm desired ring audibility and title impacts taste (suggested one restrained impact per first introduction).",
     "Verify exact walking step contacts, cup/QR confirmation frame, and actual door latch vs swing after rendered footage; contact_window cues intentionally adjustable without changing story/timecode."
   ],
-  "music_status": "Three original music themes requested in ElevenCreative Music UI; two ready, third being checked; download blocked by plan; not integrated."
+  "music_status": "Three original music themes requested in ElevenCreative Music UI; two ready, third being checked; download blocked by plan; not integrated.",
+  "latest_full_mix_status": "АКТУАЛЬНО: полный стереомикс 212,633 с с тремя присланными автором музыкальными файлами создан и отправлен на авторское утверждение; -1,7 dBTP, 0 clipping. Он ещё не утверждён и не интегрирован в Blender. Отдельный микс без музыки остаётся прежней версией. Не публиковать сами аудиофайлы."
 }
